@@ -715,7 +715,7 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
     <div class="sec-head rv">
       <p class="eyebrow">From data to knowledge</p>
       <h2>Your team's lessons. <span class="hl">With the proof attached.</span></h2>
-      <p>Follow one lesson from raw records to knowledge an agent can use. Records become information when they are linked. Information becomes a claim when a lesson is proposed. A claim becomes knowledge when a person approves it.</p>
+      <p>Follow a media-buying team’s lesson from raw records to knowledge an agent can use. Records become information when they are linked. Information becomes a claim when a lesson is proposed. A claim becomes knowledge when a person approves it.</p>
       <a class="btn" href="#audit">Try the audit on sample data</a>
     </div>
     <div class="win rv" id="journey" style="--d:.1s">
@@ -736,22 +736,22 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
         <div class="panel jr-panel" role="tabpanel" id="jp-0" aria-labelledby="jt-0" tabindex="0">
           <p class="jr-say">Six records in three tools. Nothing connects them.</p>
           <ul class="raw">
-            <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#482</b> "A retry here can charge the card twice."</span><span class="raw-when">Week 2</span></li>
+            <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#482</b> "A retry here can raise the budget twice."</span><span class="raw-when">Week 2</span></li>
             <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#519</b> "Same problem. This retry needs the key."</span><span class="raw-when">Week 4</span></li>
             <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#536</b> "Retry without the key again."</span><span class="raw-when">Week 5</span></li>
             <li class="k-change"><span class="raw-src">Code review</span><span class="raw-what"><b>#544</b> Approved in one pass. No comments.</span><span class="raw-when">Week 6</span></li>
-            <li class="k-prod"><span class="raw-src">Incident tool</span><span class="raw-what"><b>INC-207</b> 41 orders submitted twice.</span><span class="raw-when">Week 7</span></li>
-            <li class="k-outcome"><span class="raw-src">Dashboard</span><span class="raw-what"><b>Checkout error rate</b> 1.9% to 2.3%.</span><span class="raw-when">Week 7</span></li>
+            <li class="k-prod"><span class="raw-src">Incident tool</span><span class="raw-what"><b>INC-207</b> 41 line-item budget increases applied twice.</span><span class="raw-when">Week 7</span></li>
+            <li class="k-outcome"><span class="raw-src">Dashboard</span><span class="raw-what"><b>Campaign overspend rate</b> 1.9% to 2.3%.</span><span class="raw-when">Week 7</span></li>
           </ul>
         </div>
 
         <div class="panel jr-panel" role="tabpanel" id="jp-1" aria-labelledby="jt-1" tabindex="0" hidden>
           <p class="jr-say">The same six records, linked. Now they say what happened, where, and what it cost.</p>
           <ul class="proof-list jr-links">
-            <li class="k-review"><span class="proof-k">One pattern</span><p>A retry of a write with no idempotency key</p><span class="proof-src">In <span class="mono">payment/</span> and <span class="mono">checkout/</span></span></li>
+            <li class="k-review"><span class="proof-k">One pattern</span><p>A budget retry with a new operation key</p><span class="proof-src">In <span class="mono">budgets/</span> and <span class="mono">pacing/</span></span></li>
             <li class="k-change"><span class="proof-k">It came back</span><p>4 times in agent changes</p><span class="proof-src">Review caught #482, #519 and #536. It missed #544.</span></li>
-            <li class="k-prod"><span class="proof-k">It caused</span><p>Incident INC-207</p><span class="proof-src">41 orders submitted twice and refunded</span></li>
-            <li class="k-outcome"><span class="proof-k">It hurt this outcome</span><p>Cut checkout errors by 30%</p><span class="proof-src">The error rate rose from 1.9% to 2.3% that week</span></li>
+            <li class="k-prod"><span class="proof-k">It caused</span><p>Incident INC-207</p><span class="proof-src">41 line-item budget increases applied twice</span></li>
+            <li class="k-outcome"><span class="proof-k">It hurt this outcome</span><p>Cut campaign overspend by 30%</p><span class="proof-src">The overspend rate rose from 1.9% to 2.3% that week</span></li>
           </ul>
         </div>
 
@@ -759,7 +759,7 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
           <p class="jr-say">Someone proposes a lesson and attaches the evidence. It is a claim. No agent sees it yet.</p>
           <div class="claim">
             <p class="ev-kind k-lesson">Proposed lesson</p>
-            <h3>Every retry of a write carries an idempotency key</h3>
+            <h3>Every budget-change retry reuses its operation key</h3>
             <dl class="claim-facts">
               <div><dt>Evidence attached</dt><dd>4 review decisions, 1 incident, 1 move in a metric</dd></div>
               <div><dt>Waiting for</dt><dd>Tomas or Dara, the approvers this team named</dd></div>
@@ -772,7 +772,7 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
         <div class="panel jr-panel lesson" role="tabpanel" id="jp-3" aria-labelledby="jt-3" tabindex="0" hidden>
           <p class="jr-say">A named person approves it. Now it is knowledge, and it reaches the agent at the moment of work.</p>
           <p class="ev-kind k-lesson">Lesson</p>
-          <h3>Every retry of a write carries an idempotency key</h3>
+          <h3>Every budget-change retry reuses its operation key</h3>
           <ol class="rungs" aria-label="Where this lesson stands">
             <li class="is-done">Seen</li>
             <li class="is-done">Repeated</li>
@@ -781,8 +781,8 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
             <li>Proven or retired</li>
           </ol>
           <div class="served">
-            <span class="proof-k">What an agent gets when it opens <span class="mono">checkout/shipping.ts</span></span>
-            <p class="mono">Every retry of a write carries an idempotency key.</p>
+            <span class="proof-k">What an agent gets when it opens <span class="mono">budgets/adjust.ts</span></span>
+            <p class="mono">Every budget-change retry reuses its operation key.</p>
           </div>
           <p class="sample-note jr-after">Results decide whether it stays. A lesson that stops helping is retired.</p>
         </div>
@@ -1219,26 +1219,23 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
         <li><strong>What it costs.</strong> Nothing. We are not selling.</li>
       </ul>
     </div>
-    <form class="card note-form rv" id="note-form" novalidate style="--d:.12s">
-      <h3>Draft a note</h3>
-      <p class="sample-note">This form stays on your device. It writes a short note that you send from your own email.</p>
+    <form class="card note-form rv" id="note-form" action="https://formsubmit.co/hello@ontaloop.ai" method="POST" style="--d:.12s">
+      <h3>Talk to us</h3>
+      <p class="sample-note">Tell us what your team is working on. We’ll reply by email.</p>
       <label for="nf-name">Your name</label>
-      <input id="nf-name" name="name" type="text" autocomplete="name">
-      <label for="nf-team">Your team</label>
-      <input id="nf-team" name="team" type="text" autocomplete="organization">
-      <label for="nf-outcome">The outcome you would audit first</label>
-      <input id="nf-outcome" name="outcome" type="text" placeholder="For example: cut checkout errors by 30%">
-      <button class="btn btn-ember" type="submit">Write my note</button>
-      <div id="note-out" hidden>
-        <label for="nf-note">Your note</label>
-        <textarea id="nf-note" rows="7" readonly></textarea>
-        <div class="note-actions">
-          <a class="btn btn-ember btn-sm" id="note-mail" href="mailto:hello@ontaloop.ai">Email this note</a>
-          <button class="btn btn-sm" type="button" id="note-copy">Copy note</button>
-          <span id="note-status" role="status" class="sample-note"></span>
-        </div>
-        <p class="sample-note">It goes to <a href="mailto:hello@ontaloop.ai">hello@ontaloop.ai</a>. Questions go to the same address.</p>
-      </div>
+      <input id="nf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+      <label for="nf-email">Work email</label>
+      <input id="nf-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="nf-team">Company or team</label>
+      <input id="nf-team" name="company" type="text" autocomplete="organization" maxlength="150" required>
+      <label for="nf-outcome">What would you like to solve?</label>
+      <textarea id="nf-outcome" name="message" rows="4" maxlength="5000" placeholder="For example: reduce campaign overspend from delayed reporting and repeated budget updates." required></textarea>
+      <input type="hidden" name="_subject" value="Ontaloop website enquiry">
+      <input type="hidden" name="_template" value="table">
+      <button class="btn btn-ember" type="submit">Send message</button>
+      <p class="sample-note">By sending, you agree to share these details with Ontaloop through FormSubmit so we can respond. Please don’t include confidential campaign or customer data.</p>
+      <p class="sample-note">Prefer email? <a href="mailto:hello@ontaloop.ai">hello@ontaloop.ai</a></p>
+      <p id="note-status" role="status" class="sample-note"></p>
     </form>
   </div>
 </section>
@@ -1309,147 +1306,1599 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
 
   // Sample data only. The repositories, teams, people and incidents are fictional.
   var DATA = {
-    checkout: {
-      label: 'Cut checkout errors by 30%',
-      repo: 'fernhill/storefront',
-      scope: 'Fictional repository fernhill/storefront, Checkout squad, 8 weeks.',
-      metric: { name: 'Checkout error rate', unit: 'share of sessions', start: '2.4%', now: '2.0%', target: '1.7%', progress: 56, note: '17% cut so far, 30% is the target' },
-      nodes: [
-        { id: 'o', kind: 'outcome', title: 'Cut checkout errors by 30%', meta: 'Checkout squad', body: 'The checkout error rate was 2.4% of sessions. The target is 1.7%. It stands at 2.0%.',
-          ev: [['Metric', 'Checkout error rate, weekly: 2.4% at the start, 2.0% now.'], ['Changes', '4 changes were made toward this outcome.'], ['Lessons', '3 lessons came out of it.']] },
-        { id: 'c2', kind: 'change', title: 'Validate the address before the tax call', meta: '#497, written by an agent', body: 'Checks the address locally before calling the tax service, so bad input fails early.',
-          ev: [['Change', '#497, 2 files, merged in week 3.'], ['Review decision', null, 'r2'], ['Production result', null, 'p2']] },
-        { id: 'c3', kind: 'change', title: 'Move cart totals to the server', meta: '#511, written by a person', body: 'Totals are worked out once on the server and no longer in the browser.',
-          ev: [['Change', '#511, 9 files, merged in week 4 behind the flag server_totals.'], ['Review decision', null, 'r3'], ['Production result', null, 'p3']] },
-        { id: 'c4', kind: 'change', title: 'Retry order submit on a network error', meta: '#544, written by an agent', body: 'Adds a retry to order submit. It repeats the mistake from #482, and this time review did not catch it.',
-          ev: [['Change', '#544, 3 files, merged in week 6.'], ['Review decision', null, 'r4'], ['Production result', null, 'p1']] },
-        { id: 'c1', kind: 'change', title: 'Retry payment confirm on a timeout', meta: '#482, written by an agent', body: 'Adds a retry when the payment provider times out. Review sent it back once, and it merged with the fix.',
-          ev: [['Change', '#482, 3 files, merged in week 2.'], ['Review decision', null, 'r1'], ['Lesson', null, 'l1']] },
-        { id: 'r2', kind: 'review', title: 'Changes requested: do not swallow the error', meta: 'Review of #497 by Tomas', quote: 'Do not catch and continue. If validation fails, the shopper has to see it.',
-          ev: [['Review comment', 'On checkout/address.ts, week 3.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
-        { id: 'r3', kind: 'review', title: 'Approved, behind a flag', meta: 'Review of #511 by Ines', quote: 'Fine to merge behind server_totals. Ramp it slowly.',
-          ev: [['Review comment', 'On the pull request, week 4.'], ['Change', null, 'c3'], ['Lesson', null, 'l3']] },
-        { id: 'r4', kind: 'review', title: 'Approved in one pass', meta: 'Review of #544 by Dara', body: 'Approved with no comments. Nobody noticed the missing idempotency key.',
-          ev: [['Review', 'One round, 12 minutes, week 6.'], ['Change', null, 'c4']] },
-        { id: 'r1', kind: 'review', title: 'Changes requested: the retry can charge twice', meta: 'Review of #482 by Ines', quote: 'A retry here can charge the card twice. Pass the idempotency key from the order.',
-          ev: [['Review comment', 'On payment/confirm.ts, week 2.'], ['Change', null, 'c1'], ['Lesson', null, 'l1']] },
-        { id: 'p2', kind: 'prod', title: 'Tax-call errors down 38%', meta: 'Weeks 3 to 5', body: 'After #497, failed tax calls fell by 38%. It is the largest single move toward the outcome.',
-          ev: [['Metric', 'Tax-call failures per 1,000 checkouts: 21 down to 13.'], ['Change', null, 'c2']] },
-        { id: 'p3', kind: 'prod', title: 'Incident INC-212: totals mismatch', meta: 'Week 5', body: 'A swallowed error in the new totals path hid a mismatch. The flag let the team pause the rollout at 25% with one switch.',
-          ev: [['Incident', 'INC-212: rollout paused at 25%, no shopper charged the wrong amount.'], ['Change', null, 'c3'], ['Lesson', null, 'l2'], ['Lesson', null, 'l3']] },
-        { id: 'p1', kind: 'prod', title: 'Incident INC-207: duplicate orders', meta: 'Week 7', body: 'The retry in #544 submitted some orders twice. 41 orders were duplicated and refunded.',
-          ev: [['Incident', 'INC-207: 41 duplicate orders, 3 hours to resolve.'], ['Metric', 'Checkout error rate rose from 1.9% to 2.3% that week.'], ['Change', null, 'c4'], ['Lesson', null, 'l1']] },
-        { id: 'l2', kind: 'lesson', title: 'Never swallow an error in the checkout path', meta: 'From review and production', body: 'Show it to the shopper, or log it with the order id.',
-          ev: [['First caught', null, 'r2'], ['Later caused', null, 'p3'], ['Report', 'Recurred 3 times in agent changes.']] },
-        { id: 'l3', kind: 'lesson', title: 'Checkout changes ship behind a flag', meta: 'From review and production', body: 'Ramp in steps. A flag turned INC-212 into a pause and spared the team a rollback.',
-          ev: [['Seen working', null, 'r3'], ['Paid off in', null, 'p3'], ['Report', 'A missing flag recurred 2 times in agent changes.']] },
-        { id: 'l1', kind: 'lesson', title: 'Every retry of a write carries an idempotency key', meta: 'From review and production', body: 'Applies to any retry around a call that creates or charges something.',
-          ev: [['First caught', null, 'r1'], ['Later caused', null, 'p1'], ['Report', 'Recurred 4 times in agent changes.']] }
-      ],
-      edges: ['o-c1', 'o-c2', 'o-c3', 'o-c4', 'c1-r1', 'c2-r2', 'c3-r3', 'c4-r4', 'c2-p2', 'c3-p3', 'c4-p1', 'r1-l1', 'p1-l1', 'r2-l2', 'p3-l2', 'r3-l3', 'p3-l3'],
-      mistakes: [
-        { title: 'Retry without an idempotency key', count: 4, cost: 3, sev: 'Severity 1',
-          first: { quote: 'A retry here can charge the card twice. Pass the idempotency key from the order.', src: 'Ines, review of #482, week 2' },
-          incident: 'INC-207: 41 orders were submitted twice and refunded.',
-          occ: [['#482', 'Retry on payment confirm', true], ['#519', 'Retry on coupon redeem', true], ['#536', 'Retry on gift-card debit', true], ['#544', 'Retry on order submit', false, 'INC-207']] },
-        { title: 'Error swallowed in the checkout path', count: 3, cost: 1, sev: 'Severity 3',
-          first: { quote: 'Do not catch and continue. If validation fails, the shopper has to see it.', src: 'Tomas, review of #497, week 3' },
-          incident: 'INC-212: a totals mismatch stayed hidden and the rollout was paused at 25%.',
-          occ: [['#497', 'Address validation', true], ['#511', 'Server-side totals', false, 'INC-212'], ['#527', 'Shipping estimate', true]] },
-        { title: 'Checkout change shipped without a flag', count: 2, cost: 2, sev: 'Severity 2',
-          first: { quote: 'No flag means the only way back is a rollback. Put it behind one.', src: 'Dara, review of #455, week 1' },
-          incident: 'INC-198: with no flag to switch off, the rollback took 47 minutes.',
-          occ: [['#455', 'New saved-cards panel', true], ['#473', 'Guest checkout shortcut', false, 'INC-198']] },
-        { title: 'Test checks the mock and not the behaviour', count: 2, cost: 0, sev: null,
-          first: { quote: 'This passes even if confirm never runs. Assert on the order state.', src: 'Tomas, review of #468, week 2' },
-          incident: null,
-          occ: [['#468', 'Payment confirm tests', true], ['#502', 'Tax call tests', true]] }
-      ],
-      fed: {
-        task: 'Add a retry to the shipping-rate call in checkout',
-        mistakes: [3, 0], cycles: [4, 1],
-        before: {
-          context: ['The task description', 'The repository README and style guide'],
-          wrote: [['Wraps the shipping-rate call in a retry and sends no idempotency key.', 'Repeat mistake'], ['Catches every error and carries on without logging it.', 'Repeat mistake'], ['Ships with no feature flag.', 'Repeat mistake']],
-          checks: [],
-          rounds: [['Round 1', 'Reviewer asks for the idempotency key.'], ['Round 2', 'Reviewer asks for the error to be shown or logged.'], ['Round 3', 'Reviewer asks for a flag.'], ['Round 4', 'Approved.']]
-        },
-        after: {
-          context: ['The task description', 'The repository README and style guide'],
-          lessons: ['Every retry of a write carries an idempotency key.', 'Never swallow an error in the checkout path.', 'Checkout changes ship behind a flag.'],
-          wrote: [['Retries with the key taken from the order.', 'Lesson applied'], ['Logs the failure with the order id and shows the shopper a message.', 'Lesson applied'], ['Ships behind the flag shipping_retry with a stepped ramp.', 'Lesson applied']],
-          checks: ['retry-needs-idempotency-key', 'no-swallowed-error-in-checkout', 'checkout-change-needs-flag'],
-          rounds: [['Round 1', 'Approved, with one naming note.']]
-        }
-      }
+  "media": {
+    "label": "Cut campaign overspend by 30%",
+    "repo": "meridian/budget-control",
+    "scope": "Fictional media-buying platform, Meridian team, 8 weeks. All figures are illustrative.",
+    "metric": {
+      "name": "Campaign overspend rate",
+      "unit": "spend above daily caps / planned spend",
+      "start": "2.4%",
+      "now": "2.0%",
+      "target": "1.68%",
+      "progress": 56,
+      "note": "17% lower so far; target is 30% lower"
     },
-    search: {
-      label: 'Bring search p95 under 400 ms',
-      repo: 'fernhill/search-api',
-      scope: 'Fictional repository fernhill/search-api, Search squad, 8 weeks.',
-      metric: { name: 'Search response time', unit: '95th percentile', start: '620 ms', now: '470 ms', target: '400 ms', progress: 68, note: '150 ms faster so far, 220 ms is the target' },
-      nodes: [
-        { id: 'o', kind: 'outcome', title: 'Bring search p95 under 400 ms', meta: 'Search squad', body: 'The slowest 5% of searches took 620 ms or more. The target is 400 ms. It stands at 470 ms.',
-          ev: [['Metric', 'Search p95, daily: 620 ms at the start, 470 ms now.'], ['Changes', '4 changes were made toward this outcome.'], ['Lessons', '2 lessons came out of it.']] },
-        { id: 'c2', kind: 'change', title: 'Batch product lookups', meta: '#305, written by a person', body: 'Fetches every product on the page in one query.',
-          ev: [['Change', '#305, 4 files, merged in week 3.'], ['Review decision', null, 'r2'], ['Production result', null, 'p1']] },
-        { id: 'c3', kind: 'change', title: 'Add a typo-tolerance pass', meta: '#318, written by an agent', body: 'Tries near-miss spellings when a search returns nothing. Review sent it back once.',
-          ev: [['Change', '#318, 5 files, merged in week 4.'], ['Review decision', null, 'r3'], ['Lesson', null, 'l2']] },
-        { id: 'c1', kind: 'change', title: 'Cache facet counts', meta: '#291, written by an agent', body: 'Keeps the counts shown beside each filter in a cache. Review sent it back once.',
-          ev: [['Change', '#291, 3 files, merged in week 2.'], ['Review decision', null, 'r1'], ['Lesson', null, 'l1']] },
-        { id: 'c4', kind: 'change', title: 'Cache popular searches', meta: '#333, written by an agent', body: 'Caches the results of the most common searches. It repeats the mistake from #291, and review did not catch it.',
-          ev: [['Change', '#333, 2 files, merged in week 6.'], ['Review decision', null, 'r4'], ['Production result', null, 'p2']] },
-        { id: 'r2', kind: 'review', title: 'Approved', meta: 'Review of #305 by Ravi', quote: 'Good. One query for the page, not one per result.',
-          ev: [['Review comment', 'On the pull request, week 3.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
-        { id: 'r3', kind: 'review', title: 'Changes requested: a query inside the loop', meta: 'Review of #318 by Noor', quote: 'This looks up each candidate one at a time. Batch it, as #305 does.',
-          ev: [['Review comment', 'On search/typo.py, week 4.'], ['Change', null, 'c3'], ['Lesson', null, 'l2']] },
-        { id: 'r1', kind: 'review', title: 'Changes requested: the cache never expires', meta: 'Review of #291 by Noor', quote: 'Nothing ever clears this. Give every entry an expiry and say who owns it.',
-          ev: [['Review comment', 'On search/facets.py, week 2.'], ['Change', null, 'c1'], ['Lesson', null, 'l1']] },
-        { id: 'r4', kind: 'review', title: 'Approved in one pass', meta: 'Review of #333 by Ravi', body: 'Approved with no comments. Nobody noticed the cache had no expiry.',
-          ev: [['Review', 'One round, 9 minutes, week 6.'], ['Change', null, 'c4']] },
-        { id: 'p1', kind: 'prod', title: 'p95 down from 620 to 470 ms', meta: 'Weeks 3 to 5', body: 'After #305, the slowest searches got 150 ms faster. It is the largest single move toward the outcome.',
-          ev: [['Metric', 'Search p95: 620 ms down to 470 ms.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
-        { id: 'p2', kind: 'prod', title: 'Incident INC-221: stale results', meta: 'Week 7', body: 'Popular searches showed out-of-date results for 6 hours, because nothing cleared the cache from #333.',
-          ev: [['Incident', 'INC-221: stale results on popular searches for 6 hours.'], ['Change', null, 'c4'], ['Lesson', null, 'l1']] },
-        { id: 'l2', kind: 'lesson', title: 'Batch lookups. Never query inside a loop over results', meta: 'From review and production', body: 'Applies to any code that walks a page of results.',
-          ev: [['First caught', null, 'r3'], ['Seen working', null, 'p1'], ['Report', 'Recurred 5 times in agent changes.']] },
-        { id: 'l1', kind: 'lesson', title: 'Every cache entry has an expiry and an owner', meta: 'From review and production', body: 'Applies to anything written to the search cache.',
-          ev: [['First caught', null, 'r1'], ['Later caused', null, 'p2'], ['Report', 'Recurred 3 times in agent changes.']] }
-      ],
-      edges: ['o-c1', 'o-c2', 'o-c3', 'o-c4', 'c1-r1', 'c2-r2', 'c3-r3', 'c4-r4', 'c2-p1', 'c4-p2', 'r1-l1', 'p2-l1', 'r2-l2', 'r3-l2', 'p1-l2'],
-      mistakes: [
-        { title: 'Query inside a loop over results', count: 5, cost: 1, sev: 'Severity 3',
-          first: { quote: 'One query per result will not survive a 50-item page. Batch it.', src: 'Ravi, review of #262, week 1' },
-          incident: 'INC-219: p95 rose to 1.9 seconds for 40 minutes.',
-          occ: [['#262', 'Related products', true], ['#274', 'Price lookups', true], ['#288', 'Stock badges', false, 'INC-219'], ['#318', 'Typo-tolerance pass', true], ['#326', 'Brand filter', true]] },
-        { title: 'Cache entry without an expiry', count: 3, cost: 2, sev: 'Severity 2',
-          first: { quote: 'Nothing ever clears this. Give every entry an expiry and say who owns it.', src: 'Noor, review of #291, week 2' },
-          incident: 'INC-221: popular searches showed stale results for 6 hours.',
-          occ: [['#291', 'Facet counts', true], ['#309', 'Suggestion list', true], ['#333', 'Popular searches', false, 'INC-221']] },
-        { title: 'Benchmark run on a ten-item fixture', count: 2, cost: 0, sev: null,
-          first: { quote: 'Ten products tells us nothing. Run it on the 50,000-item fixture.', src: 'Ravi, review of #277, week 1' },
-          incident: null,
-          occ: [['#277', 'Ranking tweak', true], ['#318', 'Typo-tolerance pass', true]] }
-      ],
-      fed: {
-        task: 'Add an "in stock nearby" filter to search',
-        mistakes: [3, 0], cycles: [3, 1],
-        before: {
-          context: ['The task description', 'The repository README and style guide'],
-          wrote: [['Asks the stock service about each result, one call at a time.', 'Repeat mistake'], ['Caches stock answers with no expiry.', 'Repeat mistake'], ['Benchmarks the filter on a ten-item fixture.', 'Repeat mistake']],
-          checks: [],
-          rounds: [['Round 1', 'Reviewer asks for one batched stock call.'], ['Round 2', 'Reviewer asks for a cache expiry and a real benchmark.'], ['Round 3', 'Approved.']]
+    "nodes": [
+      {
+        "id": "o",
+        "kind": "outcome",
+        "title": "Cut campaign overspend by 30%",
+        "meta": "Media buying team",
+        "body": "Spend above daily campaign caps was 2.4% of planned spend. It is now 2.0%; the target is 1.68%.",
+        "ev": [
+          [
+            "Metric",
+            "Overspend: 2.4% at start, 2.0% now, 1.68% target."
+          ],
+          [
+            "Scope",
+            "Illustrative figures, not measured customer results."
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "kind": "change",
+        "title": "Reject stale spend data before changing a budget",
+        "meta": "#497, written by an agent",
+        "body": "Check the spend timestamp before raising a campaign cap. When reporting is stale, hold the increase and alert the buyer.",
+        "ev": [
+          [
+            "Review decision",
+            null,
+            "r2"
+          ],
+          [
+            "Production result",
+            null,
+            "p2"
+          ]
+        ]
+      },
+      {
+        "id": "c3",
+        "kind": "change",
+        "title": "Move pacing decisions into one budget service",
+        "meta": "#511, written by a person",
+        "body": "A shared service computes budget changes from reconciled spend, behind a gradual rollout flag.",
+        "ev": [
+          [
+            "Review decision",
+            null,
+            "r3"
+          ],
+          [
+            "Production result",
+            null,
+            "p3"
+          ]
+        ]
+      },
+      {
+        "id": "c4",
+        "kind": "change",
+        "title": "Retry a line-item budget increase",
+        "meta": "#544, written by an agent",
+        "body": "The retry repeated an already applied increase. The review missed the same mistake caught in #482.",
+        "ev": [
+          [
+            "Review decision",
+            null,
+            "r4"
+          ],
+          [
+            "Production result",
+            null,
+            "p1"
+          ]
+        ]
+      },
+      {
+        "id": "c1",
+        "kind": "change",
+        "title": "Retry a campaign budget increase after a timeout",
+        "meta": "#482, written by an agent",
+        "body": "The review caught a missing operation key. A retried budget increase must not be applied twice.",
+        "ev": [
+          [
+            "Review decision",
+            null,
+            "r1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "title": "Changes requested: never ignore stale spend",
+        "meta": "Review of #497 by Tomas",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ],
+        "body": "If spend data is stale, hold the budget increase and alert the buyer.",
+        "quote": "If spend data is stale, hold the budget increase and alert the buyer."
+      },
+      {
+        "id": "r3",
+        "kind": "review",
+        "title": "Approved, behind a flag",
+        "meta": "Review of #511 by Ines",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l3"
+          ]
+        ],
+        "body": "Ramp pacing_service gradually. Keep a switch to pause all budget increases."
+      },
+      {
+        "id": "r4",
+        "kind": "review",
+        "title": "Approved in one pass",
+        "meta": "Review of #544 by Dara",
+        "body": "No one noticed that the retry used a new operation key.",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c4"
+          ]
+        ]
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "title": "Changes requested: the retry can raise the budget twice",
+        "meta": "Review of #482 by Ines",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ],
+        "body": "Use the same operation key for every retry of this budget change.",
+        "quote": "Use the same operation key for every retry of this budget change."
+      },
+      {
+        "id": "p2",
+        "kind": "prod",
+        "title": "Unsafe updates from stale spend down 38%",
+        "meta": "Weeks 3 to 5",
+        "body": "Updates attempted with stale spend fell from 21 to 13 per 1,000 budget decisions after #497.",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c2"
+          ]
+        ]
+      },
+      {
+        "id": "p3",
+        "kind": "prod",
+        "title": "Incident INC-212: stale spend in pacing",
+        "meta": "Week 5",
+        "body": "The new service ignored a stale-data warning. The flag paused budget increases at 25% rollout.",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l3"
+          ]
+        ]
+      },
+      {
+        "id": "p1",
+        "kind": "prod",
+        "title": "Incident INC-207: duplicate budget increases",
+        "meta": "Week 7",
+        "body": "41 line-item budget increases were applied twice. Caps were restored; the incident raised overspend that week.",
+        "ev": [
+          [
+            "Change",
+            null,
+            "c4"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ],
+          [
+            "Incident",
+            "41 duplicate budget increases; overspend rose from 1.9% to 2.3% that week."
+          ]
+        ]
+      },
+      {
+        "id": "l2",
+        "kind": "lesson",
+        "title": "Hold budget increases when spend data is stale",
+        "meta": "From review and production",
+        "body": "Check the source timestamp, hold the increase, and alert the buyer.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r2"
+          ],
+          [
+            "Later caused",
+            null,
+            "p3"
+          ]
+        ]
+      },
+      {
+        "id": "l3",
+        "kind": "lesson",
+        "title": "Pacing changes ship behind a pause switch",
+        "meta": "From review and production",
+        "body": "Ramp by campaign cohort. Keep an immediate way to stop automated budget increases.",
+        "ev": [
+          [
+            "Seen working",
+            null,
+            "r3"
+          ],
+          [
+            "Paid off in",
+            null,
+            "p3"
+          ]
+        ]
+      },
+      {
+        "id": "l1",
+        "kind": "lesson",
+        "title": "Every budget-change retry reuses its operation key",
+        "meta": "From review and production",
+        "body": "Bind the operation key to campaign, line item, and intended change. A retry must not create a second budget increase.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r1"
+          ],
+          [
+            "Later caused",
+            null,
+            "p1"
+          ]
+        ]
+      }
+    ],
+    "edges": [
+      "o-c1",
+      "o-c2",
+      "o-c3",
+      "o-c4",
+      "c1-r1",
+      "c2-r2",
+      "c3-r3",
+      "c4-r4",
+      "c2-p2",
+      "c3-p3",
+      "c4-p1",
+      "r1-l1",
+      "p1-l1",
+      "r2-l2",
+      "p3-l2",
+      "r3-l3",
+      "p3-l3"
+    ],
+    "mistakes": [
+      {
+        "title": "Budget retry uses a new operation key",
+        "count": 4,
+        "cost": 3,
+        "sev": "Severity 1",
+        "first": {
+          "quote": "Use the same operation key for every retry of this budget change.",
+          "src": "Ines, review of #482, week 2"
         },
-        after: {
-          context: ['The task description', 'The repository README and style guide'],
-          lessons: ['Batch lookups. Never query inside a loop over results.', 'Every cache entry has an expiry and an owner.', 'Benchmark on the 50,000-item fixture.'],
-          wrote: [['Asks the stock service once for the whole page.', 'Lesson applied'], ['Caches stock answers for 60 seconds, owned by the Search squad.', 'Lesson applied'], ['Benchmarks on the 50,000-item fixture: p95 holds at 470 ms.', 'Lesson applied']],
-          checks: ['no-query-in-result-loop', 'cache-entry-needs-expiry', 'benchmark-uses-full-fixture'],
-          rounds: [['Round 1', 'Approved.']]
-        }
+        "incident": "INC-207: 41 line-item budget increases applied twice.",
+        "occ": [
+          [
+            "#482",
+            "Campaign budget increase",
+            true
+          ],
+          [
+            "#519",
+            "Daily cap adjustment",
+            true
+          ],
+          [
+            "#536",
+            "Pacing allocation",
+            true
+          ],
+          [
+            "#544",
+            "Line-item budget increase",
+            false,
+            "INC-207"
+          ]
+        ]
+      },
+      {
+        "title": "Stale spend warning ignored",
+        "count": 3,
+        "cost": 1,
+        "sev": "Severity 3",
+        "first": {
+          "quote": "If spend data is stale, hold the budget increase and alert the buyer.",
+          "src": "Tomas, review of #497, week 3"
+        },
+        "incident": "INC-212: pacing used stale spend; rollout paused at 25%.",
+        "occ": [
+          [
+            "#497",
+            "Spend freshness check",
+            true
+          ],
+          [
+            "#511",
+            "Shared pacing service",
+            false,
+            "INC-212"
+          ],
+          [
+            "#527",
+            "Budget reconciliation",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Pacing change has no pause switch",
+        "count": 2,
+        "cost": 2,
+        "sev": "Severity 2",
+        "first": {
+          "quote": "Put automated budget increases behind a pause switch before rollout.",
+          "src": "Dara, review of #455, week 1"
+        },
+        "incident": "INC-198: stopping unsafe increases required a 47-minute rollback.",
+        "occ": [
+          [
+            "#455",
+            "Automatic cap adjustment",
+            true
+          ],
+          [
+            "#473",
+            "Intraday allocation",
+            false,
+            "INC-198"
+          ]
+        ]
+      },
+      {
+        "title": "Test checks the mock, not the final budget",
+        "count": 2,
+        "cost": 0,
+        "sev": null,
+        "first": {
+          "quote": "Assert that the final budget changes only once after a retry.",
+          "src": "Tomas, review of #468, week 2"
+        },
+        "incident": null,
+        "occ": [
+          [
+            "#468",
+            "Budget update tests",
+            true
+          ],
+          [
+            "#502",
+            "Pacing tests",
+            true
+          ]
+        ]
+      }
+    ],
+    "fed": {
+      "task": "Retry a line-item budget increase after a timeout",
+      "mistakes": [
+        3,
+        0
+      ],
+      "cycles": [
+        4,
+        1
+      ],
+      "before": {
+        "context": [
+          "The task description",
+          "Repository README and style guide"
+        ],
+        "wrote": [
+          [
+            "Generates a new operation key for each retry.",
+            "Repeat mistake"
+          ],
+          [
+            "Raises the cap using stale spend.",
+            "Repeat mistake"
+          ],
+          [
+            "Enables all campaigns without a pause switch.",
+            "Repeat mistake"
+          ]
+        ],
+        "checks": [],
+        "rounds": [
+          [
+            "Round 1",
+            "Reviewer asks for one stable operation key."
+          ],
+          [
+            "Round 2",
+            "Reviewer asks for a spend freshness check."
+          ],
+          [
+            "Round 3",
+            "Reviewer asks for a pause switch."
+          ],
+          [
+            "Round 4",
+            "Approved."
+          ]
+        ]
+      },
+      "after": {
+        "context": [
+          "The task description",
+          "Repository README and style guide"
+        ],
+        "lessons": [
+          "Every budget-change retry reuses its operation key",
+          "Hold budget increases when spend data is stale",
+          "Pacing changes ship behind a pause switch"
+        ],
+        "wrote": [
+          [
+            "Reuses the original operation key.",
+            "Lesson applied"
+          ],
+          [
+            "Holds the increase when spend data is stale.",
+            "Lesson applied"
+          ],
+          [
+            "Rolls out to a small cohort with a pause switch.",
+            "Lesson applied"
+          ]
+        ],
+        "checks": [
+          "budget-retry-reuses-key",
+          "spend-data-is-fresh",
+          "pacing-has-pause-switch"
+        ],
+        "rounds": [
+          [
+            "Round 1",
+            "Approved."
+          ]
+        ]
       }
     }
-  };
+  },
+  "checkout": {
+    "label": "Cut checkout errors by 30%",
+    "repo": "fernhill/storefront",
+    "scope": "Fictional repository fernhill/storefront, Checkout squad, 8 weeks.",
+    "metric": {
+      "name": "Checkout error rate",
+      "unit": "share of sessions",
+      "start": "2.4%",
+      "now": "2.0%",
+      "target": "1.7%",
+      "progress": 56,
+      "note": "17% cut so far, 30% is the target"
+    },
+    "nodes": [
+      {
+        "id": "o",
+        "kind": "outcome",
+        "title": "Cut checkout errors by 30%",
+        "meta": "Checkout squad",
+        "body": "The checkout error rate was 2.4% of sessions. The target is 1.7%. It stands at 2.0%.",
+        "ev": [
+          [
+            "Metric",
+            "Checkout error rate, weekly: 2.4% at the start, 2.0% now."
+          ],
+          [
+            "Changes",
+            "4 changes were made toward this outcome."
+          ],
+          [
+            "Lessons",
+            "3 lessons came out of it."
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "kind": "change",
+        "title": "Validate the address before the tax call",
+        "meta": "#497, written by an agent",
+        "body": "Checks the address locally before calling the tax service, so bad input fails early.",
+        "ev": [
+          [
+            "Change",
+            "#497, 2 files, merged in week 3."
+          ],
+          [
+            "Review decision",
+            null,
+            "r2"
+          ],
+          [
+            "Production result",
+            null,
+            "p2"
+          ]
+        ]
+      },
+      {
+        "id": "c3",
+        "kind": "change",
+        "title": "Move cart totals to the server",
+        "meta": "#511, written by a person",
+        "body": "Totals are worked out once on the server and no longer in the browser.",
+        "ev": [
+          [
+            "Change",
+            "#511, 9 files, merged in week 4 behind the flag server_totals."
+          ],
+          [
+            "Review decision",
+            null,
+            "r3"
+          ],
+          [
+            "Production result",
+            null,
+            "p3"
+          ]
+        ]
+      },
+      {
+        "id": "c4",
+        "kind": "change",
+        "title": "Retry order submit on a network error",
+        "meta": "#544, written by an agent",
+        "body": "Adds a retry to order submit. It repeats the mistake from #482, and this time review did not catch it.",
+        "ev": [
+          [
+            "Change",
+            "#544, 3 files, merged in week 6."
+          ],
+          [
+            "Review decision",
+            null,
+            "r4"
+          ],
+          [
+            "Production result",
+            null,
+            "p1"
+          ]
+        ]
+      },
+      {
+        "id": "c1",
+        "kind": "change",
+        "title": "Retry payment confirm on a timeout",
+        "meta": "#482, written by an agent",
+        "body": "Adds a retry when the payment provider times out. Review sent it back once, and it merged with the fix.",
+        "ev": [
+          [
+            "Change",
+            "#482, 3 files, merged in week 2."
+          ],
+          [
+            "Review decision",
+            null,
+            "r1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "title": "Changes requested: do not swallow the error",
+        "meta": "Review of #497 by Tomas",
+        "quote": "Do not catch and continue. If validation fails, the shopper has to see it.",
+        "ev": [
+          [
+            "Review comment",
+            "On checkout/address.ts, week 3."
+          ],
+          [
+            "Change",
+            null,
+            "c2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ]
+      },
+      {
+        "id": "r3",
+        "kind": "review",
+        "title": "Approved, behind a flag",
+        "meta": "Review of #511 by Ines",
+        "quote": "Fine to merge behind server_totals. Ramp it slowly.",
+        "ev": [
+          [
+            "Review comment",
+            "On the pull request, week 4."
+          ],
+          [
+            "Change",
+            null,
+            "c3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l3"
+          ]
+        ]
+      },
+      {
+        "id": "r4",
+        "kind": "review",
+        "title": "Approved in one pass",
+        "meta": "Review of #544 by Dara",
+        "body": "Approved with no comments. Nobody noticed the missing idempotency key.",
+        "ev": [
+          [
+            "Review",
+            "One round, 12 minutes, week 6."
+          ],
+          [
+            "Change",
+            null,
+            "c4"
+          ]
+        ]
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "title": "Changes requested: the retry can charge twice",
+        "meta": "Review of #482 by Ines",
+        "quote": "A retry here can charge the card twice. Pass the idempotency key from the order.",
+        "ev": [
+          [
+            "Review comment",
+            "On payment/confirm.ts, week 2."
+          ],
+          [
+            "Change",
+            null,
+            "c1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "p2",
+        "kind": "prod",
+        "title": "Tax-call errors down 38%",
+        "meta": "Weeks 3 to 5",
+        "body": "After #497, failed tax calls fell by 38%. It is the largest single move toward the outcome.",
+        "ev": [
+          [
+            "Metric",
+            "Tax-call failures per 1,000 checkouts: 21 down to 13."
+          ],
+          [
+            "Change",
+            null,
+            "c2"
+          ]
+        ]
+      },
+      {
+        "id": "p3",
+        "kind": "prod",
+        "title": "Incident INC-212: totals mismatch",
+        "meta": "Week 5",
+        "body": "A swallowed error in the new totals path hid a mismatch. The flag let the team pause the rollout at 25% with one switch.",
+        "ev": [
+          [
+            "Incident",
+            "INC-212: rollout paused at 25%, no shopper charged the wrong amount."
+          ],
+          [
+            "Change",
+            null,
+            "c3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l3"
+          ]
+        ]
+      },
+      {
+        "id": "p1",
+        "kind": "prod",
+        "title": "Incident INC-207: duplicate orders",
+        "meta": "Week 7",
+        "body": "The retry in #544 submitted some orders twice. 41 orders were duplicated and refunded.",
+        "ev": [
+          [
+            "Incident",
+            "INC-207: 41 duplicate orders, 3 hours to resolve."
+          ],
+          [
+            "Metric",
+            "Checkout error rate rose from 1.9% to 2.3% that week."
+          ],
+          [
+            "Change",
+            null,
+            "c4"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "l2",
+        "kind": "lesson",
+        "title": "Never swallow an error in the checkout path",
+        "meta": "From review and production",
+        "body": "Show it to the shopper, or log it with the order id.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r2"
+          ],
+          [
+            "Later caused",
+            null,
+            "p3"
+          ],
+          [
+            "Report",
+            "Recurred 3 times in agent changes."
+          ]
+        ]
+      },
+      {
+        "id": "l3",
+        "kind": "lesson",
+        "title": "Checkout changes ship behind a flag",
+        "meta": "From review and production",
+        "body": "Ramp in steps. A flag turned INC-212 into a pause and spared the team a rollback.",
+        "ev": [
+          [
+            "Seen working",
+            null,
+            "r3"
+          ],
+          [
+            "Paid off in",
+            null,
+            "p3"
+          ],
+          [
+            "Report",
+            "A missing flag recurred 2 times in agent changes."
+          ]
+        ]
+      },
+      {
+        "id": "l1",
+        "kind": "lesson",
+        "title": "Every retry of a write carries an idempotency key",
+        "meta": "From review and production",
+        "body": "Applies to any retry around a call that creates or charges something.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r1"
+          ],
+          [
+            "Later caused",
+            null,
+            "p1"
+          ],
+          [
+            "Report",
+            "Recurred 4 times in agent changes."
+          ]
+        ]
+      }
+    ],
+    "edges": [
+      "o-c1",
+      "o-c2",
+      "o-c3",
+      "o-c4",
+      "c1-r1",
+      "c2-r2",
+      "c3-r3",
+      "c4-r4",
+      "c2-p2",
+      "c3-p3",
+      "c4-p1",
+      "r1-l1",
+      "p1-l1",
+      "r2-l2",
+      "p3-l2",
+      "r3-l3",
+      "p3-l3"
+    ],
+    "mistakes": [
+      {
+        "title": "Retry without an idempotency key",
+        "count": 4,
+        "cost": 3,
+        "sev": "Severity 1",
+        "first": {
+          "quote": "A retry here can charge the card twice. Pass the idempotency key from the order.",
+          "src": "Ines, review of #482, week 2"
+        },
+        "incident": "INC-207: 41 orders were submitted twice and refunded.",
+        "occ": [
+          [
+            "#482",
+            "Retry on payment confirm",
+            true
+          ],
+          [
+            "#519",
+            "Retry on coupon redeem",
+            true
+          ],
+          [
+            "#536",
+            "Retry on gift-card debit",
+            true
+          ],
+          [
+            "#544",
+            "Retry on order submit",
+            false,
+            "INC-207"
+          ]
+        ]
+      },
+      {
+        "title": "Error swallowed in the checkout path",
+        "count": 3,
+        "cost": 1,
+        "sev": "Severity 3",
+        "first": {
+          "quote": "Do not catch and continue. If validation fails, the shopper has to see it.",
+          "src": "Tomas, review of #497, week 3"
+        },
+        "incident": "INC-212: a totals mismatch stayed hidden and the rollout was paused at 25%.",
+        "occ": [
+          [
+            "#497",
+            "Address validation",
+            true
+          ],
+          [
+            "#511",
+            "Server-side totals",
+            false,
+            "INC-212"
+          ],
+          [
+            "#527",
+            "Shipping estimate",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Checkout change shipped without a flag",
+        "count": 2,
+        "cost": 2,
+        "sev": "Severity 2",
+        "first": {
+          "quote": "No flag means the only way back is a rollback. Put it behind one.",
+          "src": "Dara, review of #455, week 1"
+        },
+        "incident": "INC-198: with no flag to switch off, the rollback took 47 minutes.",
+        "occ": [
+          [
+            "#455",
+            "New saved-cards panel",
+            true
+          ],
+          [
+            "#473",
+            "Guest checkout shortcut",
+            false,
+            "INC-198"
+          ]
+        ]
+      },
+      {
+        "title": "Test checks the mock and not the behaviour",
+        "count": 2,
+        "cost": 0,
+        "sev": null,
+        "first": {
+          "quote": "This passes even if confirm never runs. Assert on the order state.",
+          "src": "Tomas, review of #468, week 2"
+        },
+        "incident": null,
+        "occ": [
+          [
+            "#468",
+            "Payment confirm tests",
+            true
+          ],
+          [
+            "#502",
+            "Tax call tests",
+            true
+          ]
+        ]
+      }
+    ],
+    "fed": {
+      "task": "Add a retry to the shipping-rate call in checkout",
+      "mistakes": [
+        3,
+        0
+      ],
+      "cycles": [
+        4,
+        1
+      ],
+      "before": {
+        "context": [
+          "The task description",
+          "The repository README and style guide"
+        ],
+        "wrote": [
+          [
+            "Wraps the shipping-rate call in a retry and sends no idempotency key.",
+            "Repeat mistake"
+          ],
+          [
+            "Catches every error and carries on without logging it.",
+            "Repeat mistake"
+          ],
+          [
+            "Ships with no feature flag.",
+            "Repeat mistake"
+          ]
+        ],
+        "checks": [],
+        "rounds": [
+          [
+            "Round 1",
+            "Reviewer asks for the idempotency key."
+          ],
+          [
+            "Round 2",
+            "Reviewer asks for the error to be shown or logged."
+          ],
+          [
+            "Round 3",
+            "Reviewer asks for a flag."
+          ],
+          [
+            "Round 4",
+            "Approved."
+          ]
+        ]
+      },
+      "after": {
+        "context": [
+          "The task description",
+          "The repository README and style guide"
+        ],
+        "lessons": [
+          "Every retry of a write carries an idempotency key.",
+          "Never swallow an error in the checkout path.",
+          "Checkout changes ship behind a flag."
+        ],
+        "wrote": [
+          [
+            "Retries with the key taken from the order.",
+            "Lesson applied"
+          ],
+          [
+            "Logs the failure with the order id and shows the shopper a message.",
+            "Lesson applied"
+          ],
+          [
+            "Ships behind the flag shipping_retry with a stepped ramp.",
+            "Lesson applied"
+          ]
+        ],
+        "checks": [
+          "retry-needs-idempotency-key",
+          "no-swallowed-error-in-checkout",
+          "checkout-change-needs-flag"
+        ],
+        "rounds": [
+          [
+            "Round 1",
+            "Approved, with one naming note."
+          ]
+        ]
+      }
+    }
+  },
+  "search": {
+    "label": "Bring search p95 under 400 ms",
+    "repo": "fernhill/search-api",
+    "scope": "Fictional repository fernhill/search-api, Search squad, 8 weeks.",
+    "metric": {
+      "name": "Search response time",
+      "unit": "95th percentile",
+      "start": "620 ms",
+      "now": "470 ms",
+      "target": "400 ms",
+      "progress": 68,
+      "note": "150 ms faster so far, 220 ms is the target"
+    },
+    "nodes": [
+      {
+        "id": "o",
+        "kind": "outcome",
+        "title": "Bring search p95 under 400 ms",
+        "meta": "Search squad",
+        "body": "The slowest 5% of searches took 620 ms or more. The target is 400 ms. It stands at 470 ms.",
+        "ev": [
+          [
+            "Metric",
+            "Search p95, daily: 620 ms at the start, 470 ms now."
+          ],
+          [
+            "Changes",
+            "4 changes were made toward this outcome."
+          ],
+          [
+            "Lessons",
+            "2 lessons came out of it."
+          ]
+        ]
+      },
+      {
+        "id": "c2",
+        "kind": "change",
+        "title": "Batch product lookups",
+        "meta": "#305, written by a person",
+        "body": "Fetches every product on the page in one query.",
+        "ev": [
+          [
+            "Change",
+            "#305, 4 files, merged in week 3."
+          ],
+          [
+            "Review decision",
+            null,
+            "r2"
+          ],
+          [
+            "Production result",
+            null,
+            "p1"
+          ]
+        ]
+      },
+      {
+        "id": "c3",
+        "kind": "change",
+        "title": "Add a typo-tolerance pass",
+        "meta": "#318, written by an agent",
+        "body": "Tries near-miss spellings when a search returns nothing. Review sent it back once.",
+        "ev": [
+          [
+            "Change",
+            "#318, 5 files, merged in week 4."
+          ],
+          [
+            "Review decision",
+            null,
+            "r3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ]
+      },
+      {
+        "id": "c1",
+        "kind": "change",
+        "title": "Cache facet counts",
+        "meta": "#291, written by an agent",
+        "body": "Keeps the counts shown beside each filter in a cache. Review sent it back once.",
+        "ev": [
+          [
+            "Change",
+            "#291, 3 files, merged in week 2."
+          ],
+          [
+            "Review decision",
+            null,
+            "r1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "c4",
+        "kind": "change",
+        "title": "Cache popular searches",
+        "meta": "#333, written by an agent",
+        "body": "Caches the results of the most common searches. It repeats the mistake from #291, and review did not catch it.",
+        "ev": [
+          [
+            "Change",
+            "#333, 2 files, merged in week 6."
+          ],
+          [
+            "Review decision",
+            null,
+            "r4"
+          ],
+          [
+            "Production result",
+            null,
+            "p2"
+          ]
+        ]
+      },
+      {
+        "id": "r2",
+        "kind": "review",
+        "title": "Approved",
+        "meta": "Review of #305 by Ravi",
+        "quote": "Good. One query for the page, not one per result.",
+        "ev": [
+          [
+            "Review comment",
+            "On the pull request, week 3."
+          ],
+          [
+            "Change",
+            null,
+            "c2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ]
+      },
+      {
+        "id": "r3",
+        "kind": "review",
+        "title": "Changes requested: a query inside the loop",
+        "meta": "Review of #318 by Noor",
+        "quote": "This looks up each candidate one at a time. Batch it, as #305 does.",
+        "ev": [
+          [
+            "Review comment",
+            "On search/typo.py, week 4."
+          ],
+          [
+            "Change",
+            null,
+            "c3"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ]
+      },
+      {
+        "id": "r1",
+        "kind": "review",
+        "title": "Changes requested: the cache never expires",
+        "meta": "Review of #291 by Noor",
+        "quote": "Nothing ever clears this. Give every entry an expiry and say who owns it.",
+        "ev": [
+          [
+            "Review comment",
+            "On search/facets.py, week 2."
+          ],
+          [
+            "Change",
+            null,
+            "c1"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "r4",
+        "kind": "review",
+        "title": "Approved in one pass",
+        "meta": "Review of #333 by Ravi",
+        "body": "Approved with no comments. Nobody noticed the cache had no expiry.",
+        "ev": [
+          [
+            "Review",
+            "One round, 9 minutes, week 6."
+          ],
+          [
+            "Change",
+            null,
+            "c4"
+          ]
+        ]
+      },
+      {
+        "id": "p1",
+        "kind": "prod",
+        "title": "p95 down from 620 to 470 ms",
+        "meta": "Weeks 3 to 5",
+        "body": "After #305, the slowest searches got 150 ms faster. It is the largest single move toward the outcome.",
+        "ev": [
+          [
+            "Metric",
+            "Search p95: 620 ms down to 470 ms."
+          ],
+          [
+            "Change",
+            null,
+            "c2"
+          ],
+          [
+            "Lesson",
+            null,
+            "l2"
+          ]
+        ]
+      },
+      {
+        "id": "p2",
+        "kind": "prod",
+        "title": "Incident INC-221: stale results",
+        "meta": "Week 7",
+        "body": "Popular searches showed out-of-date results for 6 hours, because nothing cleared the cache from #333.",
+        "ev": [
+          [
+            "Incident",
+            "INC-221: stale results on popular searches for 6 hours."
+          ],
+          [
+            "Change",
+            null,
+            "c4"
+          ],
+          [
+            "Lesson",
+            null,
+            "l1"
+          ]
+        ]
+      },
+      {
+        "id": "l2",
+        "kind": "lesson",
+        "title": "Batch lookups. Never query inside a loop over results",
+        "meta": "From review and production",
+        "body": "Applies to any code that walks a page of results.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r3"
+          ],
+          [
+            "Seen working",
+            null,
+            "p1"
+          ],
+          [
+            "Report",
+            "Recurred 5 times in agent changes."
+          ]
+        ]
+      },
+      {
+        "id": "l1",
+        "kind": "lesson",
+        "title": "Every cache entry has an expiry and an owner",
+        "meta": "From review and production",
+        "body": "Applies to anything written to the search cache.",
+        "ev": [
+          [
+            "First caught",
+            null,
+            "r1"
+          ],
+          [
+            "Later caused",
+            null,
+            "p2"
+          ],
+          [
+            "Report",
+            "Recurred 3 times in agent changes."
+          ]
+        ]
+      }
+    ],
+    "edges": [
+      "o-c1",
+      "o-c2",
+      "o-c3",
+      "o-c4",
+      "c1-r1",
+      "c2-r2",
+      "c3-r3",
+      "c4-r4",
+      "c2-p1",
+      "c4-p2",
+      "r1-l1",
+      "p2-l1",
+      "r2-l2",
+      "r3-l2",
+      "p1-l2"
+    ],
+    "mistakes": [
+      {
+        "title": "Query inside a loop over results",
+        "count": 5,
+        "cost": 1,
+        "sev": "Severity 3",
+        "first": {
+          "quote": "One query per result will not survive a 50-item page. Batch it.",
+          "src": "Ravi, review of #262, week 1"
+        },
+        "incident": "INC-219: p95 rose to 1.9 seconds for 40 minutes.",
+        "occ": [
+          [
+            "#262",
+            "Related products",
+            true
+          ],
+          [
+            "#274",
+            "Price lookups",
+            true
+          ],
+          [
+            "#288",
+            "Stock badges",
+            false,
+            "INC-219"
+          ],
+          [
+            "#318",
+            "Typo-tolerance pass",
+            true
+          ],
+          [
+            "#326",
+            "Brand filter",
+            true
+          ]
+        ]
+      },
+      {
+        "title": "Cache entry without an expiry",
+        "count": 3,
+        "cost": 2,
+        "sev": "Severity 2",
+        "first": {
+          "quote": "Nothing ever clears this. Give every entry an expiry and say who owns it.",
+          "src": "Noor, review of #291, week 2"
+        },
+        "incident": "INC-221: popular searches showed stale results for 6 hours.",
+        "occ": [
+          [
+            "#291",
+            "Facet counts",
+            true
+          ],
+          [
+            "#309",
+            "Suggestion list",
+            true
+          ],
+          [
+            "#333",
+            "Popular searches",
+            false,
+            "INC-221"
+          ]
+        ]
+      },
+      {
+        "title": "Benchmark run on a ten-item fixture",
+        "count": 2,
+        "cost": 0,
+        "sev": null,
+        "first": {
+          "quote": "Ten products tells us nothing. Run it on the 50,000-item fixture.",
+          "src": "Ravi, review of #277, week 1"
+        },
+        "incident": null,
+        "occ": [
+          [
+            "#277",
+            "Ranking tweak",
+            true
+          ],
+          [
+            "#318",
+            "Typo-tolerance pass",
+            true
+          ]
+        ]
+      }
+    ],
+    "fed": {
+      "task": "Add an \"in stock nearby\" filter to search",
+      "mistakes": [
+        3,
+        0
+      ],
+      "cycles": [
+        3,
+        1
+      ],
+      "before": {
+        "context": [
+          "The task description",
+          "The repository README and style guide"
+        ],
+        "wrote": [
+          [
+            "Asks the stock service about each result, one call at a time.",
+            "Repeat mistake"
+          ],
+          [
+            "Caches stock answers with no expiry.",
+            "Repeat mistake"
+          ],
+          [
+            "Benchmarks the filter on a ten-item fixture.",
+            "Repeat mistake"
+          ]
+        ],
+        "checks": [],
+        "rounds": [
+          [
+            "Round 1",
+            "Reviewer asks for one batched stock call."
+          ],
+          [
+            "Round 2",
+            "Reviewer asks for a cache expiry and a real benchmark."
+          ],
+          [
+            "Round 3",
+            "Approved."
+          ]
+        ]
+      },
+      "after": {
+        "context": [
+          "The task description",
+          "The repository README and style guide"
+        ],
+        "lessons": [
+          "Batch lookups. Never query inside a loop over results.",
+          "Every cache entry has an expiry and an owner.",
+          "Benchmark on the 50,000-item fixture."
+        ],
+        "wrote": [
+          [
+            "Asks the stock service once for the whole page.",
+            "Lesson applied"
+          ],
+          [
+            "Caches stock answers for 60 seconds, owned by the Search squad.",
+            "Lesson applied"
+          ],
+          [
+            "Benchmarks on the 50,000-item fixture: p95 holds at 470 ms.",
+            "Lesson applied"
+          ]
+        ],
+        "checks": [
+          "no-query-in-result-loop",
+          "cache-entry-needs-expiry",
+          "benchmark-uses-full-fixture"
+        ],
+        "rounds": [
+          [
+            "Round 1",
+            "Approved."
+          ]
+        ]
+      }
+    }
+  }
+};
 
   var KINDS = {
     outcome: { one: 'Outcome', many: 'Outcome' },
@@ -1462,7 +2911,7 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var narrow = window.matchMedia('(max-width: 899px)');
 
-  var state = { outcome: 'checkout', tab: 0, node: 'o', sort: 'count', view: narrow.matches ? 'before' : 'both' };
+  var state = { outcome: 'media', tab: 0, node: 'o', sort: 'count', view: narrow.matches ? 'before' : 'both' };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -1790,32 +3239,11 @@ blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; col
   if (window.ResizeObserver) new ResizeObserver(drawEdges).observe($('#map-cols'));
   window.addEventListener('resize', drawEdges);
 
-  /* design partner note: built on this device, sent nowhere */
-  var form = $('#note-form');
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var name = form.elements.name.value.trim(), team = form.elements.team.value.trim(), outcome = form.elements.outcome.value.trim();
-    var lines = ['Hello,', '', 'I would like to be an Ontaloop design partner.', ''];
-    if (team) lines.push('Team: ' + team);
-    lines.push('Outcome I would audit first: ' + (outcome || '(to be decided)'));
-    lines.push('', 'I understand this is an early build and that the audit runs on sample data today.', '');
-    lines.push(name || '(your name)');
-    $('#nf-note').value = lines.join('\n');
-    $('#note-mail').href = 'mailto:hello@ontaloop.ai?subject=' + encodeURIComponent('Ontaloop design partner') + '&body=' + encodeURIComponent(lines.join('\n'));
-    $('#note-out').hidden = false;
-    $('#note-status').textContent = '';
-    $('#nf-note').focus();
-  });
-  $('#note-copy').addEventListener('click', function () {
-    var ta = $('#nf-note'), status = $('#note-status');
-    var done = function (ok) { status.textContent = ok ? 'Copied.' : 'Select the text and copy it by hand.'; };
-    ta.select();
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(false); });
-    } else {
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      done(ok);
+  // Offline previews cannot submit; the published form posts to FormSubmit.
+  $('#note-form').addEventListener('submit', function (ev) {
+    if (location.protocol === 'file:') {
+      ev.preventDefault();
+      $('#note-status').textContent = 'Please email hello@ontaloop.ai, or use the form on the live website.';
     }
   });
   /* the loop, playing */
