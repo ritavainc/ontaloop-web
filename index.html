@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontaloop: close the outer loop</title>
+<meta name="description" content="Coding agents speed up the inner loop. Ontaloop captures what review, production and results teach a team, so agents work toward the team's outcomes and the learning stays theirs.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111315'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23ff6b3d' stroke-width='2.5'/%3E%3Cpath d='M16 5a11 11 0 1 1-9.5 5.5' fill='none' stroke='%23f3f1ed' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>(function () {
+  try { if (localStorage.getItem('ontaloop-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { /* storage can be blocked */ }
+})();</script>
+<style>
+:root {
+  --ember: #ff6b3d;
+  --k-outcome: #ff6b3d;
+  --k-change: #8ab4d8;
+  --k-review: #c4a6f2;
+  --k-prod: #f0c04f;
+  --k-lesson: #7fd3a2;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --r: 16px;
+  --r-sm: 11px;
+  --wrap: 1180px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* dark is the default. A product window stays dark in both themes. */
+:root, .win {
+  color-scheme: dark;
+  --g0: #0b0c0e;
+  --g1: #111315;
+  --g2: #171a1d;
+  --g3: #1f2327;
+  --g4: #2a2f34;
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.17);
+  --text: #f3f1ed;
+  --muted: #b7bdc3;
+  --dim: #939ba2;
+  --ember-hi: #ff9069;
+  --ember-pale: #ffc4ad;
+  --ember-wash: rgba(255, 107, 61, 0.12);
+  --ember-line: rgba(255, 107, 61, 0.5);
+  --ember-deep: #25160f;
+  --bad: #ff9a8f;
+  --good: #7fd3a2;
+  --fill: rgba(255, 255, 255, 0.05);
+  --fill-hi: rgba(255, 255, 255, 0.1);
+  --fill-lo: rgba(255, 255, 255, 0.025);
+  --tag-bg: rgba(255, 255, 255, 0.08);
+  --card-top: rgba(255, 255, 255, 0.045);
+  --card-end: rgba(255, 255, 255, 0.015);
+  --card-shadow: none;
+  --hl-grad: linear-gradient(92deg, #ffd0bd 0%, #ff8a5f 45%, #ff5a2a 100%);
+  --link-hi: #ffb399;
+  --focus: #ffd3c2;
+  --top-bg: rgba(13, 14, 16, 0.86);
+  --hero-top: #0c0d0f;
+  --seg-bg: rgba(0, 0, 0, 0.35);
+  --axis: rgba(214, 218, 222, 0.5);
+  --axis2: rgba(214, 218, 222, 0.34);
+  --ring-line: rgba(255, 255, 255, 0.05);
+  --pill-shadow: 0 8px 26px -10px rgba(0, 0, 0, 0.9);
+}
+html[data-theme="light"], .section.light {
+  color-scheme: light;
+  --g0: #ebe7e0;
+  --g1: #f4f1ec;
+  --g2: #ffffff;
+  --g3: #f3efe9;
+  --g4: #e0dbd3;
+  --line: rgba(17, 19, 21, 0.12);
+  --line2: rgba(17, 19, 21, 0.24);
+  --text: #16181b;
+  --muted: #454b52;
+  --dim: #5d646c;
+  --ember-hi: #b8400f;
+  --ember-pale: #8f3410;
+  --ember-wash: rgba(255, 107, 61, 0.13);
+  --ember-line: rgba(200, 74, 30, 0.6);
+  --ember-deep: #ffe2d6;
+  --bad: #b3261e;
+  --good: #1c7449;
+  --fill: rgba(17, 19, 21, 0.04);
+  --fill-hi: rgba(17, 19, 21, 0.09);
+  --fill-lo: rgba(17, 19, 21, 0.03);
+  --tag-bg: rgba(17, 19, 21, 0.07);
+  --card-top: #fff;
+  --card-end: #fff;
+  --card-shadow: 0 1px 2px rgba(17, 19, 21, 0.05), 0 14px 34px -20px rgba(17, 19, 21, 0.28);
+  --hl-grad: linear-gradient(92deg, #f0662f 0%, #d9481a 55%, #b8360a 100%);
+  --link-hi: #8f3410;
+  --focus: #b8400f;
+  --top-bg: rgba(244, 241, 236, 0.88);
+  --hero-top: #fbf9f6;
+  --seg-bg: rgba(17, 19, 21, 0.06);
+  --axis: rgba(17, 19, 21, 0.4);
+  --axis2: rgba(17, 19, 21, 0.3);
+  --ring-line: rgba(17, 19, 21, 0.06);
+  --pill-shadow: 0 8px 22px -12px rgba(17, 19, 21, 0.35);
+}
+.section.light { --bg: #f4f1ec; background: var(--bg); color: var(--text); }
+html[data-theme="light"] .section.light { --bg: #fbf9f6; }
+html[data-theme="light"] .win, .section.light .win { box-shadow: 0 34px 90px -34px rgba(24, 14, 8, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--g1);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.015em; font-weight: 680; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 8.6vw, 6.6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.96; }
+h2 { font-size: clamp(1.95rem, 4.2vw, 3.2rem); font-weight: 760; letter-spacing: -0.038em; line-height: 1.04; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.05rem; }
+.hl { background: var(--hl-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+h2 .hl { display: block; padding-bottom: 0.08em; }
+a { color: var(--ember-hi); text-underline-offset: 3px; }
+a:hover { color: var(--link-hi); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: max(0.92em, 15px); }
+.num { font-variant-numeric: tabular-nums; }
+.k-outcome { --kc: var(--k-outcome); }
+.k-change { --kc: var(--k-change); }
+.k-review { --kc: var(--k-review); }
+.k-prod { --kc: var(--k-prod); }
+.k-lesson { --kc: var(--k-lesson); }
+
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.narrow { max-width: 880px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ember); color: #1b0b05; padding: 10px 14px; border-radius: 8px; font-weight: 650; z-index: 50; }
+.skip:focus { top: 12px; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 40; background: var(--top-bg); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 720; font-size: 1.25rem; letter-spacing: -0.035em; }
+.brand:hover { color: var(--text); }
+.brand svg { transition: transform 0.6s var(--ease); }
+.brand:hover svg { transform: rotate(-90deg); }
+.nav { order: 2; display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.theme-btn { order: 3; flex: none; display: inline-grid; place-items: center; width: 42px; height: 42px; margin-left: 10px; padding: 0; border-radius: 50%; border: 1px solid var(--line2); background: var(--fill); color: var(--text); transition: background 0.15s; }
+.theme-btn:hover { background: var(--fill-hi); }
+.theme-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-moon, html[data-theme="light"] .theme-btn .i-sun { display: none; }
+html[data-theme="light"] .theme-btn .i-moon { display: block; }
+.nav a:not(.btn) { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 15px; white-space: nowrap; transition: color 0.15s, background 0.15s; }
+.nav a:not(.btn):hover, .nav a[aria-current="page"] { color: var(--text); background: var(--fill-hi); }
+.nav .btn { margin-left: 10px; white-space: nowrap; }
+.menu-btn { display: none; margin-left: 8px; background: var(--fill); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 18px; font-size: 15px; font-weight: 600; }
+@media (max-width: 1140px) {
+  .menu-btn { display: inline-block; }
+  .theme-btn { order: 0; margin-left: auto; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px 20px 20px; background: var(--g0); border-bottom: 1px solid var(--line); }
+  .nav.is-open { display: flex; }
+  .nav a:not(.btn) { padding: 12px 12px; font-size: 16px; border-radius: 10px; }
+  .nav .btn { margin: 10px 0 0; }
+}
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; border-radius: 999px; border: 1px solid var(--line2); background: var(--fill); color: var(--text); font-weight: 640; font-size: 16px; text-decoration: none; text-align: center; transition: background 0.18s, border-color 0.18s, transform 0.18s var(--ease), box-shadow 0.18s; }
+.btn:hover { background: var(--fill-hi); color: var(--text); transform: translateY(-1px); }
+.btn:disabled:hover { transform: none; background: var(--fill); }
+.btn-ember { background: linear-gradient(180deg, #ff7d52, #f95d2d); border-color: transparent; color: #1b0b05; box-shadow: 0 10px 34px -8px rgba(255, 107, 61, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.btn-ember:hover { background: linear-gradient(180deg, #ff9069, #ff6b3d); color: #1b0b05; box-shadow: 0 14px 40px -8px rgba(255, 107, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn-sm { min-height: 38px; padding: 6px 16px; font-size: 15px; }
+.btn-ghost { background: transparent; }
+
+/* sections */
+.section { --bg: var(--g1); position: relative; padding: clamp(64px, 9vw, 128px) 0; }
+.section::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line2) 20%, var(--line2) 80%, transparent); }
+.section.alt { --bg: var(--g0); background: var(--bg); }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--ember-hi); font-size: 15px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ember); flex: none; }
+.lede { color: var(--muted); font-size: clamp(1.1rem, 1.6vw, 1.28rem); max-width: 60ch; margin-top: 20px; }
+.sec-head { max-width: 800px; margin-bottom: clamp(32px, 4.5vw, 56px); }
+.sec-head p:not(.eyebrow) { color: var(--muted); margin-top: 18px; font-size: 1.15rem; max-width: 60ch; }
+
+/* page hero for inner pages */
+.phero { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 112px) 0 clamp(56px, 8vw, 104px); background: radial-gradient(1000px 520px at 85% 0%, rgba(255, 107, 61, 0.13), transparent 70%), var(--g1); }
+.phero-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.phero h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); }
+.phero-note { margin-top: 26px; color: var(--muted); font-size: 16px; max-width: 60ch; }
+@media (max-width: 900px) { .phero-in { grid-template-columns: 1fr; } }
+
+.card { background: linear-gradient(180deg, var(--card-top), var(--card-end)); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; box-shadow: var(--card-shadow); }
+.sample { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; border: 1px dashed var(--ember-line); background: var(--ember-wash); color: var(--ember-pale); font-size: 15px; font-weight: 620; white-space: nowrap; }
+.sample::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+.sample-note { color: var(--dim); font-size: 15px; }
+.pill { display: inline-block; margin-right: 8px; padding: 2px 11px; border-radius: 999px; border: 1px solid var(--ember-line); color: var(--ember-pale); font-weight: 650; font-size: 15px; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 6px; background: var(--tag-bg); color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.tag.bad { background: rgba(255, 120, 105, 0.14); color: var(--bad); }
+.tag.good { background: rgba(127, 211, 162, 0.14); color: var(--good); }
+.tag.ember { background: var(--ember-wash); color: var(--ember-pale); }
+blockquote.q { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; color: var(--text); font-size: 1.02rem; }
+
+/* segmented control */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--seg-bg); border: 1px solid var(--line); border-radius: 999px; }
+.seg button { background: transparent; border: 0; border-radius: 999px; padding: 8px 16px; min-height: 40px; color: var(--muted); font-size: 15px; font-weight: 600; transition: color 0.15s, background 0.15s; }
+.seg button:hover { color: var(--text); background: var(--fill-hi); }
+.seg button[aria-pressed="true"] { background: var(--g4); color: var(--text); box-shadow: inset 0 0 0 1px var(--line2); }
+@media (max-width: 620px) { .seg { border-radius: 18px; } }
+
+/* product window frame */
+.win { color: var(--text); background: var(--g0); border: 1px solid var(--line2); border-radius: 20px; box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 120px -60px rgba(255, 107, 61, 0.5); overflow: hidden; }
+.win-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.win-path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--dim); font-size: 15px; font-weight: 600; margin-right: auto; }
+.win-path i { font-style: normal; opacity: 0.5; }
+.win-path b { color: var(--text); font-weight: 620; }
+.win-body { padding: clamp(14px, 2.4vw, 26px); }
+
+/* scroll reveal: content is visible unless the script opts in */
+.js-rv .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0s); }
+.js-rv .rv.is-in { opacity: 1; transform: none; }
+
+/* what is built: a ledger, shared by every page */
+.ledger { border-top: 1px solid var(--line); }
+.ledger li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 28px; align-items: start; padding: 22px 4px; border-bottom: 1px solid var(--line); transition: background 0.2s; }
+.ledger li:hover { background: var(--fill-lo); }
+.ledger b { display: block; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; }
+.ledger p { color: var(--muted); margin-top: 4px; max-width: 68ch; }
+.st { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 650; padding-top: 3px; white-space: nowrap; }
+.st::before { content: ""; width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.st-built { color: var(--good); }
+.st-built::before { background: var(--good); box-shadow: 0 0 0 4px rgba(127, 211, 162, 0.16); }
+.st-not { color: var(--ember-hi); }
+.st-not::before { border: 2px solid var(--ember); }
+.st-later { color: var(--dim); }
+.st-later::before { border: 2px dashed var(--dim); }
+@media (max-width: 700px) { .ledger li { grid-template-columns: 1fr; padding: 18px 0; } }
+
+/* closing ask */
+.ask { background: var(--g0); overflow: hidden; }
+.ask::after { content: ""; position: absolute; right: -220px; bottom: -320px; width: 760px; height: 760px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 107, 61, 0.16), transparent 62%), repeating-radial-gradient(circle, transparent 0 46px, var(--ring-line) 46px 47px); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
+.ask > .wrap { position: relative; z-index: 1; }
+.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.next-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+@media (max-width: 860px) { .ask-grid { grid-template-columns: 1fr; } }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); background: var(--g0); padding: 40px 0 56px; color: var(--dim); font-size: 15px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
+.foot p { max-width: 60ch; }
+.foot strong { color: var(--muted); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-rv .rv { opacity: 1; transform: none; }
+}
+.ledger-note { margin-top: 18px; }
+
+/* tabs, numbered marks and step chips, shared by pages */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; border-bottom: 1px solid var(--line); }
+.tabs [role="tab"] { display: flex; align-items: center; justify-content: center; gap: 10px; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 14px 8px; color: var(--muted); font-weight: 640; font-size: 16px; border-radius: 8px 8px 0 0; }
+.tabs [role="tab"]:hover { color: var(--text); background: var(--g2); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--ember); background: var(--g2); }
+.tab-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--g4); font-size: 15px; flex: none; }
+[aria-selected="true"] .tab-n { background: var(--ember); color: #1b0b05; }
+.panel { padding-top: 22px; }
+.panel:focus-visible { outline-offset: 6px; }
+.flow-i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line2); color: var(--text); font-weight: 700; letter-spacing: 0; }
+.tabs.tabs-4 { grid-template-columns: repeat(4, 1fr); }
+.proof-k { display: block; color: var(--dim); font-size: 15px; font-weight: 650; }
+.curate-steps { display: flex; flex-wrap: wrap; gap: 8px; counter-reset: cs; }
+.curate-steps li { counter-increment: cs; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); font-weight: 620; font-size: 15px; color: var(--muted); }
+.curate-steps li::before { content: counter(cs); color: var(--dim); margin-right: 8px; }
+.curate-steps .is-gate { border-color: var(--ember); color: var(--text); background: var(--ember-deep); }
+.curate-steps .is-gate::before { color: var(--ember-hi); }
+@media (max-width: 620px) {
+  .tabs [role="tab"] { flex-direction: column; gap: 6px; padding: 10px 4px; font-size: 15px; line-height: 1.2; }
+}
+@media (max-width: 620px) { .tabs.tabs-4 { grid-template-columns: 1fr 1fr; } }
+/* hero */
+.hero { position: relative; overflow: hidden; min-height: min(880px, 94vh); display: flex; align-items: center; padding: clamp(56px, 8vw, 110px) 0; background: radial-gradient(1100px 640px at 78% 46%, rgba(255, 107, 61, 0.1), transparent 70%), linear-gradient(180deg, var(--hero-top), var(--g1)); }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 52%); mask-image: linear-gradient(90deg, transparent 6%, #000 52%); }
+.hero-in { position: relative; z-index: 1; }
+.hero-in > * { animation: rise 0.9s var(--ease) both; }
+.hero-in > :nth-child(2) { animation-delay: 0.08s; }
+.hero-in > :nth-child(3) { animation-delay: 0.18s; }
+.hero-in > :nth-child(4) { animation-delay: 0.26s; }
+.hero-in > :nth-child(5) { animation-delay: 0.34s; }
+.hero-in > :nth-child(6) { animation-delay: 0.42s; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.hero h1 .hl { display: block; padding-bottom: 0.06em; }
+.hero-strap span { display: block; }
+.hero-strap { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 720; letter-spacing: -0.025em; line-height: 1.2; margin-top: 30px; max-width: 24em; }
+.hero .lede { max-width: 54ch; margin-top: 14px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero-status { margin-top: 30px; color: var(--muted); font-size: 16px; max-width: 56ch; }
+@media (max-width: 899px) {
+  .hero { align-items: flex-start; min-height: 0; padding-bottom: 360px; }
+  .hero-art { -webkit-mask-image: linear-gradient(180deg, transparent calc(100% - 400px), #000 calc(100% - 310px)); mask-image: linear-gradient(180deg, transparent calc(100% - 400px), #000 calc(100% - 310px)); }
+}
+
+/* two loops */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.loop-card { padding: clamp(24px, 3vw, 36px); }
+.loop-card.is-outer { border-color: var(--ember-line); background: linear-gradient(180deg, rgba(255, 107, 61, 0.1), var(--card-end) 60%); }
+.loop-kicker { color: var(--dim); font-size: 15px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 10px; }
+.loop-card.is-outer .loop-kicker { color: var(--ember-hi); }
+.loop-card h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 740; letter-spacing: -0.03em; }
+.loop-time { margin-top: 14px; font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; color: var(--dim); }
+.loop-card.is-outer .loop-time { color: var(--ember-hi); }
+.loop-card dl { margin: 26px 0 0; display: grid; gap: 16px; }
+.loop-card dl > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.loop-card dt { color: var(--dim); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.loop-card dd { margin: 0; color: var(--muted); }
+.gap-line { margin-top: clamp(30px, 4vw, 48px); font-size: clamp(1.25rem, 2.4vw, 1.9rem); line-height: 1.3; letter-spacing: -0.02em; font-weight: 560; max-width: 34em; color: var(--muted); }
+.gap-line strong { color: var(--text); font-weight: 720; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+
+/* three parts */
+.parts { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+.ring { width: min(100%, 440px); justify-self: center; }
+.ring-art { position: relative; aspect-ratio: 1; }
+.ring-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.r-axis { fill: none; stroke: var(--axis); stroke-width: 0.6; stroke-dasharray: 1.4 1.8; }
+.r-arc { fill: none; stroke: url(#arc-g); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 1.8s var(--ease) 0.2s; }
+.js-rv .ring:not(.is-in) .r-arc { stroke-dashoffset: 1; }
+.r-arc-head { fill: #ff7a4c; }
+.r-inner { fill: none; stroke: var(--ember-line); stroke-width: 0.6; stroke-dasharray: 1.2 1.6; }
+.r-core { fill: var(--ember-deep); stroke: var(--ember); stroke-width: 0.9; filter: drop-shadow(0 0 5px rgba(255, 107, 61, 0.7)); }
+.r-dot { fill: var(--ember); }
+.r-dot2 { fill: var(--text); }
+.r-spin, .r-orbit { transform-origin: 50px 50px; }
+.r-spin { animation: spin 2.6s linear infinite; }
+.r-orbit { animation: spin 16s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rl { position: absolute; transform: translate(-50%, -50%); padding: 5px 16px; border-radius: 999px; background: var(--g1); border: 1px solid var(--line2); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.rl-axis { left: 50%; top: 5%; }
+.rl-arc { left: 84%; top: 50%; border-color: var(--ember); color: var(--ember-pale); background: var(--ember-deep); }
+.rl-core { left: 50%; top: 50%; background: none; border: 0; padding: 0; color: var(--ember-pale); }
+.ring figcaption { color: var(--dim); font-size: 15px; text-align: center; margin: 10px auto 0; max-width: 34ch; }
+.part-list { border-top: 1px solid var(--line); }
+.part { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.part h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 770; letter-spacing: -0.035em; }
+.part-role { font-weight: 650; font-size: 1.1rem; margin-top: 8px; }
+.part p:not(.part-role) { color: var(--muted); margin-top: 6px; max-width: 56ch; }
+.part a { display: inline-block; margin-top: 12px; font-weight: 620; }
+@media (max-width: 900px) { .parts { grid-template-columns: 1fr; } .ring { width: min(100%, 360px); } }
+
+/* audit shell */
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 22px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: rgba(255, 255, 255, 0.02); }
+.glance > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 20px; border-left: 1px solid var(--line); }
+.glance > div:first-child { border-left: 0; }
+.glance dd { font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 790; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.glance > div:last-child dd { color: var(--ember-hi); }
+.glance dt { color: var(--dim); font-size: 15px; margin-top: 8px; }
+@media (max-width: 760px) {
+  .glance { grid-template-columns: 1fr 1fr; }
+  .glance > div:nth-child(3) { border-left: 0; }
+  .glance > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+.audit-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.audit-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.audit-pick-label, .report-bar > span { color: var(--dim); font-size: 15px; font-weight: 650; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.panel-head p { color: var(--muted); margin-top: 6px; }
+.panel-next { display: flex; justify-content: flex-end; margin-top: 22px; }
+
+/* outcome meter */
+.meter { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; align-items: center; background: var(--g2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 18px; margin-bottom: 20px; }
+.meter-name { font-weight: 650; }
+.meter-name small { display: block; color: var(--dim); font-size: 15px; font-weight: 500; }
+.meter-track { position: relative; height: 10px; border-radius: 99px; background: var(--g4); }
+.meter-fill { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, #c9431c, var(--ember)); }
+.meter-scale { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; color: var(--muted); font-size: 15px; }
+.meter-scale b { color: var(--text); }
+@media (max-width: 700px) { .meter { grid-template-columns: 1fr; } }
+
+/* outcome map */
+.map { position: relative; }
+.map-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.map-edges path { fill: none; stroke: var(--line2); stroke-width: 1.4; opacity: 0.8; }
+.map-edges path.is-on { stroke: var(--ember); stroke-width: 2.2; opacity: 1; }
+.map-edges path.is-off { opacity: 0.25; }
+.map-cols { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: clamp(36px, 5vw, 64px); align-items: center; }
+.map-col { display: flex; flex-direction: column; gap: 12px; }
+.map-col > h4:not(:first-child) { margin-top: 14px; }
+.map-col > h4 { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 650; letter-spacing: 0; }
+.map-col > h4::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--kc); flex: none; }
+.k-outcome { --kc: var(--k-outcome); }
+.k-change { --kc: var(--k-change); }
+.k-review { --kc: var(--k-review); }
+.k-prod { --kc: var(--k-prod); }
+.k-lesson { --kc: var(--k-lesson); }
+.node { display: block; width: 100%; text-align: left; background: var(--g2); border: 1px solid var(--line2); border-left: 4px solid var(--kc); border-radius: 10px; padding: 10px 12px; transition: opacity 0.15s, border-color 0.15s, background 0.15s; }
+.node:hover { background: var(--g3); }
+.node-title { display: block; font-size: 15px; font-weight: 620; line-height: 1.3; }
+.node-meta { display: block; color: var(--dim); font-size: 15px; line-height: 1.3; margin-top: 4px; }
+.node.is-linked { border-color: var(--ember-line); border-left-color: var(--kc); }
+.node.is-dim { opacity: 0.5; }
+.node[aria-pressed="true"] { background: var(--ember-deep); border-color: var(--ember); border-left-color: var(--kc); box-shadow: 0 0 0 1px var(--ember); }
+@media (max-width: 899px) {
+  .map-edges { display: none; }
+  .map-cols { grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
+  .map-col { gap: 10px; }
+  .node.is-dim { opacity: 0.6; }
+}
+
+/* evidence panel */
+.evidence { margin-top: 20px; background: var(--g2); border: 1px solid var(--ember-line); border-radius: var(--r); padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; }
+.ev-kind { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 650; }
+.ev-kind::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--kc); }
+.evidence h4 { font-size: 1.2rem; margin: 8px 0 4px; }
+.ev-meta { color: var(--dim); font-size: 15px; }
+.ev-body { color: var(--muted); margin-top: 12px; }
+.evidence blockquote { margin-top: 12px; }
+.ev-list-title { color: var(--dim); font-size: 15px; font-weight: 650; margin-bottom: 8px; }
+.ev-list li { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+.ev-list li:first-child { border-top: 0; padding-top: 0; }
+.ev-link { background: none; border: 0; padding: 0; text-align: left; color: var(--ember-hi); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; }
+.ev-link:hover { color: #ffb399; }
+@media (max-width: 899px) {
+  .evidence { grid-template-columns: 1fr; margin: 4px 0 6px; padding: 16px; }
+}
+
+/* report */
+.report-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+.report { display: grid; gap: 14px; }
+.report > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 18px; background: var(--g2); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.rank { grid-row: 1 / span 3; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--g4); font-size: 1.35rem; font-weight: 700; }
+.report > li:first-child .rank { background: var(--ember); color: #1b0b05; }
+.r-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.r-count { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; white-space: nowrap; }
+.r-count b { color: var(--text); font-size: 1.05rem; }
+.pips { display: inline-flex; gap: 4px; }
+.pips i { width: 10px; height: 18px; border-radius: 3px; background: var(--ember); }
+.r-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-top: 14px; }
+.r-fact-title { color: var(--dim); font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+.r-fact p { color: var(--muted); font-size: 16px; }
+.r-fact .src { color: var(--dim); font-size: 15px; margin-top: 6px; }
+.r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.r-toggle { background: none; border: 0; padding: 4px 0; color: var(--ember-hi); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.r-occ { grid-column: 2; margin-top: 10px; display: grid; gap: 6px; }
+.r-occ li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; color: var(--muted); font-size: 16px; }
+@media (max-width: 720px) {
+  .report > li { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .r-foot .tag, .r-occ .tag { white-space: normal; }
+  .r-count { white-space: normal; }
+  .rank { grid-row: auto; width: 40px; height: 40px; font-size: 1.15rem; }
+  .r-facts { grid-template-columns: 1fr; }
+  .r-occ { grid-column: 1; }
+}
+
+/* before / after */
+.fed-task { background: var(--g2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 18px; margin-bottom: 14px; }
+.fed-task span { color: var(--dim); font-size: 15px; font-weight: 650; display: block; }
+.fed-task b { font-size: 1.1rem; }
+.fed-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.fed-sum > div { background: var(--g2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 18px; }
+.fed-sum .is-saved { border-color: var(--ember-line); background: var(--ember-deep); }
+.fed-sum span { display: block; color: var(--dim); font-size: 15px; font-weight: 650; }
+.fed-sum b { font-size: 1.6rem; letter-spacing: -0.02em; }
+.fed-sum b i { font-style: normal; color: var(--dim); font-weight: 500; padding: 0 4px; }
+.fed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.fed-bar > span { color: var(--dim); font-size: 15px; font-weight: 650; }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.ba[data-view="before"], .ba[data-view="after"] { grid-template-columns: 1fr; }
+.ba[data-view="before"] .ba-after, .ba[data-view="after"] .ba-before { display: none; }
+.ba-col { background: var(--g2); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.ba-after { border-color: rgba(127, 211, 162, 0.45); }
+.ba-col > h4 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin-bottom: 4px; }
+.ba-col > h4 span { font-size: 15px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+.ba-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ba-block h5 { margin: 0 0 8px; color: var(--dim); font-size: 15px; font-weight: 650; }
+.ba-block li { display: grid; gap: 4px; padding: 7px 0; color: var(--muted); font-size: 16px; }
+.ba-block li .tag { justify-self: start; }
+.ba-block li.is-new { color: var(--text); }
+.ba-none { color: var(--dim); font-size: 16px; }
+.ba-rounds li { grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+.ba-rounds li b { color: var(--text); font-weight: 620; white-space: nowrap; }
+.ba-total { margin-top: 10px; font-weight: 650; }
+@media (max-width: 899px) {
+  .ba { grid-template-columns: 1fr; }
+  .fed-sum { grid-template-columns: 1fr; }
+}
+
+.takeaway { margin: clamp(32px, 5vw, 56px) auto 0; max-width: 820px; text-align: center; }
+.takeaway figcaption { color: var(--dim); font-size: 15px; font-weight: 650; margin-bottom: 12px; }
+.takeaway blockquote { font-size: clamp(1.25rem, 2.6vw, 1.85rem); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.takeaway blockquote::before { content: "\201C"; color: var(--ember); }
+.takeaway blockquote::after { content: "\201D"; color: var(--ember); }
+
+/* faq */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 18px 40px 18px 0; font-weight: 640; font-size: 1.12rem; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--ember-hi); font-size: 1.5rem; font-weight: 400; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); padding: 0 0 20px; max-width: 68ch; }
+
+/* ask */
+.ask-list { margin-top: 26px; display: grid; gap: 12px; }
+.ask-list li { color: var(--muted); padding-left: 18px; border-left: 2px solid var(--ember); }
+.ask-list strong { color: var(--text); }
+.note-form { display: grid; gap: 8px; }
+.note-form h3 { margin-bottom: 2px; }
+.note-form label { font-size: 15px; font-weight: 620; margin-top: 10px; }
+.note-form input, .note-form textarea { width: 100%; background: var(--g0); border: 1px solid var(--line2); border-radius: 9px; padding: 11px 13px; font-size: 16px; }
+.note-form textarea { resize: vertical; line-height: 1.45; }
+.note-form input::placeholder { color: var(--dim); }
+.note-form > .btn { margin-top: 14px; justify-self: start; }
+#note-out { display: grid; gap: 8px; margin-top: 8px; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
+
+/* how it works: data first */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.flow > li { position: relative; }
+.flow > li + li::before { content: ""; position: absolute; left: -19px; top: 50px; width: 18px; height: 2px; background: linear-gradient(90deg, var(--line2), var(--ember)); }
+.flow-art { display: block; width: 120px; height: 72px; margin-bottom: 20px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.flow-art .a { stroke: var(--ember); }
+.flow-art .f { fill: var(--ember); }
+.flow .is-core .flow-i { border-color: var(--ember); }
+.flow-k { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--dim); font-size: 15px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 8px; }
+.flow-k .tag { text-transform: none; letter-spacing: 0; }
+.flow h3 { font-size: 1.4rem; letter-spacing: -0.03em; font-weight: 740; line-height: 1.15; margin-bottom: 10px; }
+.flow p { color: var(--muted); }
+.flow p.flow-k { color: var(--dim); }
+.flow .is-core { border-color: var(--ember-line); background: linear-gradient(180deg, rgba(255, 107, 61, 0.12), var(--card-end) 65%); }
+.flow .is-core .flow-k { color: var(--ember-hi); }
+.flow-back { position: relative; margin: 12px 12.5% 0; height: 52px; border: 1.5px dashed var(--ember-line); border-top: 0; border-radius: 0 0 30px 30px; color: var(--ember-pale); font-weight: 600; }
+.flow-back::before { content: ""; position: absolute; left: -7px; top: -5px; border: 6px solid transparent; border-top: 0; border-bottom: 9px solid var(--ember); }
+.flow-back span { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); background: var(--bg); padding: 0 16px; white-space: nowrap; }
+.curate { margin-top: 60px; display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; padding: 24px 26px; border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(180deg, var(--card-top), var(--card-end)); }
+.curate h3 { font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+.curate p { color: var(--muted); }
+.flow-note { margin-top: 30px; max-width: 80ch; }
+@media (max-width: 1100px) {
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow > li + li::before, .flow-back::before { display: none; }
+  .flow-back { margin: 18px 0 0; height: auto; border: 1px dashed var(--ember-line); border-radius: 999px; padding: 12px 22px; text-align: center; }
+  .flow-back span { position: static; transform: none; background: none; padding: 0; white-space: normal; }
+  .curate { margin-top: 36px; }
+  .curate { grid-template-columns: 1fr; }
+  .curate .btn { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow-back { border-radius: var(--r); }
+}
+.glance-note { margin: -10px 0 22px; }
+
+/* one lesson with its proof, right under the hero */
+.proof { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.proof .sec-head { margin-bottom: 0; }
+.proof .sec-head .btn { margin-top: 28px; }
+.lesson h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 740; letter-spacing: -0.03em; margin: 10px 0 18px; }
+.rungs { display: flex; flex-wrap: wrap; gap: 8px; }
+.rungs li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line2); color: var(--dim); font-size: 15px; font-weight: 620; }
+.rungs li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
+.rungs .is-done { color: var(--muted); }
+.rungs .is-done::before { background: var(--good); border-color: var(--good); }
+.rungs .is-now { color: var(--text); border-color: var(--ember); background: var(--ember-deep); }
+.rungs .is-now::before { background: var(--ember); border-color: var(--ember); box-shadow: 0 0 0 4px rgba(255, 107, 61, 0.2); }
+.proof-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.proof-list li { background: var(--g2); border: 1px solid var(--line); border-left: 4px solid var(--kc); border-radius: 10px; padding: 14px 16px; }
+.proof-list p, .proof-list blockquote { margin-top: 6px; font-weight: 620; line-height: 1.35; }
+.proof-list blockquote::before { content: "\201C"; color: var(--ember); }
+.proof-list blockquote::after { content: "\201D"; color: var(--ember); }
+.proof-src { display: block; margin-top: 6px; color: var(--muted); font-size: 15px; }
+.served { margin-top: 12px; border: 1px solid var(--ember-line); border-radius: 10px; background: var(--ember-deep); padding: 14px 16px; }
+.served .proof-k { color: var(--ember-pale); }
+.served p { margin-top: 6px; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 1020px) {
+  .proof { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .proof-list { grid-template-columns: 1fr; }
+}
+
+/* the journey: data, information, claim, knowledge */
+.jr-panel { min-height: 428px; }
+.jr-say { color: var(--text); font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin-bottom: 16px; max-width: 46ch; }
+.raw { display: grid; gap: 6px; }
+.raw li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 9px 12px; border-radius: 9px; background: var(--g2); border: 1px solid var(--line); border-left: 4px solid var(--kc); font-size: 15px; }
+.raw-src { color: var(--dim); font-weight: 650; }
+.raw-what { color: var(--muted); }
+.raw-what b { color: var(--text); font-weight: 650; margin-right: 6px; }
+.raw-when { color: var(--dim); white-space: nowrap; }
+.jr-links { margin-top: 0; }
+.claim { border: 1px dashed var(--ember-line); border-radius: var(--r-sm); padding: 18px; background: var(--g2); }
+.claim h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-weight: 740; letter-spacing: -0.03em; margin: 10px 0 14px; }
+.claim-facts { display: grid; gap: 0; }
+.claim-facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.claim-facts dt { color: var(--dim); font-size: 15px; font-weight: 650; }
+.claim-facts dd { margin: 0; color: var(--text); font-size: 16px; }
+.jr-panel .served { margin-top: 18px; }
+.jr-after { margin-top: 14px; }
+.jr-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 620px) {
+  .jr-panel { min-height: 0; }
+  .raw li { grid-template-columns: 1fr auto; }
+  .raw-what { grid-column: 1 / -1; grid-row: 2; }
+  .claim-facts > div { grid-template-columns: 1fr; }
+}
+
+/* kinds of work */
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.work-grid li { display: flex; flex-direction: column; }
+.work-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }
+.work-grid h3 { font-size: 1.6rem; font-weight: 760; letter-spacing: -0.035em; }
+.work-grid p { color: var(--muted); }
+.work-grid a { margin-top: auto; padding-top: 16px; font-weight: 620; }
+.work-note { margin-top: 22px; max-width: 80ch; }
+@media (max-width: 980px) { .work-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } }
+
+/* many organisations */
+#orgs .sec-head .sample-note { margin-top: 18px; font-size: 15px; }
+.org-pick { margin-bottom: 18px; }
+.org > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.org dt { color: var(--dim); font-size: 15px; font-weight: 650; }
+.org dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.org-wall { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+.org-wall .tag { margin-right: 8px; }
+@media (max-width: 620px) { .org > div { grid-template-columns: 1fr; } }
+
+/* what sets it apart */
+.apart-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.apart-grid li { grid-column: span 2; display: flex; flex-direction: column; }
+.apart-grid li.apart-wide { grid-column: span 3; }
+.apart-k { color: var(--ember-hi); font-size: 15px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
+.apart-grid h3 { font-size: 1.6rem; font-weight: 760; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 8px; }
+.apart-grid p:not(.apart-k) { color: var(--muted); }
+.apart-grid a { margin-top: auto; padding-top: 16px; font-weight: 620; }
+@media (max-width: 980px) { .apart-grid li, .apart-grid li.apart-wide { grid-column: span 3; } .apart-grid li:last-child { grid-column: span 6; } }
+@media (max-width: 640px) { .apart-grid li, .apart-grid li.apart-wide, .apart-grid li:last-child { grid-column: span 6; } }
+
+/* the five levels */
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.levels::before { content: ""; position: absolute; left: 20px; right: 20px; top: 19px; height: 2px; background: var(--line2); }
+.levels li { position: relative; padding: 0 18px 0 0; }
+.lv-n { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--g2); border: 2px solid var(--line2); color: var(--dim); font-weight: 720; margin-bottom: 16px; }
+.levels li.is-here .lv-n { background: var(--ember); border-color: var(--ember); color: #1a0d07; box-shadow: 0 0 0 6px rgba(255, 107, 61, 0.2); }
+.levels h3 { font-size: 1.3rem; font-weight: 740; letter-spacing: -0.03em; color: var(--muted); }
+.levels li.is-here h3 { color: var(--text); }
+.levels p { color: var(--dim); font-size: 16px; margin: 6px 0 10px; }
+.levels li.is-here p { color: var(--muted); }
+@media (max-width: 900px) {
+  .levels { grid-template-columns: 1fr; gap: 22px; }
+  .levels::before { left: 19px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
+  .levels li { padding: 0 0 0 60px; }
+  .lv-n { position: absolute; left: 0; top: 0; margin: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="Ontaloop home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="none" stroke="#ff6b3d" stroke-width="2.6"/><path d="M16 3a13 13 0 1 1-11.3 6.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="4.7" cy="9.6" r="2.5" fill="#ff6b3d"/></svg>
+      <span>ontaloop</span>
+    </a>
+    <button class="theme-btn" type="button" aria-label="Switch to light theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="outcome-graph.html#trust">Charter</a>
+      <a href="engine.html">Circuit</a>
+      <a href="outcome-graph.html">Core</a>
+      <a href="knowledge-graph.html">Knowledge graph</a>
+      <a href="#audit">The audit</a>
+      <a href="#status">What is built</a>
+      <a class="btn btn-ember btn-sm" href="#partner">Become a design partner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <canvas class="hero-art" id="hero-art" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Curated knowledge for coding agents</p>
+    <h1>Close the <span class="hl">outer loop.</span></h1>
+    <p class="hero-strap"><span>Your team already learned it.</span> <span>Your agent should know it.</span></p>
+    <p class="lede">Ontaloop turns what review, production and results teach your team into lessons your people approve, and serves them to your agents. The learning stays yours.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ember" href="engine.html">Build with Ontaloop</a>
+      <a class="btn btn-ghost" href="engine.html#ask">Ask Ontaloop</a>
+    </div>
+    <p class="hero-status"><span class="pill">Early build</span> Scripted demos on sample data. <a href="#status">See what is built.</a></p>
+  </div>
+</section>
+
+<section class="section light" id="proof">
+  <div class="wrap proof">
+    <div class="sec-head rv">
+      <p class="eyebrow">From data to knowledge</p>
+      <h2>Your team's lessons. <span class="hl">With the proof attached.</span></h2>
+      <p>Follow one lesson from raw records to knowledge an agent can use. Records become information when they are linked. Information becomes a claim when a lesson is proposed. A claim becomes knowledge when a person approves it.</p>
+      <a class="btn" href="#audit">Try the audit on sample data</a>
+    </div>
+    <div class="win rv" id="journey" style="--d:.1s">
+      <div class="win-bar">
+        <span class="win-path">ontaloop <i>/</i> core <i>/</i> <b>one lesson</b></span>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="win-body">
+        <div class="jr-top">
+          <div class="tabs tabs-4" role="tablist" aria-label="From data to knowledge">
+            <button role="tab" id="jt-0" aria-controls="jp-0" aria-selected="true" type="button"><span class="tab-n">1</span>Data</button>
+            <button role="tab" id="jt-1" aria-controls="jp-1" aria-selected="false" tabindex="-1" type="button"><span class="tab-n">2</span>Information</button>
+            <button role="tab" id="jt-2" aria-controls="jp-2" aria-selected="false" tabindex="-1" type="button"><span class="tab-n">3</span>Claim</button>
+            <button role="tab" id="jt-3" aria-controls="jp-3" aria-selected="false" tabindex="-1" type="button"><span class="tab-n">4</span>Knowledge</button>
+          </div>
+        </div>
+
+        <div class="panel jr-panel" role="tabpanel" id="jp-0" aria-labelledby="jt-0" tabindex="0">
+          <p class="jr-say">Six records in three tools. Nothing connects them.</p>
+          <ul class="raw">
+            <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#482</b> "A retry here can charge the card twice."</span><span class="raw-when">Week 2</span></li>
+            <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#519</b> "Same problem. This retry needs the key."</span><span class="raw-when">Week 4</span></li>
+            <li class="k-review"><span class="raw-src">Code review</span><span class="raw-what"><b>#536</b> "Retry without the key again."</span><span class="raw-when">Week 5</span></li>
+            <li class="k-change"><span class="raw-src">Code review</span><span class="raw-what"><b>#544</b> Approved in one pass. No comments.</span><span class="raw-when">Week 6</span></li>
+            <li class="k-prod"><span class="raw-src">Incident tool</span><span class="raw-what"><b>INC-207</b> 41 orders submitted twice.</span><span class="raw-when">Week 7</span></li>
+            <li class="k-outcome"><span class="raw-src">Dashboard</span><span class="raw-what"><b>Checkout error rate</b> 1.9% to 2.3%.</span><span class="raw-when">Week 7</span></li>
+          </ul>
+        </div>
+
+        <div class="panel jr-panel" role="tabpanel" id="jp-1" aria-labelledby="jt-1" tabindex="0" hidden>
+          <p class="jr-say">The same six records, linked. Now they say what happened, where, and what it cost.</p>
+          <ul class="proof-list jr-links">
+            <li class="k-review"><span class="proof-k">One pattern</span><p>A retry of a write with no idempotency key</p><span class="proof-src">In <span class="mono">payment/</span> and <span class="mono">checkout/</span></span></li>
+            <li class="k-change"><span class="proof-k">It came back</span><p>4 times in agent changes</p><span class="proof-src">Review caught #482, #519 and #536. It missed #544.</span></li>
+            <li class="k-prod"><span class="proof-k">It caused</span><p>Incident INC-207</p><span class="proof-src">41 orders submitted twice and refunded</span></li>
+            <li class="k-outcome"><span class="proof-k">It hurt this outcome</span><p>Cut checkout errors by 30%</p><span class="proof-src">The error rate rose from 1.9% to 2.3% that week</span></li>
+          </ul>
+        </div>
+
+        <div class="panel jr-panel" role="tabpanel" id="jp-2" aria-labelledby="jt-2" tabindex="0" hidden>
+          <p class="jr-say">Someone proposes a lesson and attaches the evidence. It is a claim. No agent sees it yet.</p>
+          <div class="claim">
+            <p class="ev-kind k-lesson">Proposed lesson</p>
+            <h3>Every retry of a write carries an idempotency key</h3>
+            <dl class="claim-facts">
+              <div><dt>Evidence attached</dt><dd>4 review decisions, 1 incident, 1 move in a metric</dd></div>
+              <div><dt>Waiting for</dt><dd>Tomas or Dara, the approvers this team named</dd></div>
+              <div><dt>Rule</dt><dd>The person who proposed it cannot approve it</dd></div>
+              <div><dt>Served to agents</dt><dd><span class="tag bad">Not yet</span></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel jr-panel lesson" role="tabpanel" id="jp-3" aria-labelledby="jt-3" tabindex="0" hidden>
+          <p class="jr-say">A named person approves it. Now it is knowledge, and it reaches the agent at the moment of work.</p>
+          <p class="ev-kind k-lesson">Lesson</p>
+          <h3>Every retry of a write carries an idempotency key</h3>
+          <ol class="rungs" aria-label="Where this lesson stands">
+            <li class="is-done">Seen</li>
+            <li class="is-done">Repeated</li>
+            <li class="is-done">Tied to an outcome</li>
+            <li class="is-now">Approved by Tomas</li>
+            <li>Proven or retired</li>
+          </ol>
+          <div class="served">
+            <span class="proof-k">What an agent gets when it opens <span class="mono">checkout/shipping.ts</span></span>
+            <p class="mono">Every retry of a write carries an idempotency key.</p>
+          </div>
+          <p class="sample-note jr-after">Results decide whether it stays. A lesson that stops helping is retired.</p>
+        </div>
+
+        <div class="jr-foot">
+          <button class="btn btn-sm" type="button" id="jr-play">Play the journey</button>
+          <button class="btn btn-sm btn-ember" type="button" id="jr-next">Next: information</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="loops">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Inner loop, outer loop</p>
+      <h2>Two loops. <span class="hl">Only one of them got faster.</span></h2>
+    </div>
+    <div class="two">
+      <article class="card loop-card rv">
+        <p class="loop-kicker">Inner loop</p>
+        <h3>Write, run, fix.</h3>
+        <p class="loop-time">Minutes</p>
+        <dl>
+          <div><dt>What happens</dt><dd>A change goes from a prompt to passing tests in one sitting. This is where coding agents work today.</dd></div>
+          <div><dt>What it remembers</dt><dd>Whatever fits in the session. When the session ends, it is gone.</dd></div>
+        </dl>
+      </article>
+      <article class="card loop-card is-outer rv" style="--d:.12s">
+        <p class="loop-kicker">Outer loop</p>
+        <h3>Review, ship, watch, measure.</h3>
+        <p class="loop-time">Days to weeks</p>
+        <dl>
+          <div><dt>What happens</dt><dd>The team finds out whether the change was right. A reviewer pushes back. Production holds or breaks. The number moves or it does not.</dd></div>
+          <div><dt>What it remembers</dt><dd>A great deal, in review threads, incident notes and dashboards. Nothing carries it back to the agent.</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="gap-line rv">So an agent repeats the mistake a reviewer flagged last month, and the team pays for the same lesson twice. <strong>Ontaloop is built for that gap.</strong></p>
+  </div>
+</section>
+
+<section class="section light" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How it works</p>
+      <h2>Data first. <span class="hl">Not AI first.</span></h2>
+      <p>Most tools start with a model and hope it finds the context. Ontaloop starts with what your team already produces, turns it into knowledge your people have approved, and serves that to whatever model or agent does the work.</p>
+    </div>
+    <ol class="flow">
+      <li class="card rv">
+        <svg class="flow-art" viewBox="0 0 120 72" aria-hidden="true"><path d="M8 12h34a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H24l-8 7v-7H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><path d="M11 21h24M11 28h15"/><path class="a" d="M64 12l13 23H51z"/><path class="a" d="M64 21v6M64 30.5v.5"/><path d="M86 60V26M86 60h32"/><path class="a" d="M90 52l8-9 7 5 10-14"/><path d="M4 60h66" stroke-dasharray="1 6"/></svg>
+        <p class="flow-k"><b class="flow-i">1</b> Data</p>
+        <h3>What your team already produces</h3>
+        <p>Review decisions, incidents, and the numbers behind each outcome.</p>
+      </li>
+      <li class="card rv is-core" style="--d:.08s">
+        <svg class="flow-art" viewBox="0 0 120 72" aria-hidden="true"><circle cx="10" cy="14" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="10" cy="58" r="5"/><path d="M16 15c24 2 30 15 48 19M16 36h48M16 57c24-2 30-15 48-19"/><circle class="a" cx="84" cy="36" r="19"/><path class="a" d="M75 36l6 7 12-14"/></svg>
+        <p class="flow-k"><b class="flow-i">2</b> Knowledge <span class="tag ember">Core</span></p>
+        <h3>Curated, not collected</h3>
+        <p>A repeated mistake becomes one lesson. It keeps its evidence and waits for an approver your team names.</p>
+      </li>
+      <li class="card rv" style="--d:.16s">
+        <svg class="flow-art" viewBox="0 0 120 72" aria-hidden="true"><path d="M10 6h26l14 14v46H10z"/><path d="M36 6v14h14"/><path d="M18 32h24M18 42h24M18 52h14"/><path d="M52 38h14" stroke-dasharray="1 5"/><rect class="a" x="68" y="23" width="48" height="30" rx="7"/><path class="a" d="M77 33h30M77 43h19"/></svg>
+        <p class="flow-k"><b class="flow-i">3</b> Context <span class="tag ember">Core</span></p>
+        <h3>Served at the moment of work</h3>
+        <p>Each agent gets the approved lessons for the files it is about to touch, whichever model you use.</p>
+      </li>
+      <li class="card rv" style="--d:.24s">
+        <svg class="flow-art" viewBox="0 0 120 72" aria-hidden="true"><circle cx="8" cy="48" r="4"/><path d="M12 48h18M58 48h26"/><path class="a" d="M44 34l14 14-14 14-14-14z"/><circle cx="44" cy="10" r="5"/><path d="M34 26c1-9 19-9 20 0"/><circle cx="102" cy="48" r="16"/><circle class="a f" cx="102" cy="48" r="5"/></svg>
+        <p class="flow-k"><b class="flow-i">4</b> Delivery <span class="tag ember">Circuit</span></p>
+        <h3>An engine for the outer loop</h3>
+        <p>Designed to carry one outcome from a sentence to a result. People make the calls that matter.</p>
+      </li>
+    </ol>
+    <p class="flow-back rv"><span>Results come back as new data. The next outcome starts ahead.</span></p>
+
+    <div class="curate rv">
+      <div>
+        <h3>What curation means here</h3>
+        <p>A lesson climbs five steps. Only lessons a person has approved reach an agent. Results then keep or retire them.</p>
+      </div>
+      <ol class="curate-steps">
+        <li>Seen</li>
+        <li>Repeated</li>
+        <li>Tied to an outcome</li>
+        <li class="is-gate">Approved by a person</li>
+        <li class="is-gate">Proven or retired</li>
+      </ol>
+      <a class="btn btn-sm" href="outcome-graph.html#trust">See how a lesson is curated</a>
+    </div>
+    <p class="gap-line rv">Unlike a rules file, every lesson carries the review, incident and result that produced it, a named person approved it, and results decide whether it stays.</p>
+    <p class="sample-note flow-note">Steps 1 to 3 run in an early build, on a sample repository. Step 4 is partly built: the stages and the approval gate run, and the agent side has never been run. <a href="#status">See how far each part is built.</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="parts">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How Ontaloop fits together</p>
+      <h2>One loop. <span class="hl">Three parts.</span></h2>
+      <p>Charter sets the rules. Circuit does the work. Core keeps the proof.</p>
+    </div>
+    <div class="parts">
+      <figure class="ring rv" aria-label="Diagram: a loop with Core at its centre. Charter is the line every trip around the loop must cross. Circuit is the trip around the loop.">
+        <div class="ring-art" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="arc-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0bd"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient>
+            </defs>
+            <path class="r-axis" d="M50 6 V94"/>
+            <circle class="r-arc" pathLength="1" cx="50" cy="50" r="34" transform="rotate(-90 50 50)"/>
+            <path class="r-arc-head" d="M53.4 80.4 L47 84 L53.4 87.6 Z"/>
+            <circle class="r-inner" cx="50" cy="50" r="17"/>
+            <circle class="r-core" cx="50" cy="50" r="11"/>
+            <g class="r-spin"><circle class="r-dot" cx="50" cy="33" r="1.5"/></g>
+            <g class="r-orbit"><circle class="r-dot2" cx="50" cy="16" r="1.8"/></g>
+          </svg>
+          <span class="rl rl-axis">Charter</span>
+          <span class="rl rl-arc">Circuit</span>
+          <span class="rl rl-core">Core</span>
+        </div>
+        <figcaption>Work travels the Circuit. What it teaches lands in Core. Lessons a person approves become rules on the Charter.</figcaption>
+      </figure>
+      <div class="part-list">
+        <article class="part rv">
+          <div class="part-head"><h3>Charter</h3><span class="tag ember">Early build</span></div>
+          <p class="part-role">The rules and the control plane.</p>
+          <p>Charter holds what agents must respect: the lessons your team approved, the checks those lessons carry, and who signs off on what. A run stops at its approval gate.</p>
+          <a href="outcome-graph.html#trust">See how a lesson is curated</a>
+        </article>
+        <article class="part rv" style="--d:.1s">
+          <div class="part-head"><h3>Circuit</h3><span class="tag ember">Scripted demo</span></div>
+          <p class="part-role">Execution and coordination.</p>
+          <p>Say what you want in your own words. Circuit carries it from a seed to a design, a challenge round, an approval and a work plan. It is designed to coordinate the agents and people who ship it.</p>
+          <a href="engine.html">Watch the engine run</a>
+        </article>
+        <article class="part rv" style="--d:.2s">
+          <div class="part-head"><h3>Core</h3><span class="tag ember">Early build</span></div>
+          <p class="part-role">The knowledge and the evidence ledger.</p>
+          <p>Core is the outcome graph: outcomes, changes, review decisions, production results and lessons, each tied to its evidence. It is kept in systems you control.</p>
+          <a href="outcome-graph.html">Read about Core</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Kinds of work</p>
+      <h2>Start from <span class="hl">the work you have.</span></h2>
+      <p>Six ways in. Each one reads from Core and writes back to it. Each is marked with how far it is built.</p>
+    </div>
+    <ul class="work-grid">
+      <li class="card rv"><div class="work-top"><h3>Build</h3><span class="tag ember">Scripted demo</span></div><p>Say an idea in a sentence. It becomes a LID, a Loop Initiative Document: an outcome, a design, its challenges and an approval.</p><a href="engine.html">Watch a Build run</a></li>
+      <li class="card rv" style="--d:.06s"><div class="work-top"><h3>Ask</h3><span class="tag ember">Scripted demo</span></div><p>Ask what your team already learned. Every answer points to the review, incident or result behind it.</p><a href="engine.html#ask">Ask a sample question</a></li>
+      <li class="card rv" style="--d:.12s"><div class="work-top"><h3>Audit</h3><span class="tag ember">Scripted demo</span></div><p>Pick one outcome. See the mistakes that keep coming back and what each one cost.</p><a href="#audit">Try the audit</a></li>
+      <li class="card rv"><div class="work-top"><h3>Curate</h3><span class="tag good">Built and tested</span></div><p>Propose a lesson with its evidence. A named person approves or rejects it. Results keep or retire it.</p><a href="outcome-graph.html#trust">See how a lesson is curated</a></li>
+      <li class="card rv" style="--d:.06s"><div class="work-top"><h3>Swarm</h3><span class="tag">Written, never run</span></div><p>Split an approved plan across agents and people, each with the lessons for its own files.</p><a href="swarm-replay.html">Watch a scripted swarm replay</a></li>
+      <li class="card rv" style="--d:.12s"><div class="work-top"><h3>Connect</h3><span class="tag good">Built and tested</span></div><p>Set up one organisation with its own repository, tracker, approvers and store.</p><a href="#orgs">See two organisations</a></li>
+    </ul>
+    <p class="sample-note work-note rv">Built and tested means a command line that passes its checks on a sample repository. It has never run on a real team's work. <a href="#status">See the full list.</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="apart">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">What sets it apart</p>
+      <h2>Five things <span class="hl">Ontaloop does differently.</span></h2>
+      <p>Most tools make one agent faster for one person. Ontaloop is about the team's loop. Each point is marked with how far it is built.</p>
+    </div>
+    <ul class="apart-grid">
+      <li class="card rv apart-wide"><div class="work-top"><p class="apart-k">Swarms</p><span class="tag">Written, never run</span></div><h3>A swarm works the plan</h3><p>One approved LID is split into slices. Agents and people each take one, with the lessons for their own files. A coordinator keeps the order and stops for the people the rules name.</p><a href="swarm-replay.html">Watch a scripted swarm replay</a></li>
+      <li class="card rv apart-wide" style="--d:.06s"><div class="work-top"><p class="apart-k">The loop on itself</p><span class="tag">Planned</span></div><h3>Ontaloop teaches Ontaloop</h3><p>Every run leaves reviews, failed checks and results in Core, and the next run starts from them. We plan to build Ontaloop the same way: its own changes as LIDs, its own mistakes as lessons. That has not happened yet.</p><a href="knowledge-graph.html#pipeline">Follow data to knowledge</a></li>
+      <li class="card rv"><div class="work-top"><p class="apart-k">Many people</p><span class="tag good">Built and tested</span></div><h3>Many people, one record</h3><p>A plan is not one person's chat. Each person has a seat, and so does each agent. Claims, hand-offs, questions and decisions land in one record.</p><a href="engine.html#swarm">Read the swarm design</a></li>
+      <li class="card rv" style="--d:.06s"><div class="work-top"><p class="apart-k">Any model</p><span class="tag ember">Partly built</span></div><h3>Any model, any agent</h3><p>Core is a command line and plain files. Any agent that can run a command can ask it for the lessons on a file. The agent instructions are written for one coding agent today.</p><a href="outcome-graph.html">See what Core holds</a></li>
+      <li class="card rv" style="--d:.12s"><div class="work-top"><p class="apart-k">Your tools</p><span class="tag ember">Partly built</span></div><h3>The tools you already have</h3><p>Ontaloop reads what your team already produces. It reads git history today. Code for a team's own tracker, chat and cloud project is written and has not run against the real services.</p><a href="#status">See what is built</a></li>
+    </ul>
+    <p class="sample-note work-note rv">Built and tested means a command line that passes its checks on a sample repository. It has never run on a real team's work.</p>
+  </div>
+</section>
+
+<section class="section" id="audit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The audit</p>
+      <h2>Three screens. <span class="hl">One flow.</span></h2>
+      <p>Work with a design partner starts with an audit of one outcome. It is meant to show the team's repeated mistakes, the outcome each one hurt, and how an agent would stop making them. Try it here on sample data.</p>
+    </div>
+
+    <div class="win rv" id="audit-app">
+      <div class="win-bar">
+        <span class="win-path">ontaloop <i>/</i> audit <i>/</i> <b id="win-repo"></b></span>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="win-body">
+        <div class="audit-bar">
+          <div class="audit-pick">
+            <span class="audit-pick-label" id="pick-label">Outcome</span>
+            <div class="seg" role="group" aria-labelledby="pick-label" id="outcome-seg"></div>
+          </div>
+          <p class="sample-note" id="audit-scope"></p>
+        </div>
+
+        <dl class="glance" id="glance" aria-label="This sample audit at a glance"></dl>
+        <p class="sample-note glance-note">Illustration. Not measured on a real team.</p>
+
+        <div class="tabs" role="tablist" aria-label="Audit screens">
+          <button role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true" type="button"><span class="tab-n">1</span>Outcome map</button>
+          <button role="tab" id="tab-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" type="button"><span class="tab-n">2</span>Repeat mistakes</button>
+          <button role="tab" id="tab-fed" aria-controls="panel-fed" aria-selected="false" tabindex="-1" type="button"><span class="tab-n">3</span>Lessons fed back</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0">
+          <div class="panel-head">
+            <div>
+              <h3>Outcome map</h3>
+              <p>One outcome and everything tied to it. Select a node to see its evidence.</p>
+            </div>
+            <span class="sample">Sample data</span>
+          </div>
+          <div class="meter" id="meter"></div>
+          <div class="map" id="map">
+            <svg class="map-edges" id="map-edges" aria-hidden="true"></svg>
+            <div class="map-cols" id="map-cols"></div>
+          </div>
+          <div id="evidence-slot">
+            <section class="evidence" id="evidence" aria-live="polite" aria-label="Evidence for the selected node"></section>
+          </div>
+          <div class="panel-next"><button class="btn" type="button" data-goto="1">Next: repeat mistakes</button></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-report" aria-labelledby="tab-report" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Repeat-mistakes report</h3>
+              <p>Mistakes that came back after a reviewer had already flagged them.</p>
+            </div>
+            <span class="sample">Sample data</span>
+          </div>
+          <div class="report-bar">
+            <span id="sort-label">Rank by</span>
+            <div class="seg" role="group" aria-labelledby="sort-label" id="sort-seg">
+              <button type="button" data-sort="count" aria-pressed="true">Most repeated</button>
+              <button type="button" data-sort="cost" aria-pressed="false">Costliest in production</button>
+            </div>
+          </div>
+          <ol class="report" id="report"></ol>
+          <div class="panel-next"><button class="btn" type="button" data-goto="2">Next: lessons fed back</button></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-fed" aria-labelledby="tab-fed" tabindex="0" hidden>
+          <div class="panel-head">
+            <div>
+              <h3>Lessons fed back</h3>
+              <p>The same agent task, before and after the lessons are applied.</p>
+            </div>
+            <span class="sample">Sample data</span>
+          </div>
+          <div id="fed"></div>
+          <div class="panel-next"><a class="btn btn-ember" href="#partner">Run this on one of your outcomes</a></div>
+        </div>
+
+        <noscript><p class="card">The three audit screens need JavaScript. Everything runs in this page and nothing is sent anywhere.</p></noscript>
+      </div>
+    </div>
+
+    <figure class="takeaway rv">
+      <figcaption>What you should be able to say after the audit</figcaption>
+      <blockquote>I can see my team's repeated mistakes, tied to the outcomes they hurt, and I can see how an agent would stop making them.</blockquote>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="orgs">
+  <div class="wrap proof">
+    <div class="sec-head rv">
+      <p class="eyebrow">Many organisations</p>
+      <h2>One engine. <span class="hl">Every organisation separate.</span></h2>
+      <p>Each organisation has its own setup file and its own store. It names its own repository, tracker, cloud project and approvers. Nothing is shared between two organisations.</p>
+      <p class="sample-note">Built and tested: one setup and one store per organisation, and a check that refuses a tracker key from another workspace. Written and never run: the tracker and cloud wiring. Not built: sign-in and a hosted service.</p>
+    </div>
+    <div class="win rv" id="orgs-app" style="--d:.1s">
+      <div class="win-bar">
+        <span class="win-path">ontaloop <i>/</i> charter <i>/</i> <b>organisations</b></span>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="win-body">
+        <div class="audit-pick org-pick">
+          <span class="audit-pick-label" id="org-label">Organisation</span>
+          <div class="seg" role="group" aria-labelledby="org-label">
+            <button type="button" data-org="0" aria-pressed="true">fernhill</button>
+            <button type="button" data-org="1" aria-pressed="false">quillmere</button>
+          </div>
+        </div>
+        <dl class="org" data-org-panel="0">
+          <div><dt>What it is</dt><dd>A fictional retailer. Two repositories, one tracker.</dd></div>
+          <div><dt>Repositories</dt><dd><span class="mono">fernhill/storefront</span>, <span class="mono">fernhill/search-api</span></dd></div>
+          <div><dt>Tracker</dt><dd>Its own Linear workspace, team <span class="mono">CHK</span>, through its own sign-in</dd></div>
+          <div><dt>Cloud project</dt><dd>Its own project, <span class="mono">fernhill-knowledge</span></dd></div>
+          <div><dt>Lesson approvers</dt><dd>Ines, Tomas, Dara</dd></div>
+          <div><dt>Where Core is kept</dt><dd>A ledger file inside its own repository folder</dd></div>
+          <div><dt>Approved lessons</dt><dd>5</dd></div>
+        </dl>
+        <dl class="org" data-org-panel="1" hidden>
+          <div><dt>What it is</dt><dd>A fictional logistics team. One repository, no tracker yet.</dd></div>
+          <div><dt>Repositories</dt><dd><span class="mono">quillmere/dispatch</span></dd></div>
+          <div><dt>Tracker</dt><dd>Local files, until it connects a tracker of its own</dd></div>
+          <div><dt>Cloud project</dt><dd>None. Everything stays on its own machines.</dd></div>
+          <div><dt>Lesson approvers</dt><dd>Mei, Oskar</dd></div>
+          <div><dt>Where Core is kept</dt><dd>A ledger file inside its own repository folder</dd></div>
+          <div><dt>Approved lessons</dt><dd>2</dd></div>
+        </dl>
+        <p class="org-wall"><span class="tag good">Kept apart</span> A lesson from fernhill never reaches a quillmere agent. A tracker key that belongs to another workspace is refused.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="status">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Where we are</p>
+      <h2>What works today, <span class="hl">and what comes next.</span></h2>
+      <p>An early build with a working engine. Each line says how far that part has been tested.</p>
+    </div>
+    <ul class="ledger rv">
+      <li><span class="st st-built">Built and tested</span><div><b>The engine's rules, on a sample repository</b><p>A command line that keeps the knowledge ledger, curates lessons with their evidence, serves approved lessons by file path, holds a design at an approval gate, and keeps a swarm's seats, slices and messages. 144 checks pass. It has never run on a real team's work.</p></div></li>
+      <li><span class="st st-not">Written, never run</span><div><b>The agent side</b><p>Nine sets of instructions and 45 agent roles that take one outcome from a seed to a design, a challenge, a work plan and a swarm. The scripts they use pass their own 908 tests. None has been run end to end. No swarm has run.</p></div></li>
+      <li><span class="st st-not">Written, never run</span><div><b>A team's own tracker, chat and cloud project</b><p>Code for a team's own Linear workspace and Slack channel, and files for its own BigQuery project. None has been run against the real service.</p></div></li>
+      <li><span class="st st-not">Scripted demo</span><div><b>Every demo on this site</b><p>The audit, the Build run and the Ask answers are written in advance, on sample data. No model is called. Nothing is connected to a real repository.</p></div></li>
+      <li><span class="st st-not">Not built</span><div><b>Reading reviews and incidents from real tools</b><p>The engine reads git history. Review decisions and production results are entered by hand.</p></div></li>
+      <li><span class="st st-not">Not built</span><div><b>Sign-in, signed approvals, deleting a person's data</b><p>An approver's name is typed, not proven, and anyone who can edit the files can forge an approval. These come before any real customer data.</p></div></li>
+      <li><span class="st st-not">Not built</span><div><b>A hosted service for many organisations</b><p>Each organisation has its own config and its own store today. The hosted product is a design.</p></div></li>
+      <li><span class="st st-later">Not now</span><div><b>Model training and pricing</b><p>A model trained for one customer, strictly on that customer's data and never shared with another customer, is planned and not built. There is nothing to buy.</p></div></li>
+    </ul>
+    <p class="sample-note ledger-note rv">The same list appears on every page. Charter, Circuit and Core are working names.</p>
+  </div>
+</section>
+
+<section class="section alt" id="levels">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The road</p>
+      <h2>Five levels. <span class="hl">We are at level 1.</span></h2>
+      <p>Level 1 is sample data only. A higher level counts only when it has run on real work, and none has.</p>
+    </div>
+    <ol class="levels rv">
+      <li class="is-here" aria-current="step"><span class="lv-n">1</span><h3>Scripted</h3><p>The rules run on a sample repository. Every demo is written in advance.</p><span class="tag ember">We are here</span></li>
+      <li><span class="lv-n">2</span><h3>First real run</h3><p>One outcome on one real repository, with a person at every decision.</p></li>
+      <li><span class="lv-n">3</span><h3>Repeatable</h3><p>Design partners run it with our help. The same steps work each time.</p></li>
+      <li><span class="lv-n">4</span><h3>Self-service</h3><p>A team sets it up and runs it without us.</p></li>
+      <li><span class="lv-n">5</span><h3>By exception</h3><p>Agents do the routine work. People are asked only for the decisions the rules name.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="wrap narrow">
+    <div class="sec-head rv">
+      <p class="eyebrow">Questions people ask</p>
+      <h2>Short answers.</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>Can I buy Ontaloop?</summary>
+        <p>No. It is an early build. We want design partners and feedback, and we have nothing to sell.</p>
+      </details>
+      <details>
+        <summary>What does a design partner do?</summary>
+        <p>You pick one outcome your team cares about, walk through the three audit screens with us, and tell us where they would be wrong for your team. The engine has never run on a real team's work, so today the walk-through runs on sample data.</p>
+      </details>
+      <details>
+        <summary>How is this different from a rules file for our agent?</summary>
+        <p>A rules file is advice someone wrote down once. A lesson in Ontaloop carries the review, incident and result that produced it, a named person approved it, and later results decide whether it stays or is retired. It reaches an agent only for the code it applies to.</p>
+      </details>
+      <details>
+        <summary>What works today, and with which tools?</summary>
+        <p>A command line, and a plugin for one coding agent. It reads any git repository cloned on your machine. The command line passes its checks on a sample repository. The agent side has never been run end to end. <a href="#status">See the full list.</a></p>
+      </details>
+      <details>
+        <summary>Where does our data live?</summary>
+        <p>Today, in a ledger file inside your own repository folder, on your own machine. Nothing is sent to us. An agent that reads a lesson sends it to the model you chose to run. A hosted service does not exist.</p>
+      </details>
+      <details>
+        <summary>What will it cost my team in time?</summary>
+        <p>We do not know yet. It is the main thing we want to learn with design partners. Today review lessons are entered by hand, and each lesson needs one named person to approve it.</p>
+      </details>
+      <details>
+        <summary>How would we know it worked?</summary>
+        <p>By whether repeat mistakes stop coming back on the outcome you chose. Every number on this site is made up. We have not measured this on a real team.</p>
+      </details>
+      <details>
+        <summary>What are Charter, Circuit and Core?</summary>
+        <p>Three parts of one loop. Charter is the rules and the control plane. Circuit is execution and coordination: one outcome carried from a seed to a solution. Core is the knowledge and the evidence ledger. The loop joins them: what Core learns becomes a rule in Charter. The names are working names.</p>
+      </details>
+      <details>
+        <summary>Does it replace our coding agent?</summary>
+        <p>No. Your agent keeps doing the inner loop. Ontaloop works on the outer loop and hands the agent what the team has already learned.</p>
+      </details>
+      <details>
+        <summary>Who decides that a lesson is right?</summary>
+        <p>A person on your team. A lesson is proposed with its evidence, and it reaches an agent only after a person your team names approves it. There is no sign-in yet, so today that name is typed, not proven. <a href="outcome-graph.html#trust">See how a lesson is curated.</a></p>
+      </details>
+      <details>
+        <summary>Who keeps the learning?</summary>
+        <p>Your team. Lessons and their evidence are stored in your own systems, and you can export them.</p>
+      </details>
+      <details>
+        <summary>Do you train models on our code?</summary>
+        <p>Only for you, and only if you ask. A model trained on your behalf uses your data alone, serves you alone, and is never shared with or used for another customer. This is planned and not built. The model you choose to run is governed by your agreement with its provider.</p>
+      </details>
+      <details>
+        <summary>Is the data on this site real?</summary>
+        <p>No. The repository, the team, the people and the incidents are made up, and every screen that shows data is labelled as sample data.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section ask" id="partner">
+  <div class="wrap ask-grid">
+    <div class="rv">
+      <p class="eyebrow">One ask</p>
+      <h2>Become a <span class="hl">design partner.</span></h2>
+      <p class="lede">Bring one outcome your team is working toward. We walk the audit together, and you tell us what is wrong with it.</p>
+      <ul class="ask-list">
+        <li><strong>What we ask.</strong> One outcome, time to walk through the audit, and blunt feedback.</li>
+        <li><strong>What you get.</strong> An early look, and a say in what gets built first.</li>
+        <li><strong>What it costs.</strong> Nothing. We are not selling.</li>
+      </ul>
+    </div>
+    <form class="card note-form rv" id="note-form" novalidate style="--d:.12s">
+      <h3>Draft a note</h3>
+      <p class="sample-note">This form stays on your device. It writes a short note that you send from your own email.</p>
+      <label for="nf-name">Your name</label>
+      <input id="nf-name" name="name" type="text" autocomplete="name">
+      <label for="nf-team">Your team</label>
+      <input id="nf-team" name="team" type="text" autocomplete="organization">
+      <label for="nf-outcome">The outcome you would audit first</label>
+      <input id="nf-outcome" name="outcome" type="text" placeholder="For example: cut checkout errors by 30%">
+      <button class="btn btn-ember" type="submit">Write my note</button>
+      <div id="note-out" hidden>
+        <label for="nf-note">Your note</label>
+        <textarea id="nf-note" rows="7" readonly></textarea>
+        <div class="note-actions">
+          <a class="btn btn-ember btn-sm" id="note-mail" href="mailto:hello@ontaloop.ai">Email this note</a>
+          <button class="btn btn-sm" type="button" id="note-copy">Copy note</button>
+          <span id="note-status" role="status" class="sample-note"></span>
+        </div>
+        <p class="sample-note">It goes to <a href="mailto:hello@ontaloop.ai">hello@ontaloop.ai</a>. Questions go to the same address.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>Ontaloop</strong>, a Ritava, Inc. company. An early build shown for feedback. All data on this site is sample data: the repository, team, people and incidents are fictional.</p>
+    <nav aria-label="Footer">
+      <a href="outcome-graph.html#trust">Charter: the rules</a>
+      <a href="engine.html">Circuit: the engine</a>
+      <a href="outcome-graph.html">Core: the outcome graph</a>
+      <a href="knowledge-graph.html">The knowledge graph</a>
+      <a href="#audit">The audit</a>
+      <a href="swarm-replay.html">Swarm replay</a>
+      <a href="#partner">Become a design partner</a>
+      <a href="mailto:hello@ontaloop.ai">hello@ontaloop.ai</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  if (!still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-rv');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  var themeBtn = document.querySelector('.theme-btn'), root = document.documentElement;
+  if (themeBtn) {
+    var label = function () { themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); };
+    themeBtn.addEventListener('click', function () {
+      var light = root.getAttribute('data-theme') !== 'light';
+      if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('ontaloop-theme', light ? 'light' : 'dark'); } catch (e) { /* storage can be blocked */ }
+      label();
+      document.dispatchEvent(new Event('ontaloop-theme'));
+    });
+    label();
+  }
+
+  var menuBtn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+})();
+(function () {
+  'use strict';
+
+  // Sample data only. The repositories, teams, people and incidents are fictional.
+  var DATA = {
+    checkout: {
+      label: 'Cut checkout errors by 30%',
+      repo: 'fernhill/storefront',
+      scope: 'Fictional repository fernhill/storefront, Checkout squad, 8 weeks.',
+      metric: { name: 'Checkout error rate', unit: 'share of sessions', start: '2.4%', now: '2.0%', target: '1.7%', progress: 56, note: '17% cut so far, 30% is the target' },
+      nodes: [
+        { id: 'o', kind: 'outcome', title: 'Cut checkout errors by 30%', meta: 'Checkout squad', body: 'The checkout error rate was 2.4% of sessions. The target is 1.7%. It stands at 2.0%.',
+          ev: [['Metric', 'Checkout error rate, weekly: 2.4% at the start, 2.0% now.'], ['Changes', '4 changes were made toward this outcome.'], ['Lessons', '3 lessons came out of it.']] },
+        { id: 'c2', kind: 'change', title: 'Validate the address before the tax call', meta: '#497, written by an agent', body: 'Checks the address locally before calling the tax service, so bad input fails early.',
+          ev: [['Change', '#497, 2 files, merged in week 3.'], ['Review decision', null, 'r2'], ['Production result', null, 'p2']] },
+        { id: 'c3', kind: 'change', title: 'Move cart totals to the server', meta: '#511, written by a person', body: 'Totals are worked out once on the server and no longer in the browser.',
+          ev: [['Change', '#511, 9 files, merged in week 4 behind the flag server_totals.'], ['Review decision', null, 'r3'], ['Production result', null, 'p3']] },
+        { id: 'c4', kind: 'change', title: 'Retry order submit on a network error', meta: '#544, written by an agent', body: 'Adds a retry to order submit. It repeats the mistake from #482, and this time review did not catch it.',
+          ev: [['Change', '#544, 3 files, merged in week 6.'], ['Review decision', null, 'r4'], ['Production result', null, 'p1']] },
+        { id: 'c1', kind: 'change', title: 'Retry payment confirm on a timeout', meta: '#482, written by an agent', body: 'Adds a retry when the payment provider times out. Review sent it back once, and it merged with the fix.',
+          ev: [['Change', '#482, 3 files, merged in week 2.'], ['Review decision', null, 'r1'], ['Lesson', null, 'l1']] },
+        { id: 'r2', kind: 'review', title: 'Changes requested: do not swallow the error', meta: 'Review of #497 by Tomas', quote: 'Do not catch and continue. If validation fails, the shopper has to see it.',
+          ev: [['Review comment', 'On checkout/address.ts, week 3.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
+        { id: 'r3', kind: 'review', title: 'Approved, behind a flag', meta: 'Review of #511 by Ines', quote: 'Fine to merge behind server_totals. Ramp it slowly.',
+          ev: [['Review comment', 'On the pull request, week 4.'], ['Change', null, 'c3'], ['Lesson', null, 'l3']] },
+        { id: 'r4', kind: 'review', title: 'Approved in one pass', meta: 'Review of #544 by Dara', body: 'Approved with no comments. Nobody noticed the missing idempotency key.',
+          ev: [['Review', 'One round, 12 minutes, week 6.'], ['Change', null, 'c4']] },
+        { id: 'r1', kind: 'review', title: 'Changes requested: the retry can charge twice', meta: 'Review of #482 by Ines', quote: 'A retry here can charge the card twice. Pass the idempotency key from the order.',
+          ev: [['Review comment', 'On payment/confirm.ts, week 2.'], ['Change', null, 'c1'], ['Lesson', null, 'l1']] },
+        { id: 'p2', kind: 'prod', title: 'Tax-call errors down 38%', meta: 'Weeks 3 to 5', body: 'After #497, failed tax calls fell by 38%. It is the largest single move toward the outcome.',
+          ev: [['Metric', 'Tax-call failures per 1,000 checkouts: 21 down to 13.'], ['Change', null, 'c2']] },
+        { id: 'p3', kind: 'prod', title: 'Incident INC-212: totals mismatch', meta: 'Week 5', body: 'A swallowed error in the new totals path hid a mismatch. The flag let the team pause the rollout at 25% with one switch.',
+          ev: [['Incident', 'INC-212: rollout paused at 25%, no shopper charged the wrong amount.'], ['Change', null, 'c3'], ['Lesson', null, 'l2'], ['Lesson', null, 'l3']] },
+        { id: 'p1', kind: 'prod', title: 'Incident INC-207: duplicate orders', meta: 'Week 7', body: 'The retry in #544 submitted some orders twice. 41 orders were duplicated and refunded.',
+          ev: [['Incident', 'INC-207: 41 duplicate orders, 3 hours to resolve.'], ['Metric', 'Checkout error rate rose from 1.9% to 2.3% that week.'], ['Change', null, 'c4'], ['Lesson', null, 'l1']] },
+        { id: 'l2', kind: 'lesson', title: 'Never swallow an error in the checkout path', meta: 'From review and production', body: 'Show it to the shopper, or log it with the order id.',
+          ev: [['First caught', null, 'r2'], ['Later caused', null, 'p3'], ['Report', 'Recurred 3 times in agent changes.']] },
+        { id: 'l3', kind: 'lesson', title: 'Checkout changes ship behind a flag', meta: 'From review and production', body: 'Ramp in steps. A flag turned INC-212 into a pause and spared the team a rollback.',
+          ev: [['Seen working', null, 'r3'], ['Paid off in', null, 'p3'], ['Report', 'A missing flag recurred 2 times in agent changes.']] },
+        { id: 'l1', kind: 'lesson', title: 'Every retry of a write carries an idempotency key', meta: 'From review and production', body: 'Applies to any retry around a call that creates or charges something.',
+          ev: [['First caught', null, 'r1'], ['Later caused', null, 'p1'], ['Report', 'Recurred 4 times in agent changes.']] }
+      ],
+      edges: ['o-c1', 'o-c2', 'o-c3', 'o-c4', 'c1-r1', 'c2-r2', 'c3-r3', 'c4-r4', 'c2-p2', 'c3-p3', 'c4-p1', 'r1-l1', 'p1-l1', 'r2-l2', 'p3-l2', 'r3-l3', 'p3-l3'],
+      mistakes: [
+        { title: 'Retry without an idempotency key', count: 4, cost: 3, sev: 'Severity 1',
+          first: { quote: 'A retry here can charge the card twice. Pass the idempotency key from the order.', src: 'Ines, review of #482, week 2' },
+          incident: 'INC-207: 41 orders were submitted twice and refunded.',
+          occ: [['#482', 'Retry on payment confirm', true], ['#519', 'Retry on coupon redeem', true], ['#536', 'Retry on gift-card debit', true], ['#544', 'Retry on order submit', false, 'INC-207']] },
+        { title: 'Error swallowed in the checkout path', count: 3, cost: 1, sev: 'Severity 3',
+          first: { quote: 'Do not catch and continue. If validation fails, the shopper has to see it.', src: 'Tomas, review of #497, week 3' },
+          incident: 'INC-212: a totals mismatch stayed hidden and the rollout was paused at 25%.',
+          occ: [['#497', 'Address validation', true], ['#511', 'Server-side totals', false, 'INC-212'], ['#527', 'Shipping estimate', true]] },
+        { title: 'Checkout change shipped without a flag', count: 2, cost: 2, sev: 'Severity 2',
+          first: { quote: 'No flag means the only way back is a rollback. Put it behind one.', src: 'Dara, review of #455, week 1' },
+          incident: 'INC-198: with no flag to switch off, the rollback took 47 minutes.',
+          occ: [['#455', 'New saved-cards panel', true], ['#473', 'Guest checkout shortcut', false, 'INC-198']] },
+        { title: 'Test checks the mock and not the behaviour', count: 2, cost: 0, sev: null,
+          first: { quote: 'This passes even if confirm never runs. Assert on the order state.', src: 'Tomas, review of #468, week 2' },
+          incident: null,
+          occ: [['#468', 'Payment confirm tests', true], ['#502', 'Tax call tests', true]] }
+      ],
+      fed: {
+        task: 'Add a retry to the shipping-rate call in checkout',
+        mistakes: [3, 0], cycles: [4, 1],
+        before: {
+          context: ['The task description', 'The repository README and style guide'],
+          wrote: [['Wraps the shipping-rate call in a retry and sends no idempotency key.', 'Repeat mistake'], ['Catches every error and carries on without logging it.', 'Repeat mistake'], ['Ships with no feature flag.', 'Repeat mistake']],
+          checks: [],
+          rounds: [['Round 1', 'Reviewer asks for the idempotency key.'], ['Round 2', 'Reviewer asks for the error to be shown or logged.'], ['Round 3', 'Reviewer asks for a flag.'], ['Round 4', 'Approved.']]
+        },
+        after: {
+          context: ['The task description', 'The repository README and style guide'],
+          lessons: ['Every retry of a write carries an idempotency key.', 'Never swallow an error in the checkout path.', 'Checkout changes ship behind a flag.'],
+          wrote: [['Retries with the key taken from the order.', 'Lesson applied'], ['Logs the failure with the order id and shows the shopper a message.', 'Lesson applied'], ['Ships behind the flag shipping_retry with a stepped ramp.', 'Lesson applied']],
+          checks: ['retry-needs-idempotency-key', 'no-swallowed-error-in-checkout', 'checkout-change-needs-flag'],
+          rounds: [['Round 1', 'Approved, with one naming note.']]
+        }
+      }
+    },
+    search: {
+      label: 'Bring search p95 under 400 ms',
+      repo: 'fernhill/search-api',
+      scope: 'Fictional repository fernhill/search-api, Search squad, 8 weeks.',
+      metric: { name: 'Search response time', unit: '95th percentile', start: '620 ms', now: '470 ms', target: '400 ms', progress: 68, note: '150 ms faster so far, 220 ms is the target' },
+      nodes: [
+        { id: 'o', kind: 'outcome', title: 'Bring search p95 under 400 ms', meta: 'Search squad', body: 'The slowest 5% of searches took 620 ms or more. The target is 400 ms. It stands at 470 ms.',
+          ev: [['Metric', 'Search p95, daily: 620 ms at the start, 470 ms now.'], ['Changes', '4 changes were made toward this outcome.'], ['Lessons', '2 lessons came out of it.']] },
+        { id: 'c2', kind: 'change', title: 'Batch product lookups', meta: '#305, written by a person', body: 'Fetches every product on the page in one query.',
+          ev: [['Change', '#305, 4 files, merged in week 3.'], ['Review decision', null, 'r2'], ['Production result', null, 'p1']] },
+        { id: 'c3', kind: 'change', title: 'Add a typo-tolerance pass', meta: '#318, written by an agent', body: 'Tries near-miss spellings when a search returns nothing. Review sent it back once.',
+          ev: [['Change', '#318, 5 files, merged in week 4.'], ['Review decision', null, 'r3'], ['Lesson', null, 'l2']] },
+        { id: 'c1', kind: 'change', title: 'Cache facet counts', meta: '#291, written by an agent', body: 'Keeps the counts shown beside each filter in a cache. Review sent it back once.',
+          ev: [['Change', '#291, 3 files, merged in week 2.'], ['Review decision', null, 'r1'], ['Lesson', null, 'l1']] },
+        { id: 'c4', kind: 'change', title: 'Cache popular searches', meta: '#333, written by an agent', body: 'Caches the results of the most common searches. It repeats the mistake from #291, and review did not catch it.',
+          ev: [['Change', '#333, 2 files, merged in week 6.'], ['Review decision', null, 'r4'], ['Production result', null, 'p2']] },
+        { id: 'r2', kind: 'review', title: 'Approved', meta: 'Review of #305 by Ravi', quote: 'Good. One query for the page, not one per result.',
+          ev: [['Review comment', 'On the pull request, week 3.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
+        { id: 'r3', kind: 'review', title: 'Changes requested: a query inside the loop', meta: 'Review of #318 by Noor', quote: 'This looks up each candidate one at a time. Batch it, as #305 does.',
+          ev: [['Review comment', 'On search/typo.py, week 4.'], ['Change', null, 'c3'], ['Lesson', null, 'l2']] },
+        { id: 'r1', kind: 'review', title: 'Changes requested: the cache never expires', meta: 'Review of #291 by Noor', quote: 'Nothing ever clears this. Give every entry an expiry and say who owns it.',
+          ev: [['Review comment', 'On search/facets.py, week 2.'], ['Change', null, 'c1'], ['Lesson', null, 'l1']] },
+        { id: 'r4', kind: 'review', title: 'Approved in one pass', meta: 'Review of #333 by Ravi', body: 'Approved with no comments. Nobody noticed the cache had no expiry.',
+          ev: [['Review', 'One round, 9 minutes, week 6.'], ['Change', null, 'c4']] },
+        { id: 'p1', kind: 'prod', title: 'p95 down from 620 to 470 ms', meta: 'Weeks 3 to 5', body: 'After #305, the slowest searches got 150 ms faster. It is the largest single move toward the outcome.',
+          ev: [['Metric', 'Search p95: 620 ms down to 470 ms.'], ['Change', null, 'c2'], ['Lesson', null, 'l2']] },
+        { id: 'p2', kind: 'prod', title: 'Incident INC-221: stale results', meta: 'Week 7', body: 'Popular searches showed out-of-date results for 6 hours, because nothing cleared the cache from #333.',
+          ev: [['Incident', 'INC-221: stale results on popular searches for 6 hours.'], ['Change', null, 'c4'], ['Lesson', null, 'l1']] },
+        { id: 'l2', kind: 'lesson', title: 'Batch lookups. Never query inside a loop over results', meta: 'From review and production', body: 'Applies to any code that walks a page of results.',
+          ev: [['First caught', null, 'r3'], ['Seen working', null, 'p1'], ['Report', 'Recurred 5 times in agent changes.']] },
+        { id: 'l1', kind: 'lesson', title: 'Every cache entry has an expiry and an owner', meta: 'From review and production', body: 'Applies to anything written to the search cache.',
+          ev: [['First caught', null, 'r1'], ['Later caused', null, 'p2'], ['Report', 'Recurred 3 times in agent changes.']] }
+      ],
+      edges: ['o-c1', 'o-c2', 'o-c3', 'o-c4', 'c1-r1', 'c2-r2', 'c3-r3', 'c4-r4', 'c2-p1', 'c4-p2', 'r1-l1', 'p2-l1', 'r2-l2', 'r3-l2', 'p1-l2'],
+      mistakes: [
+        { title: 'Query inside a loop over results', count: 5, cost: 1, sev: 'Severity 3',
+          first: { quote: 'One query per result will not survive a 50-item page. Batch it.', src: 'Ravi, review of #262, week 1' },
+          incident: 'INC-219: p95 rose to 1.9 seconds for 40 minutes.',
+          occ: [['#262', 'Related products', true], ['#274', 'Price lookups', true], ['#288', 'Stock badges', false, 'INC-219'], ['#318', 'Typo-tolerance pass', true], ['#326', 'Brand filter', true]] },
+        { title: 'Cache entry without an expiry', count: 3, cost: 2, sev: 'Severity 2',
+          first: { quote: 'Nothing ever clears this. Give every entry an expiry and say who owns it.', src: 'Noor, review of #291, week 2' },
+          incident: 'INC-221: popular searches showed stale results for 6 hours.',
+          occ: [['#291', 'Facet counts', true], ['#309', 'Suggestion list', true], ['#333', 'Popular searches', false, 'INC-221']] },
+        { title: 'Benchmark run on a ten-item fixture', count: 2, cost: 0, sev: null,
+          first: { quote: 'Ten products tells us nothing. Run it on the 50,000-item fixture.', src: 'Ravi, review of #277, week 1' },
+          incident: null,
+          occ: [['#277', 'Ranking tweak', true], ['#318', 'Typo-tolerance pass', true]] }
+      ],
+      fed: {
+        task: 'Add an "in stock nearby" filter to search',
+        mistakes: [3, 0], cycles: [3, 1],
+        before: {
+          context: ['The task description', 'The repository README and style guide'],
+          wrote: [['Asks the stock service about each result, one call at a time.', 'Repeat mistake'], ['Caches stock answers with no expiry.', 'Repeat mistake'], ['Benchmarks the filter on a ten-item fixture.', 'Repeat mistake']],
+          checks: [],
+          rounds: [['Round 1', 'Reviewer asks for one batched stock call.'], ['Round 2', 'Reviewer asks for a cache expiry and a real benchmark.'], ['Round 3', 'Approved.']]
+        },
+        after: {
+          context: ['The task description', 'The repository README and style guide'],
+          lessons: ['Batch lookups. Never query inside a loop over results.', 'Every cache entry has an expiry and an owner.', 'Benchmark on the 50,000-item fixture.'],
+          wrote: [['Asks the stock service once for the whole page.', 'Lesson applied'], ['Caches stock answers for 60 seconds, owned by the Search squad.', 'Lesson applied'], ['Benchmarks on the 50,000-item fixture: p95 holds at 470 ms.', 'Lesson applied']],
+          checks: ['no-query-in-result-loop', 'cache-entry-needs-expiry', 'benchmark-uses-full-fixture'],
+          rounds: [['Round 1', 'Approved.']]
+        }
+      }
+    }
+  };
+
+  var KINDS = {
+    outcome: { one: 'Outcome', many: 'Outcome' },
+    change: { one: 'Change', many: 'Changes' },
+    review: { one: 'Review decision', many: 'Review decisions' },
+    prod: { one: 'Production result', many: 'Production results' },
+    lesson: { one: 'Lesson', many: 'Lessons' }
+  };
+  var COLUMNS = [['outcome'], ['change'], ['review', 'prod'], ['lesson']];
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var narrow = window.matchMedia('(max-width: 899px)');
+
+  var state = { outcome: 'checkout', tab: 0, node: 'o', sort: 'count', view: narrow.matches ? 'before' : 'both' };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function h(tag, attrs) {
+    var el = document.createElement(tag), i, kid;
+    for (var k in attrs || {}) {
+      if (k === 'class') el.className = attrs[k];
+      else if (k === 'text') el.textContent = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    }
+    for (i = 2; i < arguments.length; i++) {
+      kid = arguments[i];
+      if (kid == null || kid === false) continue;
+      el.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+    }
+    return el;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function cur() { return DATA[state.outcome]; }
+  function nodeById(id) { return cur().nodes.filter(function (n) { return n.id === id; })[0]; }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  /* outcome switcher */
+  function renderPicker() {
+    var seg = $('#outcome-seg');
+    clear(seg);
+    Object.keys(DATA).forEach(function (key) {
+      var b = h('button', { type: 'button', 'aria-pressed': String(key === state.outcome), text: DATA[key].label });
+      b.addEventListener('click', function () {
+        if (state.outcome === key) return;
+        state.outcome = key;
+        state.node = 'o';
+        renderAll();
+      });
+      seg.appendChild(b);
+    });
+    $('#audit-scope').textContent = cur().scope;
+  }
+
+  function renderGlance() {
+    var d = cur(), box = $('#glance');
+    clear(box);
+    var again = 0, incidents = 0;
+    d.mistakes.forEach(function (m) { again += m.count; if (m.incident) incidents += 1; });
+    [[d.mistakes.length, 'repeat mistakes found'], [again, 'times they came back'], [incidents, 'incidents they caused'], [d.fed.cycles[0] - d.fed.cycles[1], 'review cycles saved on one task']].forEach(function (g) {
+      box.appendChild(h('div', {}, h('dt', { text: g[1] }), h('dd', { text: String(g[0]) })));
+    });
+    $('#win-repo').textContent = d.repo;
+  }
+
+  /* screen 1: outcome map */
+  function renderMeter() {
+    var m = cur().metric, box = $('#meter');
+    clear(box);
+    box.appendChild(h('div', { class: 'meter-name' }, m.name, h('small', { text: m.unit })));
+    var fill = h('div', { class: 'meter-fill' });
+    fill.style.width = m.progress + '%';
+    box.appendChild(h('div', {},
+      h('div', { class: 'meter-track', role: 'img', 'aria-label': m.name + ': started at ' + m.start + ', now ' + m.now + ', target ' + m.target }, fill),
+      h('div', { class: 'meter-scale' },
+        h('span', {}, 'Start ', h('b', { text: m.start })),
+        h('span', {}, 'Now ', h('b', { text: m.now }), ' (' + m.note + ')'),
+        h('span', {}, 'Target ', h('b', { text: m.target })))));
+  }
+
+  function renderMap() {
+    var cols = $('#map-cols');
+    $('#evidence-slot').appendChild($('#evidence'));
+    clear(cols);
+    COLUMNS.forEach(function (kinds) {
+      var col = h('div', { class: 'map-col' });
+      kinds.forEach(function (kind) {
+        col.appendChild(h('h4', { class: 'k-' + kind, text: KINDS[kind].many }));
+        cur().nodes.filter(function (n) { return n.kind === kind; }).forEach(function (n) {
+          var b = h('button', { type: 'button', class: 'node k-' + kind, 'data-id': n.id, 'aria-pressed': 'false' },
+            h('span', { class: 'vh', text: KINDS[kind].one + ': ' }),
+            h('span', { class: 'node-title', text: n.title }),
+            h('span', { class: 'node-meta', text: n.meta }));
+          b.addEventListener('click', function () { selectNode(n.id, false); });
+          col.appendChild(b);
+        });
+      });
+      cols.appendChild(col);
+    });
+    selectNode(state.node, false);
+  }
+
+  function neighbours(id) {
+    var out = {};
+    cur().edges.forEach(function (e) {
+      var p = e.split('-');
+      if (p[0] === id) out[p[1]] = true;
+      if (p[1] === id) out[p[0]] = true;
+    });
+    return out;
+  }
+
+  function selectNode(id, focus) {
+    state.node = id;
+    var near = neighbours(id), chosen = null, root = nodeById(id).kind === 'outcome';
+    $$('.node', $('#map-cols')).forEach(function (b) {
+      var bid = b.getAttribute('data-id'), on = bid === id;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('is-linked', !on && !!near[bid]);
+      b.classList.toggle('is-dim', !on && !near[bid] && !root);
+      if (on) chosen = b;
+    });
+    renderEvidence(nodeById(id));
+    placeEvidence(chosen);
+    drawEdges();
+    if (focus && chosen) chosen.focus();
+  }
+
+  function renderEvidence(n) {
+    var box = $('#evidence');
+    clear(box);
+    box.className = 'evidence k-' + n.kind;
+    var left = h('div', {},
+      h('span', { class: 'ev-kind', text: KINDS[n.kind].one }),
+      h('h4', { text: n.title }),
+      h('p', { class: 'ev-meta', text: n.meta }),
+      n.quote ? h('blockquote', { class: 'q', text: n.quote }) : null,
+      n.body ? h('p', { class: 'ev-body', text: n.body }) : null);
+    var list = h('ul', { class: 'ev-list' });
+    n.ev.forEach(function (item) {
+      var li = h('li', {}, h('span', { class: 'tag', text: item[0] }));
+      if (item[2]) {
+        var target = nodeById(item[2]);
+        var link = h('button', { type: 'button', class: 'ev-link', text: target.title });
+        link.addEventListener('click', function () { selectNode(target.id, true); });
+        li.appendChild(h('span', {}, link));
+      } else {
+        li.appendChild(h('span', { text: item[1] }));
+      }
+      list.appendChild(li);
+    });
+    box.appendChild(left);
+    box.appendChild(h('div', {}, h('p', { class: 'ev-list-title', text: 'Linked evidence' }), list));
+  }
+
+  // On a phone the nodes stack, so the evidence opens right under the chosen node.
+  function placeEvidence(btn) {
+    var box = $('#evidence');
+    if (narrow.matches && btn) btn.insertAdjacentElement('afterend', box);
+    else $('#evidence-slot').appendChild(box);
+  }
+
+  function drawEdges() {
+    var svg = $('#map-edges'), map = $('#map');
+    clear(svg);
+    if (narrow.matches || !map.offsetParent) return;
+    var base = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + base.width + ' ' + base.height);
+    cur().edges.forEach(function (e) {
+      var p = e.split('-');
+      var a = $('.node[data-id="' + p[0] + '"]', map), b = $('.node[data-id="' + p[1] + '"]', map);
+      if (!a || !b) return;
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var x1 = ra.right - base.left, y1 = ra.top + ra.height / 2 - base.top;
+      var x2 = rb.left - base.left, y2 = rb.top + rb.height / 2 - base.top;
+      var mid = (x2 - x1) / 2;
+      var path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + (x1 + mid) + ' ' + y1 + ' ' + (x2 - mid) + ' ' + y2 + ' ' + x2 + ' ' + y2);
+      path.setAttribute('class', p[0] === state.node || p[1] === state.node ? 'is-on' : state.node === 'o' ? '' : 'is-off');
+      svg.appendChild(path);
+    });
+  }
+
+  /* screen 2: repeat mistakes */
+  function renderReport() {
+    var list = $('#report');
+    clear(list);
+    var rows = cur().mistakes.slice().sort(function (a, b) {
+      return state.sort === 'cost' ? (b.cost - a.cost) || (b.count - a.count) : (b.count - a.count) || (b.cost - a.cost);
+    });
+    rows.forEach(function (m, i) {
+      var pips = h('span', { class: 'pips', 'aria-hidden': 'true' });
+      for (var k = 0; k < m.count; k++) pips.appendChild(h('i'));
+      var occId = 'occ-' + state.outcome + '-' + i;
+      var occ = h('ul', { class: 'r-occ', id: occId, hidden: '' });
+      m.occ.forEach(function (o) {
+        occ.appendChild(h('li', {},
+          h('span', { class: 'mono', text: o[0] }),
+          h('span', { text: o[1] }),
+          o[2] ? h('span', { class: 'tag', text: 'Caught in review' }) : h('span', { class: 'tag bad', text: 'Missed, caused ' + o[3] })));
+      });
+      var toggle = h('button', { type: 'button', class: 'r-toggle', 'aria-expanded': 'false', 'aria-controls': occId, text: 'Show all ' + plural(m.count, 'occurrence') });
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        toggle.textContent = (open ? 'Show all ' : 'Hide the ') + plural(m.count, 'occurrence');
+        occ.hidden = open;
+      });
+      list.appendChild(h('li', {},
+        h('span', { class: 'rank', 'aria-label': 'Rank ' + (i + 1), text: String(i + 1) }),
+        h('div', {},
+          h('div', { class: 'r-head' },
+            h('h4', { text: m.title }),
+            h('span', { class: 'r-count' }, pips, h('span', {}, 'Recurred ', h('b', { text: String(m.count) }), ' times'))),
+          h('div', { class: 'r-facts' },
+            h('div', { class: 'r-fact' },
+              h('p', { class: 'r-fact-title', text: 'First caught in review' }),
+              h('blockquote', { class: 'q', text: m.first.quote }),
+              h('p', { class: 'src', text: m.first.src })),
+            h('div', { class: 'r-fact' },
+              h('p', { class: 'r-fact-title', text: 'Later caused in production' }),
+              h('p', { text: m.incident || 'No incident linked yet.' }),
+              m.sev ? h('p', { class: 'src' }, h('span', { class: 'tag bad', text: m.sev })) : null)),
+          h('div', { class: 'r-foot' },
+            h('span', { class: 'tag', text: 'Outcome hurt: ' + cur().label }),
+            toggle)),
+        occ));
+    });
+  }
+
+  /* screen 3: lessons fed back */
+  function listBlock(title, items, render) {
+    var ul = h('ul', {});
+    items.forEach(function (it) { ul.appendChild(render(it)); });
+    return h('div', { class: 'ba-block' }, h('h5', { text: title }), items.length ? ul : h('p', { class: 'ba-none', text: 'None.' }));
+  }
+
+  function baColumn(side, d, cycles) {
+    var isAfter = side === 'after';
+    var context = d.context.map(function (c) { return [c, false]; });
+    (d.lessons || []).forEach(function (l) { context.push([l, true]); });
+    var col = h('article', { class: 'ba-col ba-' + side },
+      h('h4', {}, isAfter ? 'After' : 'Before', h('span', { text: isAfter ? 'lessons applied' : 'no lessons' })),
+      listBlock('Context the agent starts with', context, function (c) {
+        return c[1] ? h('li', { class: 'is-new' }, h('span', { class: 'tag good', text: 'Lesson' }), h('span', { text: c[0] })) : h('li', { text: c[0] });
+      }),
+      listBlock('What the agent wrote', d.wrote, function (w) {
+        return h('li', {}, h('span', { class: 'tag ' + (isAfter ? 'good' : 'bad'), text: w[1] }), h('span', { text: w[0] }));
+      }),
+      listBlock('Checks before review', d.checks, function (c) {
+        return h('li', {}, h('span', { class: 'tag good', text: 'Passed' }), h('span', { class: 'mono', text: c }));
+      }));
+    var rounds = listBlock('Review', d.rounds, function (r) { return h('li', {}, h('b', { text: r[0] }), h('span', { text: r[1] })); });
+    rounds.classList.add('ba-rounds');
+    rounds.appendChild(h('p', { class: 'ba-total', text: plural(cycles, 'review cycle') }));
+    col.appendChild(rounds);
+    return col;
+  }
+
+  function renderFed() {
+    var f = cur().fed, box = $('#fed');
+    clear(box);
+    var saved = f.cycles[0] - f.cycles[1];
+    box.appendChild(h('div', { class: 'fed-task' }, h('span', { text: 'Agent task' }), h('b', { text: f.task })));
+    box.appendChild(h('div', { class: 'fed-sum' },
+      h('div', {}, h('span', { text: 'Repeat mistakes' }), h('b', {}, String(f.mistakes[0]), h('i', { text: 'to' }), String(f.mistakes[1]))),
+      h('div', {}, h('span', { text: 'Review cycles' }), h('b', {}, String(f.cycles[0]), h('i', { text: 'to' }), String(f.cycles[1]))),
+      h('div', { class: 'is-saved' }, h('span', { text: 'Review cycles saved' }), h('b', { text: String(saved) }))));
+    var seg = h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'view-label' });
+    var ba = h('div', { class: 'ba', 'data-view': state.view }, baColumn('before', f.before, f.cycles[0]), baColumn('after', f.after, f.cycles[1]));
+    [['before', 'Before'], ['after', 'After'], ['both', 'Side by side']].forEach(function (v) {
+      var b = h('button', { type: 'button', 'aria-pressed': String(state.view === v[0]), text: v[1] });
+      b.addEventListener('click', function () {
+        state.view = v[0];
+        ba.setAttribute('data-view', v[0]);
+        $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+      seg.appendChild(b);
+    });
+    box.appendChild(h('div', { class: 'fed-bar' }, h('span', { id: 'view-label', text: 'Show' }), seg));
+    box.appendChild(ba);
+  }
+
+  /* tabs */
+  var tabs = $$('#audit-app [role="tab"]');
+  function showTab(i, focus) {
+    state.tab = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    if (i === 0) drawEdges();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(i, false); });
+    t.addEventListener('keydown', function (ev) {
+      var n = tabs.length, to = null;
+      if (ev.key === 'ArrowRight') to = (i + 1) % n;
+      else if (ev.key === 'ArrowLeft') to = (i + n - 1) % n;
+      else if (ev.key === 'Home') to = 0;
+      else if (ev.key === 'End') to = n - 1;
+      if (to === null) return;
+      ev.preventDefault();
+      showTab(to, true);
+    });
+  });
+  $$('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      showTab(Number(b.getAttribute('data-goto')), true);
+      $('#audit-app').scrollIntoView({ block: 'start' });
+    });
+  });
+
+  $$('#sort-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.sort = b.getAttribute('data-sort');
+      $$('#sort-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      renderReport();
+    });
+  });
+
+  function renderAll() {
+    renderPicker();
+    renderGlance();
+    renderMeter();
+    renderMap();
+    renderReport();
+    renderFed();
+  }
+  renderAll();
+
+  var redraw = function () {
+    placeEvidence($('.node[aria-pressed="true"]'));
+    drawEdges();
+  };
+  if (narrow.addEventListener) narrow.addEventListener('change', redraw);
+  if (window.ResizeObserver) new ResizeObserver(drawEdges).observe($('#map-cols'));
+  window.addEventListener('resize', drawEdges);
+
+  /* design partner note: built on this device, sent nowhere */
+  var form = $('#note-form');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = form.elements.name.value.trim(), team = form.elements.team.value.trim(), outcome = form.elements.outcome.value.trim();
+    var lines = ['Hello,', '', 'I would like to be an Ontaloop design partner.', ''];
+    if (team) lines.push('Team: ' + team);
+    lines.push('Outcome I would audit first: ' + (outcome || '(to be decided)'));
+    lines.push('', 'I understand this is an early build and that the audit runs on sample data today.', '');
+    lines.push(name || '(your name)');
+    $('#nf-note').value = lines.join('\n');
+    $('#note-mail').href = 'mailto:hello@ontaloop.ai?subject=' + encodeURIComponent('Ontaloop design partner') + '&body=' + encodeURIComponent(lines.join('\n'));
+    $('#note-out').hidden = false;
+    $('#note-status').textContent = '';
+    $('#nf-note').focus();
+  });
+  $('#note-copy').addEventListener('click', function () {
+    var ta = $('#nf-note'), status = $('#note-status');
+    var done = function (ok) { status.textContent = ok ? 'Copied.' : 'Select the text and copy it by hand.'; };
+    ta.select();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok);
+    }
+  });
+  /* the loop, playing */
+  (function () {
+    var root = $('#cycle'), items = $$('#steps li'), fill = $('#cycle-fill'), toggle = $('#cycle-toggle');
+    if (!root || !toggle || !fill || !items.length) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var at = 0, timer = 0, playing = !still;
+    function show(i) {
+      at = i;
+      items.forEach(function (li, k) {
+        li.classList.toggle('is-active', k === i);
+        li.classList.toggle('is-done', k < i);
+        $('.step-n', li).setAttribute('aria-current', k === i ? 'step' : 'false');
+      });
+      fill.style.width = (i / (items.length - 1) * 100) + '%';
+    }
+    function tick() { show((at + 1) % items.length); }
+    function run() { clearInterval(timer); if (playing) timer = setInterval(tick, 3600); }
+    items.forEach(function (li, k) {
+      $('.step-n', li).addEventListener('click', function () { show(k); run(); });
+    });
+    toggle.addEventListener('click', function () {
+      playing = !playing;
+      toggle.textContent = playing ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-pressed', String(!playing));
+      run();
+    });
+    if (still) { root.classList.add('is-static'); toggle.textContent = 'Play'; toggle.setAttribute('aria-pressed', 'true'); }
+    show(0);
+    run();
+  })();
+
+  /* the journey: four steps, played once when it comes into view */
+  (function () {
+    var box = $('#journey');
+    if (!box) return;
+    var tabs = $$('[role="tab"]', box), panels = $$('[role="tabpanel"]', box), play = $('#jr-play'), next = $('#jr-next');
+    var names = ['data', 'information', 'claim', 'knowledge'], at = 0, timer = 0;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i, focus) {
+      at = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) { p.hidden = k !== i; });
+      next.textContent = i < 3 ? 'Next: ' + names[i + 1] : 'Start again';
+      if (focus) tabs[i].focus();
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } play.textContent = 'Play the journey'; }
+    function run() {
+      stop();
+      show(0);
+      play.textContent = 'Pause';
+      timer = setInterval(function () { if (at >= 3) { stop(); return; } show(at + 1); if (at >= 3) stop(); }, 3200);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { stop(); show(i); });
+      t.addEventListener('keydown', function (ev) {
+        var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        ev.preventDefault(); stop(); show((i + d + 4) % 4, true);
+      });
+    });
+    play.addEventListener('click', function () { if (timer) stop(); else run(); });
+    next.addEventListener('click', function () { stop(); show(at < 3 ? at + 1 : 0); });
+    show(0);
+    if (!still && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.5 });
+      io.observe(box);
+    }
+  })();
+
+  /* organisations: two separate setups */
+  (function () {
+    var box = $('#orgs-app');
+    if (!box) return;
+    var btns = $$('[data-org]', box), panels = $$('[data-org-panel]', box);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-org-panel') !== b.getAttribute('data-org'); });
+      });
+    });
+  })();
+
+  /* hero art: slow outer loops, a fast inner loop, and sparks that carry lessons inward */
+  (function () {
+    var cv = $('#hero-art');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), TAU = Math.PI * 2;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seed = 11, ink = '214,218,222', pale = '255,220,204';
+    function palette() { var light = document.documentElement.getAttribute('data-theme') === 'light'; ink = light ? '56,60,66' : '214,218,222'; pale = light ? '214,74,28' : '255,220,204'; }
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var rings = [], inner = [], sparks = [], flows = [], i;
+    for (i = 0; i < 18; i++) rings.push({ rad: 0.56 + 0.46 * (i / 17) + (rand() - 0.5) * 0.04, squash: 0.8 + rand() * 0.2, rot: rand() * Math.PI, speed: (rand() < 0.5 ? -1 : 1) * (0.02 + rand() * 0.05), p1: rand() * TAU, p2: rand() * TAU, ws: 0.2 + rand() * 0.5, ember: i % 6 === 2, alpha: 0.1 + rand() * 0.22 });
+    for (i = 0; i < 4; i++) inner.push({ rad: 0.17 + i * 0.022, squash: 0.92 + rand() * 0.08, rot: rand() * Math.PI, speed: 0.5 + rand() * 0.5, p1: rand() * TAU, p2: rand() * TAU, ws: 1 + rand(), ember: true, alpha: 0.5 + rand() * 0.4 });
+    for (i = 0; i < 9; i++) sparks.push({ ring: Math.floor(rand() * rings.length), a: rand() * TAU, va: 0.25 + rand() * 0.3, t: rand() * 12, life: 7 + rand() * 6, core: Math.floor(rand() * 4) });
+    for (i = 0; i < 7; i++) flows.push({ y: -0.42 + i * 0.14 + (rand() - 0.5) * 0.05, bend: (rand() - 0.5) * 0.5, ph: rand(), sp: 0.035 + rand() * 0.03, ember: i % 3 === 1 });
+    var W = 0, H = 0, cx = 0, cy = 0, R = 0, wide = true, raf = 0, onScreen = true, last = 0, clock = 3;
+
+    function size() {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wide = W >= 900;
+      if (wide) { cx = W * 0.76; cy = H * 0.5; R = Math.min(H * 0.4, W * 0.22); }
+      else { R = Math.min(W * 0.4, 150); cx = W * 0.5; cy = H - R - 34; }
+    }
+    function pt(ring, a, t) {
+      var rr = R * ring.rad * (1 + 0.02 * Math.sin(3 * a + ring.p1 + t * ring.ws) + 0.012 * Math.sin(5 * a + ring.p2));
+      var x = rr * Math.cos(a), y = rr * Math.sin(a) * ring.squash, r = ring.rot + t * ring.speed, c = Math.cos(r), s = Math.sin(r);
+      return [cx + x * c - y * s, cy + x * s + y * c];
+    }
+    function strokeRing(ring, t) {
+      ctx.beginPath();
+      for (var k = 0; k <= 90; k++) { var p = pt(ring, k / 90 * TAU, t); if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+      ctx.strokeStyle = ring.ember ? 'rgba(255,120,75,' + ring.alpha + ')' : 'rgba(' + ink + ',' + ring.alpha + ')';
+      ctx.lineWidth = ring.ember ? 1.3 : 1;
+      ctx.stroke();
+    }
+    function glow(x, y, r, a) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(255,150,105,' + a + ')');
+      g.addColorStop(1, 'rgba(255,107,61,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+    function dot(x, y, a) {
+      glow(x, y, 10, 0.55 * a);
+      ctx.fillStyle = 'rgba(' + pale + ',' + a + ')';
+      ctx.beginPath(); ctx.arc(x, y, 1.7, 0, TAU); ctx.fill();
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      glow(cx, cy, R * 1.55, 0.1);
+      if (wide) flows.forEach(function (f) {
+        var th = f.y * 1.7, sx = -20, sy = cy + f.y * H * 0.9, ex = cx - R * 1.02 * Math.cos(th), ey = cy + R * 0.92 * Math.sin(th);
+        var c1x = W * 0.3, c1y = sy + f.bend * H * 0.3, c2x = ex - R * 0.7, c2y = ey;
+        var g = ctx.createLinearGradient(W * 0.16, 0, ex, 0);
+        g.addColorStop(0, 'rgba(' + ink + ',0)');
+        g.addColorStop(1, f.ember ? 'rgba(255,120,75,0.34)' : 'rgba(' + ink + ',0.2)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, ex, ey); ctx.stroke();
+        var u = (f.ph + t * f.sp) % 1, v = 1 - u;
+        var bx = v * v * v * sx + 3 * v * v * u * c1x + 3 * v * u * u * c2x + u * u * u * ex;
+        var by = v * v * v * sy + 3 * v * v * u * c1y + 3 * v * u * u * c2y + u * u * u * ey;
+        dot(bx, by, Math.max(0, Math.min(1, (u - 0.25) * 2.2)) * 0.85);
+      });
+      rings.forEach(function (r) { strokeRing(r, t); });
+      glow(cx, cy, R * 0.36, 0.24);
+      inner.forEach(function (r) { strokeRing(r, t); });
+      sparks.forEach(function (s) {
+        var age = (t + s.t) % (s.life + 4.5), a = s.a + t * s.va, p, alpha = 1;
+        if (age < s.life) { p = pt(rings[s.ring], a, t); alpha = Math.min(1, age / 0.8); }
+        else if (age < s.life + 1.6) {
+          var e = (age - s.life) / 1.6; e = e * e * (3 - 2 * e);
+          var p0 = pt(rings[s.ring], a, t), p1 = pt(inner[s.core], a * 3, t);
+          p = [p0[0] + (p1[0] - p0[0]) * e, p0[1] + (p1[1] - p0[1]) * e];
+        } else { p = pt(inner[s.core], a * 3, t); alpha = 1 - (age - s.life - 1.6) / 2.9; }
+        dot(p[0], p[1], Math.max(0, alpha));
+      });
+    }
+    function frame(now) {
+      raf = 0;
+      if (!onScreen || document.hidden) return;
+      clock += Math.min(0.05, (now - last) / 1000);
+      last = now;
+      draw(clock);
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (still || raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+    size();
+    palette();
+    draw(clock);
+    document.addEventListener('ontaloop-theme', function () { palette(); draw(clock); });
+    window.addEventListener('resize', function () { size(); draw(clock); });
+    if (still) return;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); }).observe(cv);
+    document.addEventListener('visibilitychange', start);
+    start();
+  })();
+})();
+</script>
+</body>
+</html>
