@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery & setup | Ontaloop</title>
+<meta name="description" content="A practical guide to the agreed Ontaloop release: GitHub, containers, the Builder plugin, MCP and six setup steps.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111315'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23ff6b3d' stroke-width='2.5'/%3E%3Cpath d='M16 5a11 11 0 1 1-9.5 5.5' fill='none' stroke='%23f3f1ed' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>(function () {
+  try { if (localStorage.getItem('ontaloop-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { /* storage can be blocked */ }
+})();</script>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="wrap top-in">
+  <a class="brand" href="../index.html" aria-label="Ontaloop home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="none" stroke="#ff6b3d" stroke-width="2.6"/><path d="M16 3a13 13 0 1 1-11.3 6.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="4.7" cy="9.6" r="2.5" fill="#ff6b3d"/></svg><span>ontaloop</span></a>
+  <span class="docs-mark">Docs</span>
+  <button class="theme-btn" type="button" aria-label="Switch to light theme">
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="../index.html#how">How it works</a>
+   <a href="index.html" >Docs</a>
+   <a href="../index.html">Product</a>
+   <a class="btn btn-ember btn-sm" href="../index.html#partner">Become a design partner</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <div class="doc-hero"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Documentation</a><span aria-hidden="true">/</span><span aria-current="page">Delivery &amp; setup</span></nav>
+  <p class="eyebrow">From release handoff to first result</p>
+  <h1>Ontaloop delivery &amp; setup</h1>
+  <p class="lede">What your team receives in its agreed release, how the pieces connect, and how to run your first useful work cycle. Keep your existing application repository and source systems.</p>
+  <div class="doc-meta"><span>General customer guide</span><span>3 delivery channels</span><span>6 setup steps</span><a href="assets/ontaloop-delivery-and-setup.pdf" download>Download the guide (PDF)</a></div>
+ </div></div>
+ <div class="wrap doc-layout">
+  <aside class="toc" aria-label="On this page">
+   <p class="toc-label">In this guide</p>
+   <nav class="toc-links" aria-label="Guide sections"><a href="#delivery">What you receive</a><a href="#claude">How Claude connects</a><a href="#setup">Six setup steps</a><a href="#prepare">Prepare your team</a><a href="#handoff">Confirm the handoff</a><a href="#first-cycle">Check the first result</a></nav>
+   <p class="toc-note">Use your release README for exact versions and commands.</p>
+  </aside>
+  <div class="doc-content">
+   <section class="doc-section" id="delivery" aria-labelledby="delivery-title">
+    <h2 id="delivery-title">What your team receives</h2>
+    <p>Ontaloop connects company knowledge to Claude, then coordinates planning, agent work and review. One compatible release arrives through three channels.</p>
+    <div class="channels"><article class="channel"><span class="channel-num" aria-hidden="true">01</span><div><h3>Private GitHub setup repository</h3><p>Release instructions, configuration, deployment files and a sample project</p><p class="your-part"><strong>Your team:</strong> Clone it into a separate setup workspace. Connect your existing application repository; no code migration is required.</p></div></article>
+<article class="channel"><span class="channel-num" aria-hidden="true">02</span><div><h3>Container images</h3><p>Layer backend services and Factory coordinator and workers</p><p class="your-part"><strong>Your team:</strong> Deploy the selected services in the agreed environment. Run local or cloud workers with the required identities and storage.</p></div></article>
+<article class="channel"><span class="channel-num" aria-hidden="true">03</span><div><h3>Private Claude Code plugin catalog</h3><p>The reviewed Builder harness, skills and workflow tools</p><p class="your-part"><strong>Your team:</strong> Install the specified plugin version in Claude Code, including when used in Claude Desktop’s Code tab.</p></div></article></div>
+    <div class="callout"><p><strong>Governed company knowledge.</strong> Sources attached. Access controlled. Changes reviewed.</p></div>
+   </section>
+   <section class="doc-section" id="claude" aria-labelledby="claude-title">
+    <h2 id="claude-title">How Claude connects</h2>
+    <p><strong>Builder is the working method.</strong> Its harness guides research, planning, role reviews, decisions and the shared LID record. <strong>MCP is the connection to tools and knowledge.</strong> It lets Claude retrieve relevant, permitted facts and inspect their sources.</p>
+<p>Install the Builder plugin and configure the MCP connection for your project. Layer and Factory are deployed separately. The plugin does not install the backend or create your cloud resources.</p>
+<p>Your handoff identifies one compatible release across the repository, images, plugin and configuration. Use its README for the exact clone, deployment and installation commands.</p>
+    <div class="callout"><p><strong>Company-specific release and access details are provided during onboarding.</strong> These public pages provide the general guide. GitHub, containers and the private plugin catalog remain the software delivery channels.</p></div>
+   </section>
+   <section class="doc-section" id="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Set up the platform in six steps</h2>
+    <p>Start with one useful outcome, a small set of sources and named reviewers.</p>
+    <div class="steps"><div class="step"><span class="step-num" aria-hidden="true">1</span><h3><span class="vh">Step 1: </span>Get access and clone the setup repository</h3><p>Receive the release handoff and verify access. Clone the private setup repository into a new directory. Identify the application repository and starting commit for the first task. Keep its existing history and development workflow.</p></div><div class="step"><span class="step-num" aria-hidden="true">2</span><h3><span class="vh">Step 2: </span>Configure the workspace</h3><p>Set the company workspace, source locations, access rules, model endpoints and spending limits. Choose who reviews knowledge and approves work. Keep credentials and signing keys in your secret store. Use the supplied configuration examples for this release.</p></div><div class="step"><span class="step-num" aria-hidden="true">3</span><h3><span class="vh">Step 3: </span>Deploy the services</h3><p>Deploy Layer and the required Factory coordinator and workers. Configure health checks, storage, identities and recovery. In a Google Cloud setup, Spanner, BigQuery and Cloud Storage are managed resources configured separately from the containers.</p>
+<p>Factory’s persistent journal needs a durable filesystem with the required locking. Cloud Run’s default writable filesystem is temporary and must not hold that journal. Use Cloud Run for suitable bounded jobs with an explicit recovery plan.</p></div><div class="step"><span class="step-num" aria-hidden="true">4</span><h3><span class="vh">Step 4: </span>Install Builder and connect MCP</h3><p>Install the reviewed Builder plugin from the private catalog in the chosen Claude Code host. Configure the MCP endpoint and authentication using the handoff. In Claude Desktop’s Code tab, open the application repository and check the loaded project rules and available knowledge tools.</p></div><div class="step"><span class="step-num" aria-hidden="true">5</span><h3><span class="vh">Step 5: </span>Curate the first sources</h3><p>Connect a small set of permitted tables, documents and code. Keep originals, propose vocabulary, relationships and facts, then review the sources and conflicts. Publish the accepted knowledge version. Choose manual, event-based or scheduled refreshes; changed knowledge returns for review.</p></div><div class="step"><span class="step-num" aria-hidden="true">6</span><h3><span class="vh">Step 6: </span>Run the first work cycle</h3><p>Try <strong>Ask me</strong>, <strong>Catch me up</strong> and <strong>Build with me</strong>. Agree a useful outcome and review the LID plan. For approved work, verify a bounded task on local and cloud workers, inspect the returned evidence and review the result. At LID close, check the outcome and review the lesson. Accepted learning returns to company knowledge for the next job.</p></div></div>
+    <div class="callout"><p>The evidence ledger connects source versions, decisions, tasks, tests and results throughout these steps. The entry labels describe how you use the configured product; the release instructions identify its commands.</p></div>
+   </section>
+   <section class="doc-section" id="prepare" aria-labelledby="prepare-title">
+    <h2 id="prepare-title">Prepare your team and environment</h2>
+    <h3>Bring a small first project</h3>
+<ul><li><strong>A useful goal:</strong> one customer request, proposal, product change or pipeline improvement, with a clear success check.</li><li><strong>Code and tests:</strong> an application repository, a working test command, a technical owner and deployment constraints.</li><li><strong>Permitted sources:</strong> a document, structured records, relevant business rules and a past decision or incident. Name each source owner and who may use it.</li><li><strong>Access and limits:</strong> the chosen cloud environment and model access, region, network requirements, service identities and budget.</li><li><strong>Decision owners:</strong> people who approve source use, knowledge publication, implementation scope, integration, release and the customer result.</li></ul>
+<h3>Agree who supplies and operates each part</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Area reference table"><table><thead><tr><th scope="col">Area</th><th scope="col">Ontaloop supplies</th><th scope="col">Your setup plan names</th></tr></thead><tbody>
+<tr><td>Product release</td><td>Setup repository, container images, Builder plugin, examples and instructions</td><td>The technical owner who installs the compatible release</td></tr>
+<tr><td>Company knowledge</td><td>Source configuration patterns, extraction, curation and knowledge tools</td><td>Source owners, access approver and knowledge reviewer</td></tr>
+<tr><td>Agent work</td><td>Builder workflow, Factory coordination and worker package</td><td>Task owner, implementation reviewer and release decision owner</td></tr>
+<tr><td>Deployment</td><td>Configuration examples and operational guidance</td><td>The operator for services, managed cloud resources, backups, alerts, secrets, recovery and updates</td></tr>
+</tbody></table></div>
+<p>Record whether your team or an agreed service provider operates each deployment component. Make those responsibilities explicit before installation.</p>
+<h3>Use Google Cloud as one deployment example</h3>
+<p><strong>Cloud Storage</strong> holds versioned source exports and work artifacts. <strong>Spanner</strong> serves connected company knowledge. <strong>BigQuery</strong> handles analytical queries and reporting copies. The setup plan defines their identities, connections and access policies alongside the container deployment.</p>
+<h3>Add model training when it serves a clear task</h3>
+<p>Training or adapting an open-weight specialist model is a separate, optional extension. It needs permitted historical examples, a separate evaluation set and a decision to adopt the result. Reviewing a lesson updates company knowledge; it does not automatically train a model after every job.</p>
+   </section>
+   <section class="doc-section" id="handoff" aria-labelledby="handoff-title">
+    <h2 id="handoff-title">Confirm the release handoff</h2>
+    <h3>Complete the release handoff sheet</h3>
+<div class="table-scroll two-col" tabindex="0" role="region" aria-label="Item reference table"><table><thead><tr><th scope="col">Item</th><th scope="col">Confirm before installation</th></tr></thead><tbody>
+<tr><td>GitHub access</td><td>Exact private setup-repository URL, access list and application-repository location</td></tr>
+<tr><td>Compatible release</td><td>Release or tag, manifest and configuration version</td></tr>
+<tr><td>Containers</td><td>Registry paths and image digests for Layer and the selected Factory components</td></tr>
+<tr><td>Builder plugin</td><td>Private catalog location, plugin name, version and installation scope</td></tr>
+<tr><td>MCP connection</td><td>Endpoint or launch configuration, authentication method and secret references</td></tr>
+<tr><td>Cloud and models</td><td>Project, region, backend connections, model endpoints and approved resource limits</td></tr>
+<tr><td>Workspace and sources</td><td>Company workspace, source IDs and owners, access roles and review process</td></tr>
+<tr><td>Operations and decisions</td><td>Named operators, alert destination, recovery procedure and decision owners</td></tr>
+</tbody></table></div>
+<p>Ontaloop provides the release details and examples. Your team confirms its environment, access and owners. Use the supplied README and customer commands for that release. Credentials stay in your secret store, not in this sheet.</p>
+   </section>
+   <section class="doc-section" id="first-cycle" aria-labelledby="first-cycle-title">
+    <h2 id="first-cycle-title">Check the first successful cycle</h2>
+    <div class="entry-grid"><div class="entry"><h3>Ask me</h3><p>Answer a company question with permitted context and sources.</p></div><div class="entry"><h3>Catch me up</h3><p>Find what changed and which decisions remain open.</p></div><div class="entry"><h3>Build with me</h3><p>Plan useful work, review the evidence and check the outcome.</p></div></div>
+    <ul><li>Claude identifies the correct workspace, application repository, project rules and knowledge version.</li><li>A company question returns relevant, permitted context with a source you can open. A catch-up identifies real changes and open decisions.</li><li>The first LID names the outcome, design, allowed scope, starting code, knowledge version and checks. The right person records the decision.</li><li>Local and cloud workers return their task identity, result and evidence. Review findings are resolved before the team accepts the work.</li><li>At close, check the outcome and record the lesson decision. Only accepted learning enters the knowledge used by later tasks.</li></ul>
+    <div class="callout"><p><strong>Learning returns through review.</strong> At LID close, review the outcome and the lesson. Only accepted learning enters the company knowledge used by later work.</p></div>
+    <div class="references"><p>Technical references: <a href="https://code.claude.com/docs/en/plugins/overview">Claude Code plugins</a>, <a href="https://code.claude.com/docs/en/desktop">Claude Code in Desktop</a>, <a href="https://code.claude.com/docs/en/mcp">MCP connections</a> and <a href="https://docs.cloud.google.com/run/docs/container-contract">Cloud Run container filesystem</a>.</p></div>
+    <div class="actions"><a class="btn" href="index.html">Back to documentation</a><a class="text-link" href="../index.html#partner">Talk about your first project <span aria-hidden="true">↗</span></a></div>
+   </section>
+  </div>
+ </div>
+</main>
+
+<footer class="foot">
+ <div class="wrap foot-in">
+  <div><p><strong>Ontaloop</strong>, a Ritava, Inc. company.</p><p>General documentation. Your agreed release handoff supplies the exact versions, access and commands.</p></div>
+  <nav aria-label="Footer"><a href="index.html">Docs</a><a href="delivery.html">Delivery &amp; setup</a><a href="../index.html">Product</a><a href="mailto:hello@ontaloop.ai">Contact</a></nav>
+ </div>
+</footer>
+<script src="docs.js"></script>
+</body>
+</html>
