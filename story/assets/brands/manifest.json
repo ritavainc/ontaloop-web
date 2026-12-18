@@ -1,0 +1,278 @@
+{
+  "assets": [
+    {
+      "file": "bigquery.svg",
+      "download_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+      "source_page": "https://cloud.google.com/icons",
+      "archive_member": "Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+      "sha256": "6c088a2a7afbfcab01918c959aad90d76835093cfc2ec8314bf7ba25b85aaae8",
+      "bytes": 1600,
+      "fetched_at": "2026-12-18T17:46:25.305022+00:00",
+      "original_bytes": true,
+      "product": "BigQuery",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "viewBox": "0 0 512 512"
+      },
+      "source_kind": "official_brand_download",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://cloud.google.com/icons",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "spanner.svg",
+      "download_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+      "source_page": "https://cloud.google.com/icons",
+      "archive_member": "Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg",
+      "sha256": "8e6e5bd76d4f41afbd0f0056b5efa2335963f0dcfe7a0def3fa0bb393a02c700",
+      "bytes": 1735,
+      "fetched_at": "2026-12-18T17:46:25.305759+00:00",
+      "original_bytes": true,
+      "product": "Spanner",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "viewBox": "0 0 512 512"
+      },
+      "source_kind": "official_brand_download",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://cloud.google.com/icons",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "cloud-storage.svg",
+      "download_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+      "source_page": "https://cloud.google.com/icons",
+      "archive_member": "Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+      "sha256": "df42fc4b652cb133a4150bea7988aa965651d2c52fdfd141b6e8a359552eec8e",
+      "bytes": 1398,
+      "fetched_at": "2026-12-18T17:46:25.306218+00:00",
+      "original_bytes": true,
+      "product": "Cloud Storage",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "viewBox": "0 0 512 512"
+      },
+      "source_kind": "official_brand_download",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://cloud.google.com/icons",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "linear.svg",
+      "download_url": "https://static.linear.app/design-assets/Linear-Brand-Assets.zip?v=3",
+      "source_page": "https://linear.app/brand",
+      "archive_member": "linear-icon.svg",
+      "sha256": "9326c9bb47752fe51157e5e024e0282875e9163ee22825151f80999037760d78",
+      "bytes": 7575,
+      "fetched_at": "2026-12-18T17:46:25.307708+00:00",
+      "original_bytes": true,
+      "product": "Linear",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "256",
+        "height": "256",
+        "viewBox": "0 0 512 512"
+      },
+      "source_kind": "official_brand_download",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Official app chip; preserve provided shading and proportions. Brand page allows chip with an appropriate corner radius.",
+      "guidance_url": "https://linear.app/brand",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "github.svg",
+      "download_url": "https://brand.github.com/GitHub_Logos.zip",
+      "source_page": "https://brand.github.com/foundations/logo",
+      "archive_member": "GitHub Logos/SVG/GitHub_Invertocat_Black.svg",
+      "sha256": "693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1",
+      "bytes": 1559,
+      "fetched_at": "2026-12-18T17:46:25.308607+00:00",
+      "original_bytes": true,
+      "product": "GitHub",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "98",
+        "height": "96",
+        "viewBox": "0 0 98 96"
+      },
+      "source_kind": "official_brand_download",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://brand.github.com/foundations/logo",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "google-drive.svg",
+      "download_url": "https://www.gstatic.com/images/branding/productlogos/drive_2026/v2/web/192px.svg",
+      "source_page": "https://workspace.google.com/products/drive/",
+      "archive_member": null,
+      "sha256": "60a6496d705d8bf010ce126469be89889db331622b14d8ae1645a38c2aaa23f5",
+      "bytes": 1293,
+      "fetched_at": "2026-12-18T17:46:25.714916+00:00",
+      "original_bytes": true,
+      "product": "Google Drive",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "192",
+        "height": "192"
+      },
+      "source_kind": "official_vendor_page_asset",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://workspace.google.com/products/drive/",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "google-meet.svg",
+      "download_url": "https://www.gstatic.com/images/branding/productlogos/meet_2026/v2/web/192px.svg",
+      "source_page": "https://workspace.google.com/products/meet/",
+      "archive_member": null,
+      "sha256": "ae2e86aa009fd7e1952082bff7d4fa9eca8f45ff46d0298800d53c5d6bdcb3b4",
+      "bytes": 1762,
+      "fetched_at": "2026-12-18T17:46:26.144183+00:00",
+      "original_bytes": true,
+      "product": "Google Meet",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "192",
+        "height": "192",
+        "viewBox": "0 0 192 192"
+      },
+      "source_kind": "official_vendor_page_asset",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://workspace.google.com/products/meet/",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "google-cloud.svg",
+      "download_url": "https://www.gstatic.com/cgc/google-cloud-logo-fullcolor.svg",
+      "source_page": "https://cloud.google.com/icons",
+      "archive_member": null,
+      "sha256": "9579d2aca20e69e79eafb41c89c421d82d926bdc2d54c037d5d67874a4d6f2f3",
+      "bytes": 6004,
+      "fetched_at": "2026-12-18T17:46:26.472927+00:00",
+      "original_bytes": true,
+      "product": "Google Cloud",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "123",
+        "height": "20",
+        "viewBox": "0 0 123 20"
+      },
+      "source_kind": "official_vendor_page_asset",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Wide 123:20 vendor wordmark; use a wide tile and object-fit: contain. Preserve text and icon together.",
+      "guidance_url": "https://cloud.google.com/icons",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "claude.svg",
+      "download_url": "https://platform.claude.com/favicon.svg",
+      "source_page": "https://platform.claude.com/docs/en/home",
+      "archive_member": null,
+      "sha256": "40fbb7453fc3601045a3fead0aa676f18c058ed0f6007d4e2e8d8c0ac838f1f4",
+      "bytes": 2779,
+      "fetched_at": "2026-12-18T17:46:26.755639+00:00",
+      "original_bytes": true,
+      "product": "Claude",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "32",
+        "height": "32",
+        "viewBox": "0 0 32 32"
+      },
+      "source_kind": "official_vendor_page_asset",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://platform.claude.com/docs/en/home",
+      "notes": "Original Claude Platform site favicon, terracotta Claude symbol on a dark rounded square; official-site asset, not a separate press-kit download.",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    },
+    {
+      "file": "slack.svg",
+      "download_url": "https://a.slack-edge.com/1f40066/marketing/img/nav/logo.svg",
+      "source_page": "https://slack.com/media-kit",
+      "archive_member": null,
+      "sha256": "1f40066b694020057218c46eb2a11982b278d89b2dc8f96a21e4ea04e2b9db3b",
+      "bytes": 2101,
+      "fetched_at": "2026-12-18T17:46:27.315015+00:00",
+      "original_bytes": true,
+      "product": "Slack",
+      "mime_type": "image/svg+xml",
+      "svg_dimensions": {
+        "width": "54",
+        "height": "54",
+        "viewBox": "0 0 54 54"
+      },
+      "source_kind": "official_vendor_page_asset",
+      "use": "Product identification in Ontaloop source cards or architecture diagrams; no endorsement claim.",
+      "presentation": "Preserve original proportions and colors; contain on a padded light tile; no recoloring, cropping, distortion or logo effects.",
+      "guidance_url": "https://slack.com/media-kit",
+      "notes": "Original standalone multicolor Slack mark linked from the official media-kit page footer.",
+      "validation": {
+        "xml_parse": "pass",
+        "scripts": "none",
+        "external_runtime_references": "none",
+        "sha256_matches_file": true
+      }
+    }
+  ],
+  "generated_at": "2026-12-18T17:47:05.846024+00:00",
+  "policy": {
+    "offline": true,
+    "original_asset_bytes": true,
+    "selected_assets_only": true,
+    "third_party_icon_libraries": false,
+    "endorsement_claim": false
+  },
+  "total_asset_bytes": 27806
+}
