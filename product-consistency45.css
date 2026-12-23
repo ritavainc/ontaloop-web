@@ -1,0 +1,69 @@
+/* One product identity at every intentional product label. Geometry and finite
+   animation remain owned by product_symbols43.py and product-identity43.js. */
+.p43-symbol.p45-inline-symbol { width: 34px; height: 34px; margin: 0; }
+.p45-product-label,
+.p45-product-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.p45-role-group { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; min-width: 0; max-width: 100%; }
+.p45-role-plus { font-family: var(--sans); font-weight: 400; opacity: .75; }
+.support41-product .product-kicker.p45-product-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; }
+.p45-product-context { min-width: 0; }
+
+/* The architecture titles and Docs product list sit on pale surfaces. */
+.homepage-reader #technical-depth .architecture .p43-symbol.p45-inline-symbol {
+  --p43-ink: #283227;
+  --p43-accent: #99472e;
+  --p43-surface: #f6f4ec;
+  color: var(--p43-ink);
+}
+.support41-docs .onboarding-three .p43-symbol {
+  --p43-ink: #354333;
+  --p43-accent: #a34729;
+  --p43-surface: var(--sp41-sage, #dfe4da);
+  width: 40px;
+  height: 40px;
+  color: var(--p43-ink);
+}
+
+/* Chapter product roles follow the company wordmark; they do not replace it. */
+.support41-scene .brandline .p45-role-group { gap: 7px; }
+.support41-scene .brandline .p43-symbol {
+  --p43-ink: #d5dacd;
+  --p43-accent: #ff946d;
+  --p43-surface: var(--brand-bg, #0c0d0f);
+  width: 30px;
+  height: 30px;
+  color: var(--p43-ink);
+}
+/* The chapter player pauses descendants. These compact identity marks stay
+   static so its pause rule cannot strand a partially drawn product symbol. */
+.support41-scene .brandline .p43-symbol * { animation: none !important; }
+
+.primary-story41 .pw-products .p45-product-label { display: inline-flex; align-items: center; gap: 8px; }
+.primary-story41 .pw-products .p43-symbol {
+  --p43-ink: #354333;
+  --p43-accent: #a34729;
+  --p43-surface: var(--section-surface, #e3e7dc);
+  width: 32px;
+  height: 32px;
+  color: var(--p43-ink);
+  font-size: 0;
+  line-height: 0;
+}
+
+@media (max-width: 760px) {
+  .primary-story41 .pw-products p { grid-template-columns: 120px minmax(0, 1fr); }
+  .support41-scene .brandline .p45-product-label { gap: 5px; }
+  .support41-scene .brandline .p45-role-group { gap: 5px; }
+  .support41-scene .brandline .p43-symbol { width: 28px; height: 28px; }
+}
+@media (max-width: 380px) {
+  .primary-story41 .pw-products p { grid-template-columns: 1fr; gap: 7px; }
+  .support41-product .product-kicker.p45-product-kicker { gap: 7px 10px; }
+}
