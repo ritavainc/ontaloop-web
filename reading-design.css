@@ -140,3 +140,26 @@ body.homepage-reader,body.product-page,body.story-editorial,body.support41{--edi
 .homepage-reader.design41 .r36-heading>p:not(.r36-kicker):not(.o41-example-note){font:19px/1.65 var(--sans);max-width:55ch;margin-top:28px}
 .homepage-reader.design41 .r36-heading>.o41-example-note{font:14px/1.5 var(--sans);margin-top:18px;color:#646b60}
 @media(max-width:640px){.homepage-reader.design41 .r36-heading>p:not(.r36-kicker):not(.o41-example-note){font-size:18px}}
+
+/* Reference topics are reachable directly, without a redundant outer disclosure. */
+.homepage-reader.design41 .r36-deeper>.entry-technical{padding:0 0 36px;background:transparent;border-bottom:0}
+.homepage-reader.design41 .r36-deeper>.entry-technical>.section-shell{width:100%;padding:0}
+.homepage-reader.design41 .r36-deeper .section-intro h2{font-family:var(--editorial-serif);font-weight:400;letter-spacing:-.025em}
+.homepage-reader.design41 .r36-deeper .section-intro h2 em{font:inherit}
+.homepage-reader.design41 .r36-deeper>.entry-technical>.section-shell>.section-intro>p{font:18px/1.65 var(--sans);max-width:55ch}
+
+/* Keep the outcome loop close to the introduction and secondary details below it on phones. */
+.o41-hero-stage{grid-template-areas:"loop copy" "loop note";row-gap:0;margin-top:28px}
+.o41-hero-stage>.loop-hero{grid-area:loop}
+.o41-hero-stage>.r36-hero-copy{grid-area:copy;align-self:end;padding-bottom:0}
+.o42-hero-note{grid-area:note;align-self:start;max-width:510px}
+.homepage-reader.design41 .o42-hero-note .o41-human-support{margin-top:22px}
+.homepage-reader.design41 .o42-hero-note .r36-availability{margin-top:18px}
+.homepage-reader.design41 .r36-modes{margin-left:calc(43.5897% - 3.6923px)}
+@media(max-width:1100px){.homepage-reader.design41 .r36-modes{margin-left:calc(43.5897% - 8.1794px)}}
+@media(max-width:640px){
+ .o41-hero-stage{grid-template-areas:"copy" "loop" "note";gap:24px;margin-top:26px}
+ .homepage-reader.design41 .o42-hero-note .o41-human-support{margin-top:0}
+ .homepage-reader.design41 .o42-hero-note .r36-availability{margin-top:12px}
+ .homepage-reader.design41 .r36-modes{margin-left:0}
+}

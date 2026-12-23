@@ -7,9 +7,9 @@
 
   const scenes = [
     {selector: '.o41-rule-art', lines: [['path', 1, 140, 800], ['path', 0, 1000, 850]], cues: [['.o41-source-sheet', 0], ['.o41-rule-object', 880]]},
-    {selector: '.o41-repair-art', lines: [['path', 0, 120, 750], ['path', 1, 1060, 850]], cues: [['.o41-work-labels span', 0, 100], ['.o41-test-object', 780], ['.o41-loop-caption', 1800]]},
-    {selector: '.o41-result-art', lines: [['path', 0, 150, 850], ['path', 1, 1080, 800]], cues: [['.o41-result-object', 0], ['.o41-owner-choice', 1780]]},
-    {selector: '.o41-knowledge-map', lines: [['path', 0, 150, 800], ['ellipse', 0, 940, 850], ['ellipse', 1, 1040, 850], ['path', 1, 1810, 650]], cues: [['.o41-source-row:not(.o41-applied-row) span', 0, 80], ['.o41-knowledge-node', 930], ['.o41-applied-row span', 2200, 60]]}
+    {selector: '.o41-repair-art', lines: [['path', 0, 120, 750], ['path', 1, 1060, 850]], cues: [['.o41-test-object', 780]]},
+    {selector: '.o41-result-art', lines: [['path', 0, 150, 850]], cues: []},
+    {selector: '.o41-knowledge-map', lines: [['path', 0, 150, 800], ['ellipse', 0, 940, 850], ['path', 1, 1810, 650]], cues: []}
   ].map(spec => ({...spec, node: page.querySelector(spec.selector), visible: false, started: false, wait: null, end: null, ink: [], cuesApplied: []})).filter(scene => scene.node);
   if (!scenes.length) return;
 

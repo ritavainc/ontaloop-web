@@ -29,12 +29,19 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = id && document.getElementById(id);
     if (!target) return;
-    let ancestor = target.parentElement, opened = false;
+    let ancestor = target.parentElement, inDisclosure = false;
     while (ancestor) {
-      if (ancestor.tagName === 'DETAILS' && !ancestor.open) { ancestor.open = true; opened = true; }
+      if (ancestor.tagName === 'DETAILS') { ancestor.open = true; inDisclosure = true; }
       ancestor = ancestor.parentElement;
     }
-    if (opened) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    if (inDisclosure) {
+      const requestedHash = location.hash;
+      // Native fragment handling can open a disclosure before this handler runs.
+      // Let its layout and sticky offsets settle, then align the actual target.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.hash === requestedHash) target.scrollIntoView({block:'start'});
+      }));
+    }
   }
   window.addEventListener('hashchange', revealHash);
   document.addEventListener('click', event => {

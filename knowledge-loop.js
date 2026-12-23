@@ -62,20 +62,31 @@
     if(!stories[mode] || mount.hasAttribute('data-kl-ready')) return;
     const phases=stories[mode];
     const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionDuration=12000;
     let phase=0, playing=!media.matches, visible=!('IntersectionObserver' in window), suspended=false, timer=0, destroyed=false;
+    let motionComplete=false, remaining=motionDuration, startedAt=null;
     mount.classList.add('knowledge-loop',`kl-mode-${mode}`);
     mount.setAttribute('data-kl-ready','');
     mount.innerHTML=`<div class="kl-landscape" role="img" aria-label="${mode==='outer'?'Business objectives guide two connected loops: business knowledge and planning, and engineering execution. Evaluation and reviewed learning change the next cycle. An evidence ledger links the work.':'An ontology connects concepts, relations and constraints with sourced facts. Curated knowledge is retrieved, bound to execution and checked against evidence. Reviewed learning returns to curation.'}">${mode==='outer'?outerArt():ontologyArt()}</div>
       <div class="kl-story"><div class="kl-copy"><span class="kl-eyebrow" data-kl-counter></span><h3 data-kl-title></h3><p data-kl-description></p></div><div class="kl-controls"><div class="kl-steps" role="group" aria-label="Explore ${mode==='outer'?'the outcome loops':'the knowledge lifecycle'}">${phases.map((p,i)=>`<button type="button" data-kl-step="${i}" aria-label="${p[0]}" aria-pressed="${i===0}"><span>${i+1}</span></button>`).join('')}</div><button class="kl-play" type="button" data-kl-play><span class="kl-play-mark" aria-hidden="true"></span><span data-kl-play-label></span></button></div></div><p class="kl-sr-only" data-kl-status role="status" aria-live="polite"></p>`;
     const $=s=>mount.querySelector(s), steps=Array.from(mount.querySelectorAll('[data-kl-step]'));
-    const running=()=>playing && visible && !document.hidden && !suspended && !destroyed;
+    const running=()=>playing && visible && !document.hidden && !suspended && !destroyed && !motionComplete;
+    function stopClock(){
+      if(startedAt!==null)remaining=Math.max(0,remaining-Math.max(0,Date.now()-startedAt));
+      startedAt=null;clearTimeout(timer);timer=0;
+    }
     function sync() {
-      clearTimeout(timer); timer=0;
+      stopClock();
+      if(remaining===0){motionComplete=true;playing=false;}
       mount.classList.toggle('kl-running',running());
       mount.classList.toggle('kl-playing',playing);
-      $('[data-kl-play-label]').textContent=playing?'Pause':'Play';
-      $('[data-kl-play]').setAttribute('aria-label',`${playing?'Pause':'Play'} ${mode==='outer'?'outcome loop':'knowledge lifecycle'} animation`);
-      if(running()) timer=setTimeout(()=>{phase=(phase+1)%phases.length;render();sync();},6500);
+      const action=motionComplete?'Replay':playing?'Pause':'Play';
+      $('[data-kl-play-label]').textContent=`${action} drawing`;
+      $('[data-kl-play]').setAttribute('aria-label',`${action} ${mode==='outer'?'outcome loop':'knowledge lifecycle'} drawing; keep the selected explanation`);
+      if(running()){
+        startedAt=Date.now();
+        timer=setTimeout(()=>{startedAt=null;remaining=0;motionComplete=true;playing=false;sync();},remaining);
+      }
     }
     function render(announce=false) {
       mount.setAttribute('data-kl-phase',String(phase));
@@ -89,14 +100,21 @@
     function click(event) {
       const step=event.target.closest('[data-kl-step]');
       if(step && mount.contains(step)){phase=Number(step.getAttribute('data-kl-step'));playing=false;render(true);sync();return;}
-      if(event.target.closest('[data-kl-play]')){playing=!playing;sync();}
+      if(event.target.closest('[data-kl-play]')){
+        if(motionComplete){
+          stopClock();remaining=motionDuration;motionComplete=false;
+          mount.classList.add('kl-motion-reset');void mount.offsetWidth;mount.classList.remove('kl-motion-reset');
+          playing=true;
+        }else playing=!playing;
+        sync();
+      }
     }
     function mediaChange(event){if(event.matches)playing=false;sync();}
     function visibility(){sync();}
     function pageHide(event){if(event.persisted){suspended=true;sync();}else destroy();}
     function pageShow(){suspended=false;sync();}
-    const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0.08}):null;
-    function destroy(){destroyed=true;clearTimeout(timer);mount.classList.remove('kl-running');observer?.disconnect();mount.removeEventListener('click',click);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pageHide);window.removeEventListener('pageshow',pageShow);if(media.removeEventListener)media.removeEventListener('change',mediaChange);else media.removeListener(mediaChange);}
+    const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{if(destroyed)return;visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0.08}):null;
+    function destroy(){destroyed=true;playing=false;stopClock();mount.classList.remove('kl-running','kl-playing');observer?.disconnect();mount.removeEventListener('click',click);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pageHide);window.removeEventListener('pageshow',pageShow);if(media.removeEventListener)media.removeEventListener('change',mediaChange);else media.removeListener(mediaChange);}
     mount.addEventListener('click',click);
     document.addEventListener('visibilitychange',visibility);
     window.addEventListener('pagehide',pageHide);

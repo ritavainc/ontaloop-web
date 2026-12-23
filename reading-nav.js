@@ -15,6 +15,7 @@
   const removers = [];
   const root = document.documentElement;
   const header = document.querySelector('.ol-header');
+  const headerRow = header?.querySelector('.ol-nav-shell');
   const labels = sections.map(section => section.dataset.readingLabel.trim());
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -30,8 +31,6 @@
 
   try {
     const inner = make('div', 'reading-nav-inner');
-    const count = make('span', 'reading-nav-count');
-    count.setAttribute('aria-hidden', 'true');
     const links = make('div', 'reading-nav-links');
     const anchors = sections.map((section, index) => {
       const link = make('a', 'reading-nav-link', labels[index]);
@@ -43,7 +42,7 @@
     const labelText = make('span', 'reading-nav-sr', 'Choose a section');
     const select = make('select', 'reading-nav-select');
     sections.forEach((section, index) => {
-      const option = make('option', '', `${String(index + 1).padStart(2, '0')} · ${labels[index]}`);
+      const option = make('option', '', labels[index]);
       option.value = String(index);
       select.append(option);
     });
@@ -54,11 +53,16 @@
     const nextArrow = make('span', 'reading-nav-next-arrow', '↓');
     nextArrow.setAttribute('aria-hidden', 'true');
     next.append(nextPrefix, nextLabel, nextArrow);
-    inner.append(count, links, label, next);
+    inner.append(links, label, next);
     nav.replaceChildren(inner);
 
     const measure = () => {
-      const headerHeight = Math.max(0, Math.ceil(header?.getBoundingClientRect().height || 0));
+      // The mobile menu expands inside the header. Its height must not become
+      // anchor clearance: a link closes it before the next resize callback.
+      const headerBorders = header ? Math.max(0, header.offsetHeight - header.clientHeight) : 0;
+      const headerHeight = Math.max(0, Math.ceil(headerRow
+        ? headerRow.getBoundingClientRect().height + headerBorders
+        : header?.getBoundingClientRect().height || 0));
       const navHeight = Math.max(0, Math.ceil(nav.getBoundingClientRect().height));
       root.style.setProperty('--reading-nav-header-height', `${headerHeight}px`);
       root.style.setProperty('--reading-nav-height', `${navHeight}px`);
@@ -68,7 +72,6 @@
       if (index === current) return;
       current = index;
       nav.dataset.readingCurrent = sections[index].id;
-      count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
       anchors.forEach((anchor, i) => {
         if (i === index) anchor.setAttribute('aria-current', 'location');
         else anchor.removeAttribute('aria-current');
@@ -121,6 +124,7 @@
     if (typeof ResizeObserver === 'function') {
       headerObserver = new ResizeObserver(schedule);
       if (header) headerObserver.observe(header);
+      if (headerRow) headerObserver.observe(headerRow);
       headerObserver.observe(nav);
     }
     nav.dataset.readingReady = 'true';

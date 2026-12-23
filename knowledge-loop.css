@@ -10,11 +10,11 @@
 .knowledge-loop .kl-trail,.knowledge-loop .kl-echo,.knowledge-loop .kl-inner{fill:none;stroke:var(--kl-line);stroke-width:1.2}
 .knowledge-loop .kl-echo{stroke-width:.7;opacity:.45}
 .knowledge-loop .kl-inner{stroke:var(--kl-sage);stroke-width:1;opacity:.6}
-.knowledge-loop .kl-signal{fill:none;stroke:var(--kl-ember);stroke-width:3.8;stroke-linecap:round;stroke-dasharray:.35 16.3;opacity:.72;animation:kl-current 30s linear infinite;animation-play-state:paused}
-.knowledge-loop .kl-signal.kl-sage{stroke:var(--kl-sage);animation-duration:22s}
-.knowledge-loop .kl-signal.kl-return{stroke:var(--kl-ember);animation-duration:27s}
+.knowledge-loop .kl-signal{fill:none;stroke:var(--kl-ember);stroke-width:3.8;stroke-linecap:round;stroke-dasharray:.35 16.3;opacity:.72;animation:kl-current 12s linear 1 both;animation-play-state:paused}
+.knowledge-loop .kl-signal.kl-sage{stroke:var(--kl-sage)}
+.knowledge-loop .kl-signal.kl-return{stroke:var(--kl-ember)}
 .knowledge-loop .kl-evidence{stroke:var(--kl-sage);opacity:.6}
-.knowledge-loop .kl-signal.kl-evidence{stroke-width:2;stroke-dasharray:.3 33;animation-duration:38s}
+.knowledge-loop .kl-signal.kl-evidence{stroke-width:2;stroke-dasharray:.3 33}
 .knowledge-loop .kl-meaning path{fill:none;stroke:var(--kl-sage);stroke-width:1;opacity:.68}
 .knowledge-loop .kl-meaning .kl-fact-link{stroke-dasharray:3 5;opacity:.45}
 .knowledge-loop .kl-dot{fill:var(--kl-sage);stroke:#f6f3eb;stroke-width:2;transition:fill .7s}
@@ -24,6 +24,7 @@
 .knowledge-loop .kl-node.kl-active>.kl-big{fill:var(--kl-ember)}
 .knowledge-loop .kl-fact .kl-dot{fill:var(--kl-ember)}
 .knowledge-loop.kl-running .kl-signal{animation-play-state:running}
+.knowledge-loop.kl-motion-reset .kl-signal{animation-name:none}
 .knowledge-loop .kl-story{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:19px 0 0;margin:8px 0 0;border-top:1px solid rgba(129,140,115,.22)}
 .knowledge-loop .kl-copy{max-width:740px;min-height:108px}
 .knowledge-loop .kl-eyebrow{display:block;font:10px "SFMono-Regular",Consolas,monospace;letter-spacing:1.3px;color:var(--kl-muted);margin-bottom:7px}

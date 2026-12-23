@@ -98,7 +98,7 @@
       </div>
       <div class="cf-drawing">${wideArt()}${mobileArt()}</div>
     </div>
-    <div class="cf-story"><div class="cf-copy"><span class="cf-eyebrow" data-cf-counter></span><h3 data-cf-title></h3><p data-cf-copy></p></div><div class="cf-controls"><div class="cf-steps" role="group" aria-label="Explore knowledge curation">${phases.map((p,i)=>`<button type="button" data-cf-step="${i}" aria-label="${p.label}" aria-pressed="${i===0}"><span>${i+1}</span></button>`).join('')}</div><div class="cf-play-controls"><button type="button" data-cf-play><span class="cf-play-mark" aria-hidden="true"></span><span data-cf-play-label></span></button><button type="button" data-cf-replay>Replay</button></div></div></div>
+    <div class="cf-story"><div class="cf-copy"><span class="cf-eyebrow" data-cf-counter></span><h3 data-cf-title></h3><p data-cf-copy></p></div><div class="cf-controls"><div class="cf-steps" role="group" aria-label="Explore knowledge curation">${phases.map((p,i)=>`<button type="button" data-cf-step="${i}" aria-label="${p.label}" aria-pressed="${i===0}"><span>${i+1}</span></button>`).join('')}</div><div class="cf-play-controls"><button type="button" data-cf-play><span class="cf-play-mark" aria-hidden="true"></span><span data-cf-play-label></span></button><button type="button" data-cf-replay>Replay drawing</button></div></div></div>
     <div class="cf-example"><div class="cf-fact-trace"><span class="cf-eyebrow">ONE RELATIONSHIP · ILLUSTRATIVE</span><p class="cf-fact-chain"><strong>Travel agreement</strong><span aria-hidden="true">→</span><strong>protected commitment</strong><span aria-hidden="true">→</span><strong>$12 floor</strong></p><p class="cf-fact-state"><span data-cf-fact-state></span><span aria-hidden="true"> · </span><span data-cf-fact-version></span></p><p data-cf-fact-evidence></p></div><p class="cf-example-copy" data-cf-example></p></div>
     <p class="cf-boundary">Illustrated workflow. Knowledge acceptance follows the applicable review policy; it does not authorize an action.</p>
     <p class="cf-sr-only" data-cf-status role="status" aria-live="polite" aria-atomic="true"></p>`;
@@ -106,20 +106,28 @@
   const $ = selector => mount.querySelector(selector);
   const steps = Array.from(mount.querySelectorAll('[data-cf-step]'));
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionDuration=12000;
   let phase=0, playing=!media.matches, visible=!('IntersectionObserver' in window), suspended=false, destroyed=false, timer=0;
-  const running = () => playing && visible && !document.hidden && !suspended && !destroyed;
+  let motionComplete=false, remaining=motionDuration, startedAt=null;
+  const running = () => playing && visible && !document.hidden && !suspended && !destroyed && !motionComplete;
+  function stopClock() {
+    if(startedAt!==null) remaining=Math.max(0,remaining-Math.max(0,Date.now()-startedAt));
+    startedAt=null;clearTimeout(timer);timer=0;
+  }
   function sync() {
-    clearTimeout(timer);timer=0;
+    stopClock();
+    if(remaining===0){motionComplete=true;playing=false;}
     mount.classList.toggle('cf-running',running());
     mount.classList.toggle('cf-playing',playing);
-    $('[data-cf-play-label]').textContent=playing?'Pause':'Play';
-    $('[data-cf-play]').setAttribute('aria-label',`${playing?'Pause':'Play'} knowledge curation animation`);
-    $('[data-cf-play]').disabled=phase===phases.length-1;
-    if(running()) timer=setTimeout(()=>{
-      phase++;
-      if(phase>=phases.length-1){phase=phases.length-1;playing=false;}
-      render();sync();
-    },6500);
+    $('[data-cf-play-label]').textContent=motionComplete?'Drawing complete':playing?'Pause drawing':'Play drawing';
+    $('[data-cf-play]').setAttribute('aria-label',motionComplete?'Knowledge curation drawing complete':`${playing?'Pause':'Play'} knowledge curation drawing; keep the selected explanation`);
+    $('[data-cf-play]').disabled=motionComplete;
+    if(running()){
+      startedAt=Date.now();
+      timer=setTimeout(()=>{
+        startedAt=null;remaining=0;motionComplete=true;playing=false;sync();
+      },remaining);
+    }
   }
   function render(announce=false) {
     const current=phases[phase], fact=facts[phase];
@@ -140,9 +148,16 @@
     if(destroyed || !Number.isInteger(index) || index<0 || index>=phases.length)return;
     phase=index;playing=false;render(true);sync();
   }
-  function play(){if(destroyed||phase===phases.length-1)return;playing=true;sync();}
+  function play(){if(destroyed||motionComplete)return;playing=true;sync();}
   function pause(){if(destroyed)return;playing=false;sync();}
-  function replay(){if(destroyed)return;phase=0;playing=!media.matches;render(true);sync();}
+  function replay(){
+    if(destroyed)return;
+    stopClock();remaining=motionDuration;motionComplete=false;
+    mount.classList.add('cf-motion-reset');
+    void mount.offsetWidth;
+    mount.classList.remove('cf-motion-reset');
+    playing=!media.matches;sync();
+  }
   function click(event) {
     const step=event.target.closest('[data-cf-step]');
     if(step&&mount.contains(step)){select(Number(step.getAttribute('data-cf-step')));return;}
@@ -153,10 +168,10 @@
   function visibility(){sync();}
   function pageHide(event){if(event.persisted){suspended=true;sync();}else destroy();}
   function pageShow(){if(destroyed)return;suspended=false;sync();}
-  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0.08}):null;
+  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{if(destroyed)return;visible=entries.some(entry=>entry.isIntersecting);sync();},{threshold:0.08}):null;
   function destroy(){
     if(destroyed)return;
-    destroyed=true;playing=false;clearTimeout(timer);timer=0;
+    destroyed=true;playing=false;stopClock();
     mount.classList.remove('cf-running','cf-playing');observer?.disconnect();
     mount.removeEventListener('click',click);document.removeEventListener('visibilitychange',visibility);
     window.removeEventListener('pagehide',pageHide);window.removeEventListener('pageshow',pageShow);
@@ -167,5 +182,5 @@
   window.addEventListener('pagehide',pageHide);window.addEventListener('pageshow',pageShow);
   if(media.addEventListener)media.addEventListener('change',preference);else media.addListener(preference);
   observer?.observe(mount);render();sync();
-  window.ontaloopCurationFlow=Object.freeze({play,pause,replay,select,destroy,getState:()=>({phase,playing,visible,running:running(),reducedMotion:media.matches,suspended,destroyed})});
+  window.ontaloopCurationFlow=Object.freeze({play,pause,replay,select,destroy,getState:()=>({phase,playing,visible,running:running(),reducedMotion:media.matches,suspended,destroyed,motionComplete})});
 })();

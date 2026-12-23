@@ -1,3 +1,30 @@
+/* Keep the paper opening quiet; the foreground diagrams tell this story. */
+.homepage-reader.design41 .r36-example::before { content: none; display: none; }
+
+/* The return paths have their own margin around the content. Normalized SVG
+   coordinates follow the stage width without sliding under responsive text. */
+.homepage-reader.design41 .o41-repair-art,
+.homepage-reader.design41 .o41-result-art { height: 400px; }
+.homepage-reader.design41 .o41-repair-art .o41-art-lines,
+.homepage-reader.design41 .o41-result-art .o41-art-lines { height: 350px; }
+.homepage-reader.design41 .o41-repair-art .o41-work-labels { top: 38px; left: 9%; right: 9%; gap: 8px; }
+.homepage-reader.design41 .o41-repair-art .o41-test-object { top: 120px; left: 12%; right: 12%; padding: 18px; }
+.homepage-reader.design41 .o41-repair-art .o41-loop-caption { bottom: 6px; }
+.homepage-reader.design41 .o41-result-art .o41-result-object { top: 50px; left: 14%; right: 14%; padding: 22px 14px; background: transparent; }
+.homepage-reader.design41 .o41-result-object ul { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
+.homepage-reader.design41 .o41-result-object li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; }
+.homepage-reader.design41 .o41-result-object li::before { margin: 0; }
+.homepage-reader.design41 .o41-result-art .o41-owner-choice { bottom: 9px; }
+.homepage-reader.design41 .o41-knowledge-node { top: 135px; left: 7%; right: 7%; font-size: clamp(18px, 5.2vw, 23px); }
+.homepage-reader.design41 .o41-knowledge-node strong { font-size: clamp(12px, 3.6vw, 14px); }
+.homepage-reader.design41 :is(.o41-repair-art,.o41-result-art,.o41-knowledge-map) svg > * { vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) {
+  .homepage-reader.design41 .o41-repair-art .o41-work-labels { left: 7%; right: 7%; gap: 5px; font-size: 12px; }
+  .homepage-reader.design41 .o41-repair-art .o41-work-labels > span { padding: 8px 5px; }
+  .homepage-reader.design41 .o41-repair-art .o41-test-object strong { font-size: 23px; }
+  .homepage-reader.design41 .o41-loop-caption span { display: none; }
+}
+
 /* Baseline artwork and all labels stay readable before, during and after motion. */
 .homepage-reader.design41 .o41-motion-ink { display: none; pointer-events: none; }
 .homepage-reader.design41 [data-o41-motion="running"] .o41-motion-ink {
@@ -16,7 +43,6 @@
   outline-offset: 4px;
   animation: o41-node-cue 500ms ease-out var(--o41-cue-delay, 0ms) both;
 }
-.homepage-reader.design41 .o41-knowledge-map { --o41-cue-color: #d2ad8680; }
 @keyframes o41-ink-trace {
   0% { stroke-dashoffset: 1; opacity: 0; }
   9% { opacity: 1; }
@@ -35,3 +61,5 @@
   .homepage-reader.design41 .o41-motion-ink { display: none !important; animation: none !important; }
   .homepage-reader.design41 [data-o41-cue] { outline-color: transparent !important; animation: none !important; }
 }
+/* Diagram labels remain readable even on compact phone screens. */
+.homepage-reader.design41 .o41-work-labels{font-size:14px}

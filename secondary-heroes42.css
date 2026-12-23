@@ -1,0 +1,49 @@
+/* Story and Technology open on the same graphite as Home. Only the opening
+   illustrations are restyled here; chapter diagrams keep their own surfaces. */
+.primary-story41 .os-cover-art,
+.primary-technology41 .t37-hero-art {
+  background: transparent;
+  color: #eeeae3;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  --os-paper: #0c0d0f;
+  --os-ink: #eeeae3;
+}
+.primary-story41 .os-cover-map svg path { stroke: #806554; stroke-width: 1.1; }
+.primary-story41 .os-cover-map .os-cover-source-path { stroke: #777b72; }
+.primary-story41 .os-cover-map .os-cover-ink { stroke: #ff946d; stroke-width: 1.7; }
+.primary-story41 .os-cover-map svg circle { fill: #ff946d; }
+.primary-story41 .os-cover-map .os-cover-orbit-faint { opacity: .3; }
+.primary-story41 .os-cover-sources>span { color: #d1d5cc; }
+.primary-story41 .os-cover-review { color: #b6beb5; }
+.primary-story41 .os-cover-knowledge { color: #ffb18d; }
+.primary-story41 .os-cover-work,
+.primary-story41 .os-cover-evidence { color: #d1d5cc; }
+.primary-story41 .os-cover-outcome {
+  color: #f0e8df;
+  background: radial-gradient(circle, #ff6b3d12, transparent 72%), #0c0d0f;
+  border-color: #c57956;
+  box-shadow: 0 0 0 9px #ff6b3d05;
+}
+.primary-story41 .os-cover-art figcaption,
+.primary-technology41 .t37-hero-art figcaption { color: #b6beb5; }
+.primary-technology41 .t37-source-list,
+.primary-technology41 .t37-use-list { color: #d1d5cc; }
+.primary-technology41 .t37-source-list>span,
+.primary-technology41 .t37-use-list>span { background: #0c0d0f; }
+.primary-technology41 .t37-source-list>span::before { background: #ff946d; }
+.primary-technology41 .t37-source-visual>svg { stroke: #806554; stroke-width: 1.1; }
+.primary-technology41 .t37-source-visual>svg path { vector-effect: non-scaling-stroke; }
+.primary-technology41 .t37-hero-art .t37-paths { opacity: .75; }
+.primary-technology41 .t37-hero-art .t37-flow { stroke: #ff946d; stroke-width: 1.7; }
+.primary-technology41 .t37-knowledge-core {
+  background: radial-gradient(ellipse, #40261caa, #0c0d0f 72%);
+  color: #c8b9ad;
+}
+.primary-technology41 .t37-knowledge-core::before { border-color: #ff946d80; border-width: 1.1px; }
+.primary-technology41 .t37-knowledge-core::after { border-color: #ff946d42; border-width: 1px; }
+.primary-technology41 .t37-knowledge-core strong { color: #f0e8df; }
+.primary-technology41 .t37-hero-art .product-motion-control { color: #d6c5b8; border-color: #6b625a; }
+.primary-technology41 .t37-paper:has(>#formation)::before { content: none; display: none; }
