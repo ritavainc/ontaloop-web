@@ -16,7 +16,7 @@
       <div class="orbit-artboard" aria-hidden="true">
         <canvas class="orbit-art"></canvas>
         <span class="orbit-objective"><strong>Outcome</strong></span>
-        <span class="orbit-node orbit-node-source"><i class="orbit-node-mark"><b></b><b></b><b></b></i><strong>Sources</strong><small data-orbit-source>Separate sources</small></span>
+        <span class="orbit-node orbit-node-source"><i class="orbit-node-mark"><b></b><b></b><b></b></i><strong><span>Data · Systems</span><span>People</span></strong><small data-orbit-source>Separate sources</small></span>
         <span class="orbit-node orbit-node-rule"><i class="orbit-node-mark">◇</i><strong>Knowledge</strong><small data-orbit-rule>Needs review</small></span>
         <span class="orbit-node orbit-node-plan"><i class="orbit-node-mark">↗</i><strong>Plan / build</strong><small data-orbit-plan>Plan the work</small></span>
         <span class="orbit-node orbit-node-check"><i class="orbit-node-mark" data-orbit-check-mark>○</i><strong>Checks</strong><small data-orbit-check>Not run</small></span>
