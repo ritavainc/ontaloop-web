@@ -1,0 +1,102 @@
+/* A quiet chapter strip. It never changes the reader's scroll position itself. */
+/* Chapter margins include both sticky bars; inherited root padding would add twice. */
+html.has-reading-nav { scroll-padding-top: 0; }
+.reading-nav[data-reading-nav] { display: none; }
+.reading-nav[data-reading-ready="true"] {
+  display: block;
+  position: sticky;
+  top: var(--reading-nav-header-height, 85px);
+  z-index: 80;
+  margin: 0;
+  padding: 0;
+  color: #e8e5df;
+  background: #151719;
+  border-block: 1px solid #343739;
+  font: 400 14px/1.4 var(--sans);
+  isolation: isolate;
+}
+.reading-nav, .reading-nav * { box-sizing: border-box; }
+.reading-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 54px;
+  max-width: 1376px;
+  margin: auto;
+  padding-inline: 64px;
+}
+.reading-nav-count { flex: none; color: #aeb3b4; font-size: 12px; font-variant-numeric: tabular-nums; }
+.reading-nav-links { display: flex; align-self: stretch; align-items: stretch; gap: 22px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.reading-nav .reading-nav-link {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding-block: 8px;
+  color: #bfc3c3;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  font: inherit;
+}
+.reading-nav .reading-nav-link[aria-current="location"] { color: #ffad8d; border-bottom-color: #ff875f; }
+.reading-nav .reading-nav-link:hover { color: #fff5ef; }
+.reading-nav .reading-nav-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin-left: auto;
+  padding-block: 8px;
+  color: #f1e6dd;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 500 14px/1.4 var(--sans);
+}
+.reading-nav .reading-nav-next[hidden] { display: none; }
+.reading-nav-next-label { min-width: 0; max-width: 17ch; overflow: hidden; text-overflow: ellipsis; }
+.reading-nav-next-prefix { color: #bfc3c3; }
+.reading-nav-next-arrow { color: #ffad8d; margin-left: 5px; }
+.reading-nav .reading-nav-next:hover { text-decoration: underline; text-underline-offset: 5px; }
+.reading-nav-choice { display: none; }
+.reading-nav :is(a, select):focus-visible { outline: 2px solid #ffad8d; outline-offset: -3px; border-radius: 3px; }
+.reading-nav-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.has-reading-nav [data-reading-label][id],
+.has-reading-nav .primary-story41 :is(.os-chapter, .pw-detail-nav, .pw-depth),
+.has-reading-nav .primary-technology41 :is(.product-section[id], .t37-depth-shell[id]) {
+  scroll-margin-top: calc(var(--reading-nav-header-height, 85px) + var(--reading-nav-height, 56px) + 16px);
+}
+@media (max-width: 1100px) {
+  .reading-nav-inner { gap: 18px; padding-inline: 36px; }
+  .reading-nav-links { gap: 17px; }
+}
+@media (max-width: 900px) {
+  .reading-nav-inner { min-height: 48px; gap: 14px; padding-inline: 24px; }
+  .reading-nav-count, .reading-nav-links { display: none; }
+  .reading-nav-choice { display: block; flex: 1; min-width: 0; margin: 0; }
+  .reading-nav-select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 22px 6px 0;
+    background: transparent;
+    color: #f2ede6;
+    border: 0;
+    border-radius: 0;
+    font: 400 16px/1.4 var(--sans);
+    color-scheme: dark;
+    cursor: pointer;
+  }
+  .reading-nav-select option { background: #151719; color: #f2ede6; }
+  .reading-nav .reading-nav-next { flex: 0 1 auto; min-width: 0; font-size: 14px; gap: 3px; }
+  .reading-nav-next-label { max-width: 12ch; }
+  .reading-nav-next-arrow { margin-left: 2px; }
+}
+@media (max-width: 360px) {
+  .reading-nav-inner { padding-inline: 16px; gap: 10px; }
+  .reading-nav-next-label { max-width: 10ch; }
+}
+@media print {
+  .reading-nav[data-reading-ready="true"] { display: none; }
+}
