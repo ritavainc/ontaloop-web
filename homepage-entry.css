@@ -102,3 +102,7 @@
 .entry-direct-contact p { font-size:12px; line-height:1.6; color:var(--brand-dim); margin:0; }
 @media(max-width:1000px) { .entry-builder-start { gap:35px; } .entry-measure { display:block; } .entry-measure>a { margin-top:18px; } }
 @media(max-width:760px) { .entry-builder-start { grid-template-columns:1fr; gap:20px; } .entry-measure-grid { grid-template-columns:1fr; gap:0; } .entry-builder-start nav { grid-template-columns:1fr; } }
+
+/* Keep the entry path readable and touchable on a phone. */
+.entry-builder-start .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:13px;color:var(--brand-ember-hi)}
+@media(max-width:760px){.hero-actions>.text-link{min-height:44px}.outcome-example-section>.section-intro{margin-bottom:26px}.outcome-example-section .ex-steps button{font-size:12px}.outcome-example-section .ex-loop-key{font-size:12px}.outcome-example-section .ex-narrative>p{font-size:15px;line-height:1.65}.outcome-example-section .ex-stage{padding-top:22px}.outcome-example-section .ex-artifact{min-height:0}.outcome-example-section .ex-note{margin-top:18px;padding-top:12px}}

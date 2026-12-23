@@ -1,4 +1,18 @@
 /* First-outcome documentation: business entry, technical depth, shared evidence. */
+.onboarding-maturity{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0;padding:24px 0;border-top:1px solid var(--brand-line,#2b3036);border-bottom:1px solid var(--brand-line,#2b3036)}
+.onboarding-maturity article{min-width:0}
+.onboarding-maturity article>span{font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--brand-ember-pale,#ffc4ad)}
+.onboarding-maturity h3{font-size:18px;line-height:1.35;margin:10px 0}
+.onboarding-maturity p{font-size:14px;line-height:1.7;margin:0}
+.onboarding-planning{margin:24px 0;border:1px solid var(--brand-line,#2b3036);border-radius:12px;padding:0 22px}
+.onboarding-planning summary{padding:20px 0;min-height:44px;font-weight:600;cursor:pointer;line-height:1.5}
+.onboarding-planning[open]{padding-bottom:8px}
+.onboarding-planning summary:focus-visible{outline:2px solid var(--brand-ember,#ff6b3d);outline-offset:4px}
+.onboarding-ogsm{margin:18px 0}
+.onboarding-ogsm>div{display:grid;grid-template-columns:120px 1fr;gap:16px;border-top:1px solid var(--brand-line,#2b3036);padding:14px 0}
+.onboarding-ogsm dt{font-weight:600}
+.onboarding-ogsm dd{margin:0;line-height:1.65;color:var(--brand-muted,#b7bdc3)}
+@media(max-width:700px){.onboarding-maturity{grid-template-columns:1fr;gap:24px}.onboarding-maturity h3{margin:6px 0}.onboarding-planning{padding-inline:16px}.onboarding-ogsm>div{grid-template-columns:1fr;gap:5px}}
 .docs-page .onboarding-hero h1{max-width:16ch}
 .onboarding-route{padding:28px 0 24px 34px;border-left:1px solid var(--brand-line,#2b3036)}
 .onboarding-route ol{position:relative;display:grid;gap:22px;list-style:none;padding:0;margin:0}
