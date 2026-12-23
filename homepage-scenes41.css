@@ -1,0 +1,37 @@
+/* Baseline artwork and all labels stay readable before, during and after motion. */
+.homepage-reader.design41 .o41-motion-ink { display: none; pointer-events: none; }
+.homepage-reader.design41 [data-o41-motion="running"] .o41-motion-ink {
+  display: block;
+  fill: none;
+  stroke: #a74c28;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: o41-ink-trace var(--o41-ink-duration, 800ms) cubic-bezier(.3,.1,.25,1) var(--o41-ink-delay, 0ms) both;
+}
+.homepage-reader.design41 .o41-knowledge-map .o41-motion-ink { stroke: #ecc097; stroke-width: 2.4; }
+.homepage-reader.design41 [data-o41-motion="running"] [data-o41-cue] {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  animation: o41-node-cue 500ms ease-out var(--o41-cue-delay, 0ms) both;
+}
+.homepage-reader.design41 .o41-knowledge-map { --o41-cue-color: #d2ad8680; }
+@keyframes o41-ink-trace {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  9% { opacity: 1; }
+  82% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes o41-node-cue {
+  0%, 100% { outline-color: transparent; }
+  35% { outline-color: var(--o41-cue-color, #a7664380); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage-reader.design41 .o41-motion-ink { display: none !important; animation: none !important; }
+  .homepage-reader.design41 [data-o41-cue] { outline-color: transparent !important; animation: none !important; }
+}
+@media print {
+  .homepage-reader.design41 .o41-motion-ink { display: none !important; animation: none !important; }
+  .homepage-reader.design41 [data-o41-cue] { outline-color: transparent !important; animation: none !important; }
+}

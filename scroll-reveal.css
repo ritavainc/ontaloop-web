@@ -1,0 +1,35 @@
+/* No baseline hiding: content remains visible with no JS, no IO or a load error. */
+[data-reveal][data-reveal-state] {
+  transition: opacity 340ms cubic-bezier(.2,.7,.2,1), translate 340ms cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--ol-reveal-delay, 0ms);
+}
+[data-reveal][data-reveal-state="pending"] {
+  opacity: 0;
+  translate: 0 8px;
+}
+[data-reveal][data-reveal-state="shown"] {
+  opacity: 1;
+  translate: none;
+}
+[data-reveal][data-reveal-instant="true"],
+html[data-ol-reveal-disabled="true"] [data-reveal][data-reveal-state],
+[data-reveal][data-reveal-state]:focus-within,
+[data-reveal][data-reveal-state]:target {
+  opacity: 1 !important;
+  translate: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal][data-reveal-state] {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  [data-reveal][data-reveal-state] {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}
