@@ -17,6 +17,10 @@
     matchMedia('(min-width:1001px)').addEventListener('change',e => { if(e.matches)close(); });
   }
   const platform = header.querySelector('.ol-platform');
+  platform.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { platform.open=false; }));
+  platform.addEventListener('focusout', () => requestAnimationFrame(() => {
+    if (!platform.contains(document.activeElement)) platform.open=false;
+  }));
   document.addEventListener('click',e => { if(!platform.contains(e.target))platform.open=false; });
   document.addEventListener('keydown',e => { if(e.key==='Escape'&&platform.open){platform.open=false;platform.querySelector('summary').focus();} });
   // Deep links keep working when their explanatory section is in a disclosure.
@@ -38,4 +42,21 @@
     if (link && link.hash && link.hash === location.hash && link.pathname === location.pathname && link.origin === location.origin) revealHash();
   });
   revealHash();
+  // Keep the wordmark recognisable while giving the scrolled header a quieter scale.
+  // No header-height change: anchors and focused controls retain their position.
+  let scrollFrame=0;
+  const updateHeader=() => { header.dataset.scrolled=String(window.scrollY>120); scrollFrame=0; };
+  const onScroll=() => { if(!scrollFrame)scrollFrame=requestAnimationFrame(updateHeader); };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('pageshow',updateHeader);
+  updateHeader();
+  // A once-only entrance; content is visible before JS and under reduced motion.
+  if ('IntersectionObserver' in window) {
+    const entrances=new IntersectionObserver(entries => entries.forEach(entry => {
+      if(!entry.isIntersecting)return;
+      entry.target.dataset.editorialEntered='true';
+      entrances.unobserve(entry.target);
+    }),{threshold:.35});
+    document.querySelectorAll('.homepage-v24 #example-title,.homepage-v24 #platform-title,.homepage-v24 #proof-title').forEach(el=>entrances.observe(el));
+  }
 })();
