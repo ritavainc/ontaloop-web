@@ -3,7 +3,7 @@
  * Source: the original Ontaloop homepage, original hero-art IIFE
  * (18 seeded outer contours, four faster inner contours, nine inward lesson
  * sparks and seven incoming Bezier streams). Symbolic motion, not telemetry.
- * Adaptation adds a fixed objective, causal phase captions and lifecycle controls.
+ * Adaptation keeps the shared outcome in view, with causal captions and lifecycle controls.
  */
 (() => {
   'use strict';
@@ -11,16 +11,16 @@
   if (!root) return;
   root.classList.add('orbit-hero');
   root.innerHTML = `
-    <div class="orbit-stage" role="img" aria-label="Structured and unstructured data, production systems and people’s expertise enter curation in the outer loop. Sources are investigated, meaning is reconciled and claims are checked. Reviewed knowledge guides the inner loop’s builds, validation and experiments. Execution evidence returns to curation and planning around the same objective.">
+    <div class="orbit-stage" role="img" aria-label="Structured and unstructured data, production systems and people’s expertise enter curation in the outer loop. Sources are investigated, meaning is reconciled and claims are checked. Reviewed knowledge guides the inner loop’s builds, validation and experiments. Several objectives can contribute to a shared outcome. Each may need repeated inner and outer cycles; execution evidence returns to curation and planning.">
       <canvas class="orbit-art" aria-hidden="true"></canvas>
       <span class="orbit-annotation orbit-business" aria-hidden="true">OUTER LOOP · UNDERSTAND & LEARN</span>
       <span class="orbit-annotation orbit-sources" aria-hidden="true">Data · systems · people<span>become knowledge</span></span>
-      <span class="orbit-objective" aria-hidden="true"><small>ONE</small><strong>Objective</strong></span>
+      <span class="orbit-objective" aria-hidden="true"><small>SHARED</small><strong>Outcome</strong></span>
       <span class="orbit-annotation orbit-execution" aria-hidden="true">INNER LOOP · BUILD & VALIDATE</span>
       <span class="orbit-annotation orbit-feedback" aria-hidden="true">Learning returns<span>to the work ↗</span></span>
     </div>
     <div class="orbit-caption-row"><div class="orbit-caption"><span class="orbit-caption-mark" aria-hidden="true"></span><p data-loop-caption>Curation turns source evidence into useful knowledge.</p></div><button class="orbit-motion-toggle" type="button" aria-label="Pause illustration"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5v10M13 5v10"/></svg><span>Pause</span></button></div>
-    <p class="orbit-footnote">One objective. Two connected loops. <span>Illustrated motion.</span></p>`;
+    <p class="orbit-footnote">Multiple objectives. Repeated, connected loops. <span>Illustrated motion.</span></p>`;
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext && canvas.getContext('2d');
   const toggle = root.querySelector('.orbit-motion-toggle');
@@ -33,7 +33,7 @@
     'Builder shapes the plan. Factory builds and validates.',
     'Experiments and staged rollouts return evidence.',
     'Results return to curation: check, learn and revise.',
-    'The approach evolves. The objective stays.'
+    'Each objective can take many cycles. The outcome stays in view.'
   ];
   let seed = 11;
   function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -104,7 +104,7 @@
     });
     rings.forEach(ring => strokeRing(ring, t));
     // Each arriving lesson gently changes the inner contours on the next pass.
-    // The center never moves: motion is about a changing approach to one goal.
+    // The center never moves: motion represents objectives and repeated cycles contributing to the shared outcome.
     const adaptation = sparks.reduce((total, spark) => {
       const age = (t + spark.t) % (spark.life + 4.5);
       const sinceArrival = age - spark.life - 1.6;

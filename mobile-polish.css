@@ -1,0 +1,58 @@
+/* Compact screens use the same story, with room for reading and touch. */
+.ol-header .ol-mobile { overscroll-behavior: contain; scrollbar-gutter: stable; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.ol-header .ol-mobile>a, .ol-header .ol-mobile>button { min-height: 52px; border-color: var(--brand-line-soft); }
+.ol-header .ol-mobile .ol-mobile-cta { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 8px 0 14px; padding: 12px 16px; border: 0; border-radius: 6px; background: var(--brand-ember); color: #1b100b; font-size: 14px; font-weight: 650; }
+.ol-mobile-group { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--brand-line-soft); }
+.ol-mobile-group>summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 12px; min-height: 60px; padding: 11px 30px 11px 0; cursor: pointer; font-size: 16px; list-style: none; }
+.ol-mobile-group>summary::-webkit-details-marker { display: none; }
+.ol-mobile-group>summary span { width: 100%; font-size: 12px; line-height: 1.5; color: var(--brand-muted); }
+.ol-mobile-group>summary:after { content: '+'; position: absolute; right: 3px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 300; color: var(--brand-ember-hi); }
+.ol-mobile-group[open]>summary:after { content: '−'; }
+.ol-mobile-products { padding: 4px 0 12px 15px; border-left: 1px solid var(--brand-line); margin: 2px 0 10px 2px; }
+.ol-mobile-products a { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 8px; border-radius: 4px; }
+.ol-mobile-products a:hover { background: #ffffff06; }
+.ol-mobile-products strong { font-size: 15px; font-weight: 600; }
+.ol-mobile-products span { color: var(--brand-muted); font-size: 12px; line-height: 1.5; margin-top: 2px; }
+.ol-header .ol-mobile-products a:focus-visible { outline-offset: 0; }
+.ol-menu[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.ol-menu[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .ol-header .ol-mobile { max-height: calc(100dvh - 81px); }
+}
+@media (max-width: 760px) {
+  .ol-header .ol-mobile { max-height: calc(100dvh - 73px); padding-inline: 20px; }
+  .homepage-v24 .hero:has(.loop-hero) .hero-actions .text-link { min-height: 44px; font-size: 12px; }
+  .homepage-v24 .orbit-caption p { font-size: 14px; }
+  .homepage-v24 .orbit-footnote { padding-left: 0; font-size: 11px; }
+  .dialog { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 48px 22px 26px; overscroll-behavior: contain; scroll-padding: 16px; }
+  .dialog-close { width: 44px; height: 44px; top: 10px; right: 10px; }
+  .dialog textarea, .dialog select, .dialog input { font-size: 16px; line-height: 1.5; min-height: 48px; }
+  .dialog textarea { min-height: 120px; }
+  .dialog label { font-size: 13px; line-height: 1.5; }
+  .dialog-actions .text-link { min-height: 44px; }
+  .ol-footer nav>a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+  .ol-footer nav { gap: 2px; }
+  .flow-scene-buttons button, .knowledge-loop .kl-steps button { min-height: 44px; min-width: 44px; }
+  .flow-scene-buttons { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .ol-menu span { transition: none; } }
+
+/* Keep product diagrams legible as the editorial layout stacks on tablets. */
+@media (max-width: 1000px) {
+  .product-page .product-hero { grid-template-columns: 1fr; }
+  .product-page .product-art { max-width: 520px; width: 100%; margin: auto; }
+  .product-page .product-art .product-svg-small { font-size: 20px; letter-spacing: 0; }
+  .product-page .product-art .product-svg-label { font-size: 20px; }
+  .product-page .product-art .product-svg-title { font-size: 26px; }
+  .product-page .product-art figcaption { font-size: 12px; }
+  .product-page .product-motion-control { min-height: 44px; font-size: 12px !important; }
+}
+
+/* Immediate touch feedback, with no layout movement or sound. */
+@media (hover: none) and (pointer: coarse) {
+  :is(.ol-mobile a,.ol-mobile button,.ol-mobile summary,.idea-step,.idea-play,.product-button,.product-motion-control,.example-step,.example-next,.phase-button,.control):active {
+    filter: brightness(1.16);
+  }
+}
+
+.product-semantic article p + p { margin-top: 14px; }

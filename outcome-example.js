@@ -22,17 +22,17 @@
   if (!mount) return;
   const scenes = [
   {
-    "short": "Objective",
-    "title": "A price change. An existing promise.",
-    "copy": "A publisher wants better video-ad returns without breaking buyer agreements. The outer loop defines that outcome and what evidence would justify accepting it.",
+    "short": "Idea",
+    "title": "Could our video ads earn more?",
+    "copy": "Start with the question. Builder records the idea and asks what better means. Existing agreements, the baseline and operating effort shape the outcome and the evidence needed to accept it.",
     "type": "objective",
     "loop": "outer",
-    "label": "ONE GOAL · BOTH LOOPS",
+    "label": "ONE IDEA · A GOAL TO SHAPE",
     "headline": "Improve the return.\nKeep the promise.",
     "detail": "A floor is a minimum price. Private deals are agreements with particular buyers.",
-    "note": "Success includes revenue, agreement delivery and operating effort.",
+    "note": "Agree baseline, targets and acceptance before the experiment. Unknowns stay visible.",
     "roles": [
-      "defines the goal",
+      "helps shape the goal",
       "collects the sources",
       "inspects the systems"
     ]
@@ -158,7 +158,7 @@
       </div>
     </div>
     <p class="ex-suite" aria-label="How the three products contribute at this step"><span><b>Builder</b> <span data-ex-role="builder"></span></span><span><b>Layer</b> <span data-ex-role="layer"></span></span><span><b>Factory</b> <span data-ex-role="factory"></span></span></p>
-    <div class="ex-bottom"><p>Data and people become knowledge. Both loops carry it through delivery to an accepted outcome.</p><a href="#journey">Follow this pricing goal through both loops ↓</a></div>
+    <div class="ex-bottom"><p>An idea becomes a plan. Knowledge and both loops carry it through delivery and evaluation.</p><a href="#idea-shaping">See the idea become a plan ↓</a></div>
     <p class="ex-announcement" role="status" aria-live="polite" aria-atomic="true" data-ex-status></p>`;
   let scene = 0, proposal = 'blanket';
   const buttons = Array.from(mount.querySelectorAll('[data-ex-step]'));

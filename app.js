@@ -37,11 +37,11 @@
   briefForm.addEventListener('submit', e => {
     e.preventDefault();
     const objective = document.getElementById('objective-input').value.trim();
-    if (!objective) { document.getElementById('objective-input').setCustomValidity('Describe the objective you want to discuss.'); document.getElementById('objective-input').reportValidity(); return; }
+    if (!objective) { document.getElementById('objective-input').setCustomValidity('Share the idea or problem you want to discuss.'); document.getElementById('objective-input').reportValidity(); return; }
     const workstream = document.getElementById('workstream-input').value;
-    briefText = `OBJECTIVE\n${objective}\n\nSTARTING POINT\n${workstream}\n\nDEFINE TOGETHER\n• Baseline and acceptance criteria\n• Sources, expertise and systems required\n• Permitted work, resources and change rules\n• Domain owner and technical lead\n• Delivery and operating responsibilities\n\nEVALUATE\nCorrectness, business impact, time to accepted delivery, token use, turns, retries, all-in cost, human effort, operating reliability and unresolved work.\n\nDiscussion draft only. No scope, price or delivery commitment is implied.`;
+    briefText = `IDEA / PROBLEM / OBJECTIVE\n${objective}\n\nSTARTING POINT\n${workstream}\n\nDEFINE TOGETHER\n• Intended outcome, unknowns and assumptions\n• Baseline, goals, strategies, measures and acceptance criteria\n• Sources, expertise and systems required\n• Permitted work, resources and change rules\n• Domain owner and technical lead\n• Delivery and operating responsibilities\n\nEVALUATE\nCorrectness, business impact, time to accepted delivery, token use, turns, retries, all-in cost, human effort, operating reliability and unresolved work.\n\nDiscussion draft only. No scope, price or delivery commitment is implied.`;
     document.getElementById('brief-preview').textContent = briefText;
-    document.getElementById('email-brief').href = 'mailto:hello@ontaloop.ai?subject=' + encodeURIComponent('An objective for Ontaloop') + '&body=' + encodeURIComponent(briefText);
+    document.getElementById('email-brief').href = 'mailto:hello@ontaloop.ai?subject=' + encodeURIComponent('An idea for Ontaloop') + '&body=' + encodeURIComponent(briefText);
     document.getElementById('brief-editor').hidden = true;
     document.getElementById('brief-result').hidden = false;
     document.getElementById('brief-dialog').setAttribute('aria-labelledby','brief-result-title');
