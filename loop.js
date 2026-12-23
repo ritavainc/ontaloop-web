@@ -11,29 +11,23 @@
   if (!root) return;
   root.classList.add('orbit-hero');
   root.innerHTML = `
-    <div class="orbit-stage" role="img" aria-label="An illustrated pricing workflow. Sources form a Travel agreement rule through expert review. The reviewed rule changes the plan. A missing mapping fails a check, sends work back for repair, and is checked again. Operating evidence returns to planning. Returns, agreements and operating effort remain separate objectives; tests and release do not automatically establish business success.">
-      <span class="orbit-annotation orbit-sources" aria-hidden="true">Data, systems &amp; people<span>curated into knowledge</span></span>
-      <span class="orbit-annotation orbit-business" aria-hidden="true">OUTER LOOP · UNDERSTAND &amp; LEARN</span>
+    <div class="orbit-stage" role="img" aria-label="An illustrated outcome workflow. Data, systems and people supply sources. Expert review turns those sources into knowledge that guides planning, building and checks. A failed check sends work back for repair and retesting. Results return to knowledge and planning. Several objectives can contribute to an outcome; tests and release do not automatically establish business success.">
+      <span class="orbit-annotation orbit-business" aria-hidden="true">Outer loop <b>Understand &amp; learn</b></span>
       <div class="orbit-artboard" aria-hidden="true">
         <canvas class="orbit-art"></canvas>
-        <span class="orbit-objective"><small>SHARED</small><strong>Outcome</strong></span>
-        <span class="orbit-node orbit-node-source"><i class="orbit-node-mark"><b></b><b></b><b></b></i><strong>Sources</strong><small data-orbit-source>Separate claims</small></span>
-        <span class="orbit-node orbit-node-rule"><i class="orbit-node-mark">◇</i><strong>Travel rule</strong><small data-orbit-rule>Needs review</small></span>
-        <span class="orbit-node orbit-node-plan"><i class="orbit-node-mark">↗</i><strong>Plan</strong><small data-orbit-plan>Scope open</small></span>
-        <span class="orbit-node orbit-node-check"><i class="orbit-node-mark" data-orbit-check-mark>○</i><strong>Check</strong><small data-orbit-check>Not run</small></span>
+        <span class="orbit-objective"><strong>Outcome</strong></span>
+        <span class="orbit-node orbit-node-source"><i class="orbit-node-mark"><b></b><b></b><b></b></i><strong>Sources</strong><small data-orbit-source>Separate sources</small></span>
+        <span class="orbit-node orbit-node-rule"><i class="orbit-node-mark">◇</i><strong>Knowledge</strong><small data-orbit-rule>Needs review</small></span>
+        <span class="orbit-node orbit-node-plan"><i class="orbit-node-mark">↗</i><strong>Plan / build</strong><small data-orbit-plan>Plan the work</small></span>
+        <span class="orbit-node orbit-node-check"><i class="orbit-node-mark" data-orbit-check-mark>○</i><strong>Checks</strong><small data-orbit-check>Not run</small></span>
         <span class="orbit-node orbit-node-evidence"><i class="orbit-node-mark">↶</i><strong>Evidence</strong><small data-orbit-evidence>Not gathered</small></span>
-        <span class="orbit-review-boundary">Expert review</span>
-        <span class="orbit-branch-label">Protect $12</span>
-        <span class="orbit-repair-label">Repair mapping ↺</span>
-        <span class="orbit-return-label">Replan ↗</span>
       </div>
-      <span class="orbit-annotation orbit-execution" aria-hidden="true">INNER LOOP · BUILD &amp; VALIDATE</span>
-      <div class="orbit-objectives" aria-hidden="true"><span>Returns</span><span>Agreements</span><span>Operating effort</span></div>
-      <span class="orbit-annotation orbit-feedback" aria-hidden="true">Execution evidence<span>updates knowledge &amp; plans</span></span>
+      <span class="orbit-annotation orbit-execution" aria-hidden="true">Inner loop <b>Build &amp; validate</b></span>
+      <div class="orbit-objectives" aria-hidden="true"><span>Business impact</span><span>Quality</span><span>Effort</span></div>
     </div>
-    <div class="orbit-caption-row"><div class="orbit-caption"><span class="orbit-caption-mark" aria-hidden="true"></span><p data-loop-caption>Separate sources become a claim to review.</p></div><div class="orbit-controls"><button class="orbit-motion-toggle" type="button" aria-label="Pause illustration"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5v10M13 5v10"/></svg><span>Pause</span></button><button class="orbit-next" type="button" aria-label="Next illustration step">Next <span aria-hidden="true">→</span></button></div></div>
+    <div class="orbit-caption-row"><div class="orbit-caption"><span class="orbit-caption-mark" aria-hidden="true"></span><p data-loop-caption>Connect your data, systems and people.</p></div><div class="orbit-controls"><button class="orbit-motion-toggle" type="button" aria-label="Pause illustration"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5v10M13 5v10"/></svg><span>Pause</span></button><button class="orbit-next" type="button" aria-label="Next illustration step">Next <span aria-hidden="true">→</span></button></div></div>
     <span class="orbit-live" role="status" aria-live="polite" aria-atomic="true"></span>
-    <p class="orbit-footnote">Fictional pricing journey · expert review illustrated.<br>Multiple objectives. Repeated, connected loops.</p>`;
+    <p class="orbit-footnote">Illustration · your team owns decisions.</p>`;
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext && canvas.getContext('2d');
   const toggle = root.querySelector('.orbit-motion-toggle');
@@ -50,12 +44,12 @@
   // This single state sequence drives captions, object states and connecting paths.
   // Every review/repair shown is part of the fictional illustration, not a real approval.
   const stages = [
-    {caption:'Separate sources become a claim to review.', source:'Separate claims', rule:'Needs review', plan:'Scope open', check:'Not run', evidence:'Not gathered', checkMark:'○'},
-    {caption:'An expert reviews the rule and its sources.', source:'Sources linked', rule:'Reviewed · $12', plan:'Scope open', check:'Not run', evidence:'Not gathered', checkMark:'○'},
-    {caption:'The rule changes the plan: protect the Travel agreement.', source:'Sources linked', rule:'Reviewed · $12', plan:'Scope split', check:'Not run', evidence:'Not gathered', checkMark:'○'},
-    {caption:'A missing mapping fails the check. Work returns for repair.', source:'Sources linked', rule:'Reviewed · $12', plan:'Repair needed', check:'Failed mapping', evidence:'Failure kept', checkMark:'!'},
-    {caption:'Repair the mapping, then rerun the check. Release still needs review.', source:'Sources linked', rule:'Reviewed · $12', plan:'Mapping repaired', check:'Recheck passes', evidence:'Failure + recheck', checkMark:'✓'},
-    {caption:'After a reviewed pilot, operating evidence opens another work cycle.', source:'Sources linked', rule:'Reviewed · $12', plan:'Next cycle', check:'Review retained', evidence:'Effort still open', checkMark:'✓'}
+    {caption:'Connect your data, systems and people.', source:'Separate sources', rule:'Needs review', plan:'Plan the work', check:'Not run', evidence:'Not gathered', checkMark:'○'},
+    {caption:'Review the knowledge with your experts.', source:'Sources linked', rule:'Expert review', plan:'Plan the work', check:'Not run', evidence:'Not gathered', checkMark:'○'},
+    {caption:'Knowledge shapes the plan and the build.', source:'Sources linked', rule:'Reviewed', plan:'Rules applied', check:'Not run', evidence:'Not gathered', checkMark:'○'},
+    {caption:'A failed check sends work back for repair.', source:'Sources linked', rule:'Reviewed', plan:'Repair', check:'Failed', evidence:'Failure kept', checkMark:'!'},
+    {caption:'Retest the repair. Review before release.', source:'Sources linked', rule:'Reviewed', plan:'Repaired', check:'Passed', evidence:'Failure + recheck', checkMark:'✓'},
+    {caption:'Results feed the next plan and work cycle.', source:'Sources linked', rule:'Reviewed', plan:'Next cycle', check:'Review retained', evidence:'Learning', checkMark:'✓'}
   ];
   let seed = 11;
   function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -71,7 +65,7 @@
   let observer, resizeObserver;
   const ink = '183,189,195', ember = '255,107,61';
   const duration = 6;
-  const nodes = { source:[.15,.37], rule:[.44,.17], plan:[.82,.34], check:[.81,.74], evidence:[.28,.78] };
+  const nodes = { source:[.15,.37], rule:[.44,.17], plan:[.82,.34], check:[.81,.70], evidence:[.28,.70] };
 
   function size() {
     const rect = canvas.getBoundingClientRect();
@@ -80,6 +74,13 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W * .56; cy = H * .47; R = Math.min(W * .395, H * .42);
+    // Keep the upper labels above the outcome at narrow artboard widths.
+    // A shared layout state moves both the DOM objects and their canvas paths.
+    const compact = W <= 390;
+    root.setAttribute('data-orbit-layout', compact ? 'compact' : 'wide');
+    nodes.rule[1] = compact ? .06 : .17;
+    nodes.plan[0] = compact ? .90 : .82;
+    nodes.plan[1] = compact ? .25 : .34;
   }
   function point(ring, angle, t, adjustment = 0) {
     const radius = R * ring.rad * (1 + .02 * Math.sin(3 * angle + ring.p1 + t * ring.ws + adjustment) + .012 * Math.sin(5 * angle + ring.p2));
@@ -145,7 +146,7 @@
     trace('check','plan',[-.12,0],phase===3||phase===4,p,true);
     trace('check','evidence',[0,.05],phase===5,p);
     trace('evidence','rule',[-.18,0],phase===5,p);
-    // Knowledge physically branches the plan: the protected agreement bypasses work.
+    // Reviewed knowledge also reaches the checks directly, retaining its constraints.
     if (phase>=2) {
       const a=nodes.rule,b=nodes.check;
       ctx.beginPath();ctx.moveTo(a[0]*W,a[1]*H);

@@ -70,12 +70,12 @@
 @media(max-width:760px){.ex-loop-key{gap:9px;margin-top:16px}.ex-loop-key>span{flex-basis:100%}.ex-suite{gap:6px 18px}.ex-suite>span{flex-basis:100%}}
 
 /* Keep fictional-data and execution-boundary notes comfortably readable. */
-.outcome-example-section .ex-fiction,.outcome-example-section .ex-note{font-size:12px;line-height:1.6}
+:is(.outcome-example-section,.r36-example-depth) .ex-fiction,:is(.outcome-example-section,.r36-example-depth) .ex-note{font-size:12px;line-height:1.6}
 
 /* Targeted clarity recheck: stable role positions and distinct repair/check evidence. */
-.outcome-example-section .ex-suite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}
-.outcome-example-section .ex-suite>span{min-width:0}
-.outcome-example-section .ex-kicker,.outcome-example-section .ex-count{font-size:12px;line-height:1.5;letter-spacing:.8px}
+:is(.outcome-example-section,.r36-example-depth) .ex-suite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}
+:is(.outcome-example-section,.r36-example-depth) .ex-suite>span{min-width:0}
+:is(.outcome-example-section,.r36-example-depth) .ex-kicker,:is(.outcome-example-section,.r36-example-depth) .ex-count{font-size:12px;line-height:1.5;letter-spacing:.8px}
 .ex-before-repair{margin-top:22px;padding:14px 0;border-top:1px solid #454148;border-bottom:1px solid #454148}
 .ex-before-repair p{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;color:#c8cdd3;font-size:12px;line-height:1.6}
 .ex-before-repair strong{color:#ffb7a4;font-size:12px;font-weight:500;flex-shrink:0}
@@ -83,7 +83,7 @@
 .ex-check-label+.ex-proposals{margin-top:10px}
 .ex-continuation{margin-top:22px;padding:12px 0;border-top:1px solid #45484d;border-bottom:1px solid #45484d;color:#c8cdd3;font-size:12px;line-height:1.7}
 .ex-continuation strong{color:#f3f1ed;font-weight:500}
-@media(max-width:760px){.outcome-example-section .ex-suite{grid-template-columns:minmax(0,1fr);gap:7px}}
+@media(max-width:760px){:is(.outcome-example-section,.r36-example-depth) .ex-suite{grid-template-columns:minmax(0,1fr);gap:7px}}
 
 /* One persistent rule, two work paths and a causal return. Reader-controlled. */
 .outcome-example-section{background:var(--section-surface,#17191c)}
@@ -126,7 +126,7 @@
 .ex-repair-control{display:flex;justify-content:space-between;gap:15px;align-items:center;min-height:44px;width:100%;padding:12px 14px;border:1px solid #c67a5d;border-radius:3px;margin-top:14px;background:#ff6b3d0d;color:#ffd1bb;font:500 13px/1.5 var(--sans)}
 .ex-repair-control:hover{background:#ff6b3d1c}.ex-repair-control:focus-visible{outline:3px solid #ffad91;outline-offset:4px}
 .ex-before-repair[data-repaired=true]{border-left:2px solid #a1a7ad;padding-left:12px}
-.outcome-example-section :is(.ex-steps button,.ex-steps button>span,.ex-proposals button,.ex-result li,.ex-result li>b,.ex-floor-row,.ex-floor-row>span:first-child,.ex-release,.ex-evidence p,.ex-evidence strong,.ex-loop-key){font-size:12px}
+:is(.outcome-example-section,.r36-example-depth) :is(.ex-steps button,.ex-steps button>span,.ex-proposals button,.ex-result li,.ex-result li>b,.ex-floor-row,.ex-floor-row>span:first-child,.ex-release,.ex-evidence p,.ex-evidence strong,.ex-loop-key){font-size:12px}
 @media(max-width:760px){.ex-paper{padding:24px 18px}.ex-trace{height:312px}.ex-trace-sources{gap:7px}.ex-trace-sources span{padding:7px 3px}.ex-trace-rule{top:68px}.ex-trace-branches{top:178px;gap:17px}.ex-trace-return-label{top:153px}.ex-trace-gate{bottom:0}.ex-trace-links{height:100%}}
 @media(max-width:360px){.ex-paper{padding-inline:12px}.ex-trace-rule{max-width:94%;padding:9px 8px;gap:7px}.ex-trace-rule strong{font-size:14px}.ex-trace-sources{gap:4px}.ex-trace-lane>small{font-size:12px}.ex-trace-branches{gap:14px}.ex-trace-rule div>span{font-size:12px}.ex-trace-gate{width:100%}.ex-trace-sources span{font-size:12px}.ex-steps button{flex-basis:32%}}
 @media(prefers-reduced-motion:reduce){.ex-trace *{animation:none!important;transition:none!important}}

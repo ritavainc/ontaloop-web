@@ -105,7 +105,7 @@
 
 /* Keep the entry path readable and touchable on a phone. */
 .entry-builder-start .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:13px;color:var(--brand-ember-hi)}
-@media(max-width:760px){.hero-actions>.text-link{min-height:44px}.outcome-example-section>.section-intro{margin-bottom:26px}.outcome-example-section .ex-steps button{font-size:12px}.outcome-example-section .ex-loop-key{font-size:12px}.outcome-example-section .ex-narrative>p{font-size:15px;line-height:1.65}.outcome-example-section .ex-stage{padding-top:22px}.outcome-example-section .ex-artifact{min-height:0}.outcome-example-section .ex-note{margin-top:18px;padding-top:12px}}
+@media(max-width:760px){.hero-actions>.text-link{min-height:44px}.outcome-example-section>.section-intro{margin-bottom:26px}:is(.outcome-example-section,.r36-example-depth) .ex-steps button{font-size:12px}:is(.outcome-example-section,.r36-example-depth) .ex-loop-key{font-size:12px}:is(.outcome-example-section,.r36-example-depth) .ex-narrative>p{font-size:15px;line-height:1.65}:is(.outcome-example-section,.r36-example-depth) .ex-stage{padding-top:22px}:is(.outcome-example-section,.r36-example-depth) .ex-artifact{min-height:0}:is(.outcome-example-section,.r36-example-depth) .ex-note{margin-top:18px;padding-top:12px}}
 
 /* Compact orientation; the complete case lives on Story. */
 .journey-bridge{padding:42px 0;border-top:1px solid #30343a;scroll-margin-top:100px}

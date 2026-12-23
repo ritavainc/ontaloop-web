@@ -57,6 +57,6 @@
       entry.target.dataset.editorialEntered='true';
       entrances.unobserve(entry.target);
     }),{threshold:.35});
-    document.querySelectorAll('.homepage-v24 #example-title,.homepage-v24 #platform-title,.homepage-v24 #proof-title').forEach(el=>entrances.observe(el));
+    document.querySelectorAll('.homepage-v24 #example-title,.homepage-v24 #platform-title,.homepage-v24 #proof-title,.homepage-reader .r36-example-story,.homepage-reader #knowledge-title').forEach(el=>entrances.observe(el));
   }
 })();
