@@ -138,3 +138,5 @@ html.has-reading-nav { scroll-padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ol-header .ol-brand-orbit-dot { animation: none !important; }
 }
+/* Keep legacy document-page hover rotation from competing with the dot arc. */
+.ol-header .ol-brand svg { transform: none; }
