@@ -1,0 +1,45 @@
+/* Builder, Factory and Layer share Ontaloop's open loops, lines and orange nodes. */
+.p43-symbol {
+  --p43-ink: #d5dacd;
+  --p43-accent: #ff946d;
+  --p43-surface: var(--section-surface, #0c0d0f);
+  display: inline-block;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  color: var(--p43-ink);
+  vertical-align: middle;
+  line-height: 0;
+  pointer-events: none;
+}
+.p43-symbol .p43-mark { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.p43-symbol .p43-orbit { stroke-width: 2.1; opacity: .7; }
+.p43-symbol .p43-output { stroke: var(--p43-accent); }
+.p43-symbol :is(.p43-node, .p43-result) { fill: var(--p43-accent); stroke: none; }
+.p43-symbol .p43-knowledge { fill: var(--p43-surface, #0c0d0f); stroke: var(--p43-accent); stroke-width: 2.8; }
+.p43-symbol--section { width: 78px; height: 78px; }
+.p43-symbol-line { display: flex; align-items: center; gap: 18px; }
+.p43-symbol-line > .p43-symbol { margin: -10px 0; }
+.homepage-reader.design41 #platform .p43-symbol { --p43-ink: #3c4c36; --p43-accent: #a74225; --p43-surface: #e4e8dc; width: 52px; height: 52px; margin-right: 10px; }
+.p43-story-role { display: flex; align-items: center; gap: 9px; width: fit-content; margin: 0 0 18px !important; font: 600 14px/1.3 var(--sans) !important; letter-spacing: .02em; color: inherit; }
+.p43-story-role .p43-symbol { width: 30px; height: 30px; }
+.primary-story41 #plan .p43-symbol { --p43-ink: #354333; --p43-accent: #a34729; }
+.p43-symbol[data-product-symbol-state="playing"] .p43-trace { animation: p43-line-draw 950ms ease-out both; stroke-dasharray: 1; }
+.p43-symbol[data-product-symbol-state="playing"] .p43-stage-2 { animation-delay: 350ms; }
+.p43-symbol[data-product-symbol-state="playing"] .p43-stage-3 { animation-delay: 700ms; }
+.p43-symbol[data-product-symbol-state="playing"] :is(.p43-node, .p43-knowledge) { animation: p43-node-in 500ms ease-out both; }
+.p43-symbol[data-product-symbol-state="playing"] :is(.p43-node, .p43-knowledge).p43-stage-2 { animation-delay: 650ms; }
+.p43-symbol[data-product-symbol-state="playing"] .p43-result { animation: p43-node-in 600ms 1400ms ease-out both; }
+@keyframes p43-line-draw { from { stroke-dashoffset: 1; opacity: .12; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes p43-node-in { from { opacity: .15; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .p43-symbol--section { width: 64px; height: 64px; }
+  .p43-symbol-line { gap: 12px; }
+  .homepage-reader.design41 #platform .p43-symbol { width: 43px; height: 43px; margin-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p43-symbol * { animation: none !important; }
+}
+@media print {
+  .p43-symbol * { animation: none !important; }
+}

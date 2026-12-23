@@ -1,0 +1,16 @@
+/* Quiet edges connect the pages; the reading surfaces stay clear. */
+.ol-footer { position: relative; isolation: isolate; overflow: clip; }
+.ol-footer::before {
+ content:""; position:absolute; width:min(50vw,620px); height:460px;
+ right:-110px; top:-100px; z-index:-1; pointer-events:none;
+ background:url('assets/loop-field43.svg') center/contain no-repeat;
+}
+.homepage-reader.design41 .r36-start::before {
+ background-image:url('assets/loop-field43.svg'); background-size:740px auto;
+ background-position:right -150px center; opacity:.65;
+}
+@media(max-width:640px){
+ .ol-footer::before{width:390px;height:340px;right:-150px;top:-30px;opacity:.6}
+ .homepage-reader.design41 .r36-start::before{background-size:480px auto;background-position:right -220px center;opacity:.45}
+}
+@media print{.ol-footer::before,.homepage-reader.design41 .r36-start::before{display:none}}
