@@ -61,7 +61,7 @@
   {
     "short": "Curate",
     "title": "Turn scattered facts into working knowledge.",
-    "copy": "Price exports, deal records and an operator’s explanation reveal why Grocery and Travel need a $12 floor. Ontaloop connects the meanings, checks the evidence and puts the exception up for review.",
+    "copy": "Auction data, price exports, agreements and an operator’s explanation establish the baseline and protected $12 commitments. Data gaps become investigation tasks; evidence and expert review determine what knowledge can guide pricing analysis.",
     "type": "curate",
     "loop": "outer",
     "label": "OUTER LOOP · UNDERSTAND",
@@ -77,12 +77,12 @@
   {
     "short": "Plan & bind",
     "title": "Plan the whole change, not just the number.",
-    "copy": "Set open sales to $15 and keep protected agreements at $12. The plan connects pricing configuration, deal-mapping data and exception-routing code, with tests and a release runbook.",
+    "copy": "Compare pricing approaches before choosing a pilot. The $15 candidate here is an illustrative hypothesis, not an optimum. The evolving plan may require data pipelines, analysis, code/config changes and an instrumented experiment; a recommendation model is an option if justified.",
     "type": "bind",
     "loop": "both",
     "label": "OUTER LOOP → INNER LOOP",
     "headline": "One plan.\nConnected changes.",
-    "detail": "Bind the reviewed rule and the $15 experiment boundary to each affected work item.",
+    "detail": "Keep the $12 commitments bound to every work item. Review the candidate price, scope and experiment boundary before execution.",
     "note": "Knowledge acceptance defines the rule. The owner separately authorizes the work.",
     "roles": [
       "plans connected work",
@@ -93,7 +93,7 @@
   {
     "short": "Build & test",
     "title": "A test changes what must be built.",
-    "copy": "An outdated deal mapping would miss the Travel exception. That finding returns to curation and planning: review the mapping, repair the data and code path, then test the change again.",
+    "copy": "Factory repeats scoped build-and-check cycles for the required data, code and operating tools. Here, an outdated mapping misses the Travel exception. The failure returns to Layer and Builder: review the knowledge, revise the plan, repair and retest.",
     "type": "validate",
     "loop": "both",
     "label": "INNER LOOP → EVIDENCE → REPLAN",
@@ -109,12 +109,12 @@
   {
     "short": "Roll out",
     "title": "Release in stages. Keep checking.",
-    "copy": "The story continues with the corrected scoped proposal after its checks pass. The blanket increase stays blocked. An owner reviews the experiment and operating handoff before staged deployment, monitoring and rollback.",
+    "copy": "After the scoped changes pass their checks, the owner reviews the experiment and handoff. Build missing cohort assignment, analytics, alerts or infrastructure before the pilot. Use approved exposure limits, staged rollout and rollback; the blanket increase stays blocked.",
     "type": "experiment",
     "loop": "both",
     "label": "BOTH LOOPS · CONTROLLED DELIVERY",
     "headline": "Test the benefit.\nLimit the exposure.",
-    "detail": "Configuration + data/code changes + runbook travel through the same release decision.",
+    "detail": "Data + code/config + experiment assignment + telemetry + runbook travel through the same release decision.",
     "note": "Approval applies to the agreed scope. New evidence can stop expansion.",
     "roles": [
       "guides owner review",
@@ -125,13 +125,13 @@
   {
     "short": "Evaluate",
     "title": "Evaluate the result. Finish the work.",
-    "copy": "A pilot reveals too much effort reviewing exceptions. The outer loop replans; after further owner review, the inner loop builds a review workflow. After staged rollout and observation, the fictional owner accepts the result against the original criteria.",
+    "copy": "A pilot reveals too much effort reviewing exceptions. Builder revises the plan, Layer curates the finding and Factory builds a review workflow through further test cycles. After approved rollout and observation, the owner decides whether to accept the result, continue or stop.",
     "type": "evaluate",
     "loop": "both",
     "label": "OUTER LOOP → THE NEXT BUILD",
-    "headline": "Prove the whole result.\nThen accept it.",
+    "headline": "Review the whole result.\nThen decide.",
     "detail": "Review returns, agreement delivery and operating effort—not only whether the change shipped.",
-    "note": "Acceptance is illustrated here. A real deployment must supply measured evidence.",
+    "note": "The decision remains with the owner. A real deployment must supply measured evidence.",
     "roles": [
       "reopens the plan and review",
       "curates the pilot finding",
@@ -180,13 +180,13 @@
           <div class="ex-result" data-ex-result hidden><strong data-ex-verdict></strong><ul data-ex-checks></ul><div class="ex-floor-row" data-ex-floors></div></div>
           <p class="ex-continuation" data-ex-continuation hidden><strong>Continuing with:</strong> Keep deal exceptions<br>$15 open sales · $12 protected agreements.</p>
           <div class="ex-release" data-ex-release hidden><span>01 <b>Owner sign-off</b></span><span>02 <b>Bounded experiment</b></span><span>03 <b>Staged rollout</b></span><span>04 <b>Monitor / roll back</b></span></div>
-          <div class="ex-evidence" data-ex-evidence hidden><p><span>Business-rule checks</span><strong>Demonstrated here</strong></p><p><span>Returns & agreement delivery</span><strong>Illustrated evaluation</strong></p><p><span>Outcome acceptance</span><strong>Owner-reviewed in this story</strong></p></div>
+          <div class="ex-evidence" data-ex-evidence hidden><p><span>Business-rule checks</span><strong>Demonstrated here</strong></p><p><span>Returns & agreement delivery</span><strong>Illustrated evaluation</strong></p><p><span>Outcome acceptance</span><strong>Owner decision required</strong></p></div>
           <div class="ex-note" data-ex-note></div>
         </div>
       </div>
     </div>
     <p class="ex-suite" aria-label="How the three products contribute at this step"><span><b>Builder</b> <span data-ex-role="builder"></span></span><span><b>Layer</b> <span data-ex-role="layer"></span></span><span><b>Factory</b> <span data-ex-role="factory"></span></span></p>
-    <div class="ex-bottom"><p>An idea becomes a plan. Knowledge and both loops carry it through delivery and evaluation.</p><a href="#idea-shaping">See the idea become a plan ↓</a></div>
+    <div class="ex-bottom"><p>One outer workflow. Many inner cycles. Knowledge, plans and artifacts evolve together.</p><a href="story/index.html#pricing-workflow">Explore the connected workflow →</a></div>
     <p class="ex-announcement" role="status" aria-live="polite" aria-atomic="true" data-ex-status></p>`;
   let scene = 0, proposal = 'blanket', mappingRepaired = false;
   const buttons = Array.from(mount.querySelectorAll('[data-ex-step]'));
