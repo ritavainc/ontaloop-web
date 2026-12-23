@@ -1,0 +1,39 @@
+/* First-outcome documentation: business entry, technical depth, shared evidence. */
+.docs-page .onboarding-hero h1{max-width:16ch}
+.onboarding-route{padding:28px 0 24px 34px;border-left:1px solid var(--brand-line,#2b3036)}
+.onboarding-route ol{position:relative;display:grid;gap:22px;list-style:none;padding:0;margin:0}
+.onboarding-route li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:16px}
+.onboarding-route li:not(:last-child):after{content:"";position:absolute;left:15px;top:34px;bottom:-20px;border-left:1px solid var(--brand-line,#2b3036)}
+.onboarding-route li>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ff6b3d66;border-radius:50%;font:10px var(--mono);color:var(--brand-ember-pale,#ffc4ad)}
+.onboarding-route strong{display:block;font-size:17px;line-height:1.4;font-weight:600}
+.onboarding-route small{display:block;font-size:13px;line-height:1.65;color:var(--brand-muted,#b7bdc3);margin-top:4px}
+.onboarding-route-return{font:11px/1.7 var(--mono);color:var(--brand-good,#91d4b0);border-top:1px solid var(--brand-line,#2b3036);margin-top:24px;padding-top:18px}
+.docs-page .onboarding-suite{padding-top:24px}
+.onboarding-three,.onboarding-two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.onboarding-three article,.onboarding-two article{border-top:1px solid var(--brand-line,#2b3036);padding-top:22px;min-width:0}
+.onboarding-three h3{font-size:23px;margin-bottom:12px}
+.onboarding-three p{font-size:14px;line-height:1.75;color:var(--brand-muted,#b7bdc3)}
+.onboarding-three a{display:inline-block;margin-top:18px;font-size:13px}
+.onboarding-two{grid-template-columns:1fr 1fr;gap:28px;margin:25px 0}
+.docs-page .onboarding-two h3{margin:0 0 12px}
+.docs-page .onboarding-two p,.docs-page .onboarding-two li{font-size:14px}
+.docs-page .onboarding-step{font:11px/1.6 var(--mono);letter-spacing:.06em;color:var(--brand-ember-hi,#ff9069);margin-bottom:12px}
+.onboarding-context{padding-top:25px}
+.onboarding-context p{max-width:920px;font-size:14px;line-height:1.8;color:var(--brand-muted,#b7bdc3)}
+.onboarding-context+.doc-layout{padding-top:34px}
+.onboarding-modes{margin:24px 0;border-top:1px solid var(--brand-line,#2b3036)}
+.onboarding-modes a{display:grid;grid-template-columns:175px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--brand-line,#2b3036);text-decoration:none;line-height:1.65}
+.onboarding-modes a strong{font-size:14px;color:var(--brand-text,#f3f1ed)}
+.onboarding-modes a span{font-size:14px;color:var(--brand-muted,#b7bdc3)}
+.onboarding-modes a:hover strong{color:var(--brand-ember-pale,#ffc4ad);text-decoration:underline;text-underline-offset:4px}
+.docs-page .onboarding-sequence{list-style:decimal;padding-left:24px;margin:23px 0}
+.docs-page .onboarding-sequence li{padding-left:6px;margin:14px 0}
+.onboarding-sequence li::marker{font:12px var(--mono);color:var(--brand-ember-hi,#ff9069)}
+.docs-page .onboarding-note{font-size:12px;color:var(--brand-dim,#979fa7);margin-top:17px}
+.docs-page .outcome-brief{font:13px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:var(--brand-surface,#111315);border:1px solid var(--brand-line,#2b3036);border-left:2px solid var(--brand-ember,#ff6b3d);padding:25px 28px;margin:25px 0;max-width:100%;tab-size:2;user-select:text}
+.docs-page .breadcrumb{flex-wrap:wrap;line-height:1.5}
+.docs-page .doc-content a{overflow-wrap:anywhere}
+.docs-page .doc-section{scroll-margin-top:110px}
+@media(max-width:1000px){.onboarding-route{padding-left:25px}.onboarding-three{gap:24px}.onboarding-modes a{grid-template-columns:145px minmax(0,1fr);gap:14px}}
+@media(max-width:760px){.onboarding-route{border-left:0;border-top:1px solid var(--brand-line,#2b3036);padding:27px 0 0}.onboarding-three,.onboarding-two{grid-template-columns:1fr;gap:24px}.onboarding-three h3{font-size:22px}.onboarding-modes a{grid-template-columns:1fr;gap:5px;padding:15px 0}.onboarding-context{padding-top:21px}.docs-page .outcome-brief{font-size:12px;padding:20px 17px}.docs-page .onboarding-suite{padding-top:24px}.onboarding-route li{gap:15px}.onboarding-route strong{font-size:16px}}
+@media print{.onboarding-route,.onboarding-three,.onboarding-two{break-inside:avoid}.docs-page .outcome-brief{background:#fff;color:#111;border-color:#bbb;white-space:pre-wrap}.onboarding-modes a span,.onboarding-three p,.onboarding-route small,.onboarding-context p{color:#333}.onboarding-context{padding-top:12px}}
