@@ -1,0 +1,37 @@
+/* The homepage hierarchy: a complete example, then the engine behind it. */
+.hero-suite.hero-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;align-items:start}
+.hero-suite.hero-foot>a{display:block;position:static;width:auto;height:auto;background:none;border:0;text-align:left;color:inherit;font-size:inherit;padding:0;border-radius:0}
+.hero-suite .mono{display:block;font-size:10px;letter-spacing:1.2px;color:var(--orange);margin-bottom:8px}
+.hero-suite strong{font-size:12px;font-weight:500;color:var(--ink);line-height:1.6;display:block}
+.hero-suite>a:hover strong{color:var(--orange)}
+.journey-chapter{padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:100px}
+.journey-chapter+.journey-chapter{margin-top:60px;padding-top:42px}
+.chapter-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:34px}
+.chapter-intro .mono{color:var(--orange);font-size:10px;letter-spacing:1px;line-height:1.6;display:block;margin-bottom:14px}
+.chapter-intro h3{font-size:28px;line-height:1.2;letter-spacing:-.8px;font-weight:500}
+.chapter-intro>p{font-size:14px;line-height:1.75;color:var(--muted);max-width:480px}
+.homepage-v24 .curation-responsibilities{margin-top:24px;padding-top:24px}
+.homepage-v24 .curation-responsibilities h3{font-size:21px}
+.homepage-v24 .curation-responsibilities p{font-size:13px;line-height:1.75}
+.homepage-v24 .curation-responsibilities .mono{font-size:9px;letter-spacing:.8px}
+.homepage-v24 .journey-detail{margin-top:26px}
+.loop-depth-body{padding:25px 0 12px;scroll-margin-top:110px}
+.loop-depth-body .ol-loop-pair{margin-top:24px}
+.stack-options{display:grid;grid-template-columns:1fr 1fr;gap:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.stack-line+.stack-line{border-left:1px solid var(--line);padding-left:45px}
+.stack-line>.mono{font-size:10px;color:var(--orange);letter-spacing:1px}
+.stack-line h3{font-size:24px;line-height:1.25;letter-spacing:-.5px;margin:16px 0 20px;font-weight:500}
+.stack-line p{font-size:14px;line-height:1.9;color:var(--muted);margin-top:9px}
+.stack-summary{display:flex;align-items:center;justify-content:space-between;gap:50px;padding:29px 0 18px}
+.stack-summary p{font-size:14px;line-height:1.8;max-width:700px;color:var(--muted)}
+.stack-summary strong{color:var(--ink);font-weight:500}
+.stack-summary .text-link{flex-shrink:0;font-size:12px}
+.stack-availability{font-size:11px;line-height:1.7;color:var(--muted);max-width:830px}
+.homepage-v24 .fit-intro{max-width:none}
+.homepage-v24 .solutions-block{margin-bottom:36px}
+.homepage-v24 .architecture{margin-top:38px}
+.homepage-v24 .technical-capabilities{padding-top:25px}
+.homepage-v24 .ex-steps button:focus-visible,.homepage-v24 .ex-navigation button:focus-visible,.homepage-v24 .ex-proposals button:focus-visible{outline:2px solid #ffad91;outline-offset:4px}
+@media(max-width:1000px){.chapter-intro{gap:30px}.stack-options{gap:25px}.stack-line+.stack-line{padding-left:25px}.stack-summary{align-items:flex-start;gap:25px}.stack-summary .text-link{flex-shrink:1}.hero-suite strong{font-size:11px}}
+@media(max-width:760px){.chapter-intro{display:block}.chapter-intro h3{font-size:25px}.chapter-intro>p{margin-top:20px;font-size:14px}.journey-chapter{padding-top:28px}.journey-chapter+.journey-chapter{margin-top:38px;padding-top:30px}.stack-options{grid-template-columns:1fr;gap:28px;padding:28px 0}.stack-line+.stack-line{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}.stack-line h3{font-size:23px;margin-bottom:15px}.stack-summary{display:block}.stack-summary .text-link{margin-top:17px}.hero-suite.hero-foot{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.hero-suite.hero-foot>a{display:block}.hero-suite .mono{font-size:9px;margin-bottom:5px}.hero-suite strong{font-size:10px;line-height:1.55}.homepage-v24 .curation-responsibilities h3{font-size:21px}}
+@media(max-width:350px){.hero-suite.hero-foot{gap:8px}.hero-suite strong{font-size:10px}.hero-suite .mono{font-size:8px}}

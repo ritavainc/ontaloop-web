@@ -1,0 +1,82 @@
+/* A source-to-knowledge landscape, kept open to the page rather than boxed UI. */
+.curation-flow{--cf-ink:#303b31;--cf-muted:#646c5f;--cf-ember:#b8532c;--cf-sage:#7d8c73;position:relative;padding-top:10px}
+.cf-landscape{display:grid;grid-template-columns:218px minmax(0,1fr);align-items:center;min-width:0}
+.cf-sources{height:360px;display:grid;grid-template-rows:95px 95px 95px;padding-top:18px;gap:0;align-content:start}
+.cf-source{position:relative;padding:8px 12px 8px 17px;min-width:0}
+.cf-source-mark{position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--cf-sage);box-shadow:0 0 0 4px #7d8c7312}
+.cf-source h3{font:500 15px/1.35 var(--sans,sans-serif);letter-spacing:-.15px;color:var(--cf-ink);margin:0 0 7px}
+.cf-source p{font:12px/1.6 var(--sans,sans-serif);color:var(--cf-muted);margin:0}
+.cf-drawing{min-width:0}
+.cf-art{display:block;width:100%;height:auto;overflow:visible}
+.cf-mobile{display:none}
+.cf-trail{fill:none;stroke:var(--cf-sage);stroke-width:1;opacity:.35}
+.cf-signal{fill:none;stroke:var(--cf-ember);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2.1 97.9;opacity:.5;animation:cf-travel 8s linear infinite;animation-play-state:paused}
+.cf-source-middle{animation-delay:-2.7s}.cf-source-last{animation-delay:-5.3s}
+.cf-top-input{display:none}
+.cf-use-line{opacity:.2}
+.cf-return{stroke:var(--cf-ember);opacity:.24}
+.cf-return.cf-signal{animation-duration:12s;opacity:.45}
+.curation-flow.cf-running .cf-signal{animation-play-state:running}
+.cf-node .cf-halo{fill:#e6603512;opacity:0;transition:opacity .4s}
+.cf-node .cf-dot{fill:var(--cf-sage);transition:fill .4s}
+.cf-node text{font:500 16px/1.4 var(--sans,sans-serif);fill:var(--cf-ink);letter-spacing:-.15px}
+.cf-node .cf-small{font:14px var(--sans,sans-serif);fill:var(--cf-muted);letter-spacing:0}
+.cf-node.cf-active .cf-halo{opacity:1}.cf-node.cf-active .cf-dot{fill:var(--cf-ember)}
+/* SVG rotations already preserve each ellipse's explicit Investigate center.
+   Keep these static: CSS individual rotation composed around a different origin. */
+.cf-orbits ellipse{fill:none;stroke:var(--cf-sage);stroke-width:.85;opacity:.42}
+.cf-orbits.cf-active ellipse{stroke:var(--cf-ember)}
+.cf-graph{opacity:.45;transition:opacity .4s}
+.cf-graph path{fill:none;stroke:var(--cf-sage);stroke-width:1}
+.cf-graph circle{fill:var(--cf-sage)}
+.cf-graph.cf-active{opacity:1}.cf-graph.cf-active path{stroke:var(--cf-ember)}.cf-graph.cf-active circle{fill:var(--cf-ember)}
+.cf-return-label{font:14px var(--sans,sans-serif);fill:#9a5839;letter-spacing:0}
+.curation-flow[data-cf-phase="0"] .cf-source-mark{background:var(--cf-ember);box-shadow:0 0 0 4px #b8532c12}
+.curation-flow[data-cf-phase="4"] .cf-use-line,.curation-flow[data-cf-phase="4"] .cf-return{opacity:.7}
+.cf-story{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:19px 0 24px;border-top:1px solid var(--line,#d7d8ce);min-height:165px}
+.cf-copy{max-width:760px;min-width:0}
+.cf-eyebrow{font:12px/1.5 var(--mono,monospace);letter-spacing:.075em;color:#8e452a}
+.cf-copy>.cf-eyebrow{display:block;margin-bottom:10px}
+.cf-copy h3{font:400 32px/1.15 var(--display,Georgia,serif);letter-spacing:-.7px;color:var(--ink,#20231f);margin:0}
+.cf-copy p{font:14px/1.7 var(--sans,sans-serif);color:var(--cf-muted);max-width:680px;margin:12px 0 0}
+.cf-controls{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
+.cf-steps{display:flex;gap:4px}
+.cf-steps button{width:30px;height:32px;display:grid;place-items:center;padding:0;background:transparent;color:var(--cf-muted);font:12px var(--mono,monospace);border:0;border-radius:50%}
+.cf-steps button span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
+.cf-steps button[aria-pressed="true"] span{background:#eacbbb80;color:#934123}
+.cf-play-controls{display:flex;gap:18px}
+.cf-play-controls button{display:flex;align-items:center;gap:7px;background:transparent;padding:4px 0;border:0;color:var(--cf-muted);font:12px var(--sans,sans-serif);min-height:32px}
+.cf-play-controls button:disabled{opacity:.4}
+.cf-play-mark{width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.curation-flow:not(.cf-playing) .cf-play-mark{height:0;width:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.cf-example{display:flex;gap:25px;align-items:baseline;padding:17px 0;border-top:1px solid var(--line,#d7d8ce)}
+.cf-example>.cf-eyebrow{flex:none}
+.cf-example p{font:13px/1.6 var(--sans,sans-serif);color:var(--cf-ink);margin:0}
+.cf-boundary{font:12px/1.6 var(--sans,sans-serif);color:var(--cf-muted);margin:2px 0 0;max-width:800px}
+.cf-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes cf-travel{to{stroke-dashoffset:-100}}
+@media(max-width:1150px){.cf-landscape{grid-template-columns:180px minmax(0,1fr)}.cf-sources{height:auto;grid-template-rows:82px 82px 82px;padding-top:0}.cf-source h3{font-size:14px}.cf-source p{font-size:12px}.cf-copy h3{font-size:29px}.cf-story{gap:20px}}
+@media(max-width:960px){.cf-landscape{display:block}.cf-sources{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:20px;padding:0 0 2px}.cf-source{padding:4px 0 10px 16px}.cf-source-mark{top:10px}.cf-source h3{font-size:15px}.cf-source p{font-size:12px}.cf-side-input{display:none}.cf-top-input{display:block}.cf-story{align-items:flex-start}.cf-controls{padding-top:10px}.cf-example{gap:14px;flex-wrap:wrap}.cf-example>.cf-eyebrow{width:100%}}
+@media(max-width:640px){.cf-wide{display:none}.cf-mobile{display:block;max-width:500px;margin:auto}.cf-sources{gap:10px}.cf-source{padding-left:0;text-align:center}.cf-source-mark{position:relative;display:block;left:auto;top:auto;margin:0 auto 9px}.cf-source h3{font-size:13px;line-height:1.4;min-height:36px;letter-spacing:0}.cf-source p{font-size:12px;line-height:1.5}.cf-source p br{display:none}.cf-story{display:block;padding:23px 0;min-height:0}.cf-copy h3{font-size:30px}.cf-copy p{font-size:13px}.cf-controls{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding-top:22px}.cf-steps{gap:2px}.cf-steps button{width:28px}.cf-example{padding-top:18px}.cf-example p{font-size:12px}.cf-boundary{font-size:12px}.cf-node text{font-size:16px}.cf-node .cf-small,.cf-return-label{font-size:13.5px}}
+@media(max-width:390px){.cf-controls{flex-wrap:wrap}.cf-play-controls{margin-left:auto}.cf-sources{gap:7px}.cf-source h3{font-size:12px}.cf-copy h3{font-size:28px}.cf-eyebrow{font-size:12px}.cf-node text{font-size:17px}.cf-node .cf-small,.cf-return-label{font-size:16px}}
+@media(pointer:coarse){.cf-steps button{min-width:44px;min-height:44px}.cf-play-controls button{min-height:44px}.cf-controls{flex-wrap:wrap}.cf-play-controls{margin-left:auto}}
+@media(min-width:641px) and (max-width:760px){.cf-node .cf-small,.cf-return-label{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.curation-flow .cf-signal,.curation-flow .cf-orbits ellipse{animation:none!important}.curation-flow .cf-node .cf-halo,.curation-flow .cf-node .cf-dot,.curation-flow .cf-graph{transition:none}}
+
+/* One concrete relationship, continuous with the delivery illustration. */
+.cf-fact-graph text{fill:var(--cf-ink);font:500 16px var(--sans,sans-serif)}
+.cf-fact-graph .cf-fact-edge{stroke:var(--cf-ember);stroke-width:1.6;stroke-dasharray:3 5;transition:stroke-dasharray .3s,opacity .3s}
+.curation-flow[data-cf-fact-kind="candidate"] .cf-fact-graph,
+.curation-flow[data-cf-fact-kind="review"] .cf-fact-graph{opacity:.78}
+.curation-flow[data-cf-fact-kind="reviewed"] .cf-fact-graph{opacity:1}
+.curation-flow[data-cf-fact-kind="reviewed"] .cf-fact-edge{stroke-dasharray:none}
+.cf-example{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.cf-fact-trace{min-width:0}
+.cf-fact-chain{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 9px;margin:8px 0 7px!important}
+.cf-fact-chain strong{font-weight:500;color:var(--cf-ink)}
+.cf-fact-chain>span{color:var(--cf-ember)}
+.cf-example .cf-fact-state{color:var(--cf-ember);font:12px/1.65 var(--mono,monospace);margin-bottom:5px}
+.cf-example [data-cf-fact-evidence]{font-size:12px;color:var(--cf-muted)}
+.cf-example .cf-example-copy{margin-top:24px}
+@media(max-width:760px){.cf-example{display:block}.cf-example .cf-example-copy{margin-top:14px}.cf-fact-graph text{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.cf-fact-graph .cf-fact-edge{transition:none}}

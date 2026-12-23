@@ -1,0 +1,45 @@
+/* Scoped, open-canvas Ontaloop diagrams. No external assets or dependencies. */
+.knowledge-loop{--kl-ink:#252b25;--kl-muted:#666d61;--kl-ember:#b34c2b;--kl-sage:#879a7c;--kl-line:#bac3af;color:var(--kl-ink);margin:24px 0 38px;scroll-margin-top:110px;isolation:isolate}
+.knowledge-loop .kl-landscape{position:relative;width:100%;overflow:hidden}
+.knowledge-loop .kl-art{display:block;width:100%;height:auto;max-height:330px;overflow:visible}
+.knowledge-loop .kl-mobile{display:none}
+.knowledge-loop svg text{fill:var(--kl-ink);font:18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.2px}
+.knowledge-loop svg .kl-big{font:27px "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.5px}
+.knowledge-loop svg .kl-small{font-size:14px;fill:var(--kl-muted);letter-spacing:0}
+.knowledge-loop svg .kl-kicker{font:10px "SFMono-Regular",Consolas,monospace;letter-spacing:1.9px;fill:var(--kl-muted)}
+.knowledge-loop .kl-trail,.knowledge-loop .kl-echo,.knowledge-loop .kl-inner{fill:none;stroke:var(--kl-line);stroke-width:1.2}
+.knowledge-loop .kl-echo{stroke-width:.7;opacity:.45}
+.knowledge-loop .kl-inner{stroke:var(--kl-sage);stroke-width:1;opacity:.6}
+.knowledge-loop .kl-signal{fill:none;stroke:var(--kl-ember);stroke-width:3.8;stroke-linecap:round;stroke-dasharray:.35 16.3;opacity:.72;animation:kl-current 30s linear infinite;animation-play-state:paused}
+.knowledge-loop .kl-signal.kl-sage{stroke:var(--kl-sage);animation-duration:22s}
+.knowledge-loop .kl-signal.kl-return{stroke:var(--kl-ember);animation-duration:27s}
+.knowledge-loop .kl-evidence{stroke:var(--kl-sage);opacity:.6}
+.knowledge-loop .kl-signal.kl-evidence{stroke-width:2;stroke-dasharray:.3 33;animation-duration:38s}
+.knowledge-loop .kl-meaning path{fill:none;stroke:var(--kl-sage);stroke-width:1;opacity:.68}
+.knowledge-loop .kl-meaning .kl-fact-link{stroke-dasharray:3 5;opacity:.45}
+.knowledge-loop .kl-dot{fill:var(--kl-sage);stroke:#f6f3eb;stroke-width:2;transition:fill .7s}
+.knowledge-loop .kl-halo{fill:var(--kl-ember);opacity:0;transition:opacity .7s}
+.knowledge-loop .kl-node.kl-active .kl-dot{fill:var(--kl-ember)}
+.knowledge-loop .kl-node.kl-active .kl-halo{opacity:.09}
+.knowledge-loop .kl-node.kl-active>.kl-big{fill:var(--kl-ember)}
+.knowledge-loop .kl-fact .kl-dot{fill:var(--kl-ember)}
+.knowledge-loop.kl-running .kl-signal{animation-play-state:running}
+.knowledge-loop .kl-story{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;padding:19px 0 0;margin:8px 0 0;border-top:1px solid rgba(129,140,115,.22)}
+.knowledge-loop .kl-copy{max-width:740px;min-height:108px}
+.knowledge-loop .kl-eyebrow{display:block;font:10px "SFMono-Regular",Consolas,monospace;letter-spacing:1.3px;color:var(--kl-muted);margin-bottom:7px}
+.knowledge-loop .kl-copy h3{margin:0 0 7px;font:24px/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.35px;color:var(--kl-ink)}
+.knowledge-loop .kl-copy p{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--kl-muted);max-width:700px}
+.knowledge-loop .kl-controls{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:none}
+.knowledge-loop .kl-steps{display:flex;gap:3px}
+.knowledge-loop .kl-steps button{padding:0;width:27px;height:28px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--kl-muted);font:11px "SFMono-Regular",Consolas,monospace;position:relative}
+.knowledge-loop .kl-steps button[aria-pressed=true]{color:var(--kl-ember);background:rgba(179,76,43,.09)}
+.knowledge-loop .kl-play{display:flex;align-items:center;gap:7px;border:0;padding:8px 4px;background:transparent;color:var(--kl-muted);font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;min-height:30px}
+.knowledge-loop .kl-play-mark{display:block;width:8px;height:9px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;box-sizing:border-box}
+.knowledge-loop.kl-playing .kl-play-mark{border:0;border-left:2px solid currentColor;border-right:2px solid currentColor;width:7px}
+.knowledge-loop button:hover{color:var(--kl-ember)}
+.knowledge-loop button:focus-visible{outline:2px solid var(--kl-ember);outline-offset:3px}
+.knowledge-loop .kl-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes kl-current{to{stroke-dashoffset:-100}}
+@media(min-width:1200px){.knowledge-loop .kl-art{max-height:300px}.knowledge-loop .kl-copy{min-height:90px}}
+@media(max-width:639px){.knowledge-loop{margin:22px 0 30px}.knowledge-loop .kl-wide{display:none}.knowledge-loop .kl-mobile{display:block;max-height:440px}.knowledge-loop svg text{font-size:19px}.knowledge-loop svg .kl-big{font-size:25px}.knowledge-loop svg .kl-small{font-size:18px}.knowledge-loop svg .kl-kicker{font-size:13px;letter-spacing:1.3px}.knowledge-loop .kl-story{gap:16px;flex-direction:column;margin-top:6px;padding-top:18px}.knowledge-loop .kl-copy{min-height:190px}.knowledge-loop .kl-copy h3{font-size:23px}.knowledge-loop .kl-copy p{font-size:14px;line-height:1.65}.knowledge-loop .kl-controls{flex-direction:row;width:100%;justify-content:space-between;align-items:center}.knowledge-loop .kl-steps{gap:5px}.knowledge-loop .kl-steps button{width:36px;height:36px}.knowledge-loop .kl-play{min-height:36px;padding:8px}.knowledge-loop .kl-return-label{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.knowledge-loop .kl-dot,.knowledge-loop .kl-halo{transition:none}}
