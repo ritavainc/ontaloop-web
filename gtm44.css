@@ -1,9 +1,9 @@
 /* Homepage buyer context and the first project: quiet, readable, no new panels. */
-.homepage-reader.design41 .g44-audience {
+.homepage-reader.design41 .g46-invitation {
   max-width: 42ch;
   margin: 0 0 15px;
   color: #efb394;
-  font: 500 14px/1.55 var(--sans);
+  font: 600 16px/1.55 var(--sans);
   letter-spacing: .005em;
 }
 .homepage-reader.design41 #proof .g44-first-project {
@@ -33,7 +33,7 @@
   font: 400 18px/1.65 var(--sans);
 }
 @media (max-width: 640px) {
-  .homepage-reader.design41 .g44-audience { font-size: 14px; margin-bottom: 12px; }
+  .homepage-reader.design41 .g46-invitation { font-size: 16px; margin-bottom: 12px; }
   .homepage-reader.design41 #proof .g44-first-project { margin-block: 30px; }
   .homepage-reader.design41 #proof .g44-first-project > div { grid-template-columns: 1fr; gap: 5px; padding-block: 18px; }
   .homepage-reader.design41 #proof .g44-first-project dt { padding-top: 0; }
