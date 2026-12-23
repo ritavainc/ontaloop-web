@@ -1,0 +1,25 @@
+.evidence-status { padding: 30px; border-left: 2px solid var(--brand-ember,#ff6b3d); background: #151719; align-self: center; }
+.evidence-status h2 { font-size: clamp(25px,3vw,36px); line-height: 1.15; letter-spacing: -.035em; margin: 18px 0; }
+.evidence-status p { font-size: 14px; line-height: 1.75; color: var(--brand-muted,#b4b7bc); }
+.evidence-status p+p { margin-top: 15px; }
+.evidence-status .product-link { margin-top: 20px; }
+.evidence-measures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 44px; margin-top: 42px; }
+.evidence-measures article { border-top: 1px solid var(--brand-line,#303337); padding: 25px 0; }
+.evidence-measures h3, .evidence-arms h3, .evidence-protocol h3 { font-size: 20px; line-height: 1.4; letter-spacing: -.02em; font-weight: 500; margin: 0 0 10px; }
+.evidence-measures p, .evidence-arms p, .evidence-protocol p { font-size: 15px; line-height: 1.75; color: var(--brand-muted,#b4b7bc); margin: 0; }
+.evidence-arms, .evidence-protocol { list-style: none; padding: 0; margin: 36px 0 0; }
+.evidence-arms li { display: grid; grid-template-columns: 48px 1fr; gap: 22px; padding: 27px 0; border-top: 1px solid var(--brand-line,#303337); }
+.evidence-arms li>span { color: var(--brand-ember-hi,#ff916d); font: 13px/1.8 var(--mono,monospace); }
+.evidence-arms p { max-width: 800px; }
+.evidence-protocol { counter-reset: protocol; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 48px; }
+.evidence-protocol li { counter-increment: protocol; border-top: 1px solid var(--brand-line,#303337); padding-top: 24px; }
+.evidence-protocol li:before { content: '0' counter(protocol); display: block; color: var(--brand-ember-hi,#ff916d); font: 12px/1.8 var(--mono,monospace); margin-bottom: 12px; }
+.evidence-current { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+.evidence-current .product-number { display: block; margin-bottom: 18px; font-size: 12px; line-height: 1.6; }
+.evidence-current .product-link { margin-top: 16px; min-height: 44px; }
+@media(max-width:760px) {
+  .evidence-status { padding: 26px 22px; }
+  .evidence-measures, .evidence-protocol, .evidence-current { grid-template-columns: 1fr; gap: 0; }
+  .evidence-protocol li { padding-bottom: 24px; }
+  .evidence-arms li { grid-template-columns: 28px 1fr; gap: 16px; }
+}
