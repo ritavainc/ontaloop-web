@@ -1,0 +1,29 @@
+/* Shared navigation and action hierarchy across every page family. */
+body .ol-header .ol-brand span{font-size:32px;letter-spacing:-1.6px}
+body .ol-header .ol-brand{transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+body .ol-header[data-scrolled="true"] .ol-brand{transform:scale(.86)}
+body .ol-header .ol-brand svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+body .ol-header[data-scrolled="true"] .ol-brand svg{transform:rotate(-22deg)}
+body .ol-desktop{gap:6px}
+body .ol-desktop>a,body .ol-platform>summary{font-size:14px;padding:8px 12px;border:1px solid transparent;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+body .ol-desktop>a:hover,body .ol-platform>summary:hover,body .ol-platform[open]>summary{border-color:#4c504b;background:#1d211e}
+body .ol-platform .ol-dropdown{top:52px;left:-80px}
+body .ol-header .ol-cta{font-size:14px;font-weight:600;min-height:44px}
+body .ol-footer nav>a{font-size:14px;min-height:32px}
+body .ol-footer nav>span{font-family:var(--sans,sans-serif);letter-spacing:.04em;font-size:12px}
+@media(max-width:1100px){body .ol-desktop>a,body .ol-platform>summary{padding-inline:7px}}
+@media(max-width:600px){body .ol-header .ol-brand span{font-size:28px}body .ol-header[data-scrolled="true"] .ol-brand{transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){body .ol-header .ol-brand,body .ol-header .ol-brand svg{transition:none!important;transform:none!important}}
+/* Reading and action floors for documentation; its existing structure is retained. */
+.docs-page .hero p,.docs-page .section-intro p{font-size:18px;line-height:1.7;max-width:65ch}
+.docs-page .doc-section p,.docs-page .doc-section li,.docs-page .path-card p,.docs-page .channel p,.docs-page .callout p,.docs-page .step p,.docs-page .entry p,.docs-page .access-band p,.docs-page .onboarding-two p,.docs-page .onboarding-two li,.docs-page .onboarding-three p,.docs-page .onboarding-context p{font-size:17px;line-height:1.75}
+.docs-page .btn,.docs-page .text-link{font-size:16px;min-height:44px}
+.docs-page .toc a{font-size:15px;min-height:44px;display:flex;align-items:center}
+.docs-page table{font-size:15px;line-height:1.6}
+.docs-page .route small,.docs-page .onboarding-route small,.docs-page .channel .your-part,.docs-page .intro-note,.docs-page .onboarding-maturity p{font-size:14px;line-height:1.65}
+.docs-page .onboarding-three a,.docs-page .path-card .card-link{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+/* Narrative subpages keep their diagrams, with readable navigation and prose. */
+.story-page .scene-nav a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.story-page .scene-head p{font-size:17px;line-height:1.7;max-width:65ch}
+@media(max-width:760px){.docs-page .hero p,.docs-page .section-intro p{font-size:17px}}
+@media(max-width:760px){body .ol-footer nav>a,body.homepage-reader .ol-footer nav>a{min-height:44px}}
