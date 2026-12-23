@@ -14,10 +14,10 @@
     <div class="orbit-stage" role="img" aria-label="Structured and unstructured data, production systems and people’s expertise enter curation in the outer loop. Sources are investigated, meaning is reconciled and claims are checked. Reviewed knowledge guides the inner loop’s builds, validation and experiments. Several objectives can contribute to a shared outcome. Each may need repeated inner and outer cycles; execution evidence returns to curation and planning.">
       <canvas class="orbit-art" aria-hidden="true"></canvas>
       <span class="orbit-annotation orbit-business" aria-hidden="true">OUTER LOOP · UNDERSTAND & LEARN</span>
-      <span class="orbit-annotation orbit-sources" aria-hidden="true">Data · systems · people<span>become knowledge</span></span>
+      <span class="orbit-annotation orbit-sources" aria-hidden="true">Data, systems &amp; people<span>curated into knowledge</span></span>
       <span class="orbit-objective" aria-hidden="true"><small>SHARED</small><strong>Outcome</strong></span>
       <span class="orbit-annotation orbit-execution" aria-hidden="true">INNER LOOP · BUILD & VALIDATE</span>
-      <span class="orbit-annotation orbit-feedback" aria-hidden="true">Learning returns<span>to the work ↗</span></span>
+      <span class="orbit-annotation orbit-feedback" aria-hidden="true">Execution evidence<span>updates knowledge &amp; plans ↗</span></span>
     </div>
     <div class="orbit-caption-row"><div class="orbit-caption"><span class="orbit-caption-mark" aria-hidden="true"></span><p data-loop-caption>Curation turns source evidence into useful knowledge.</p></div><button class="orbit-motion-toggle" type="button" aria-label="Pause illustration"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5v10M13 5v10"/></svg><span>Pause</span></button></div>
     <p class="orbit-footnote">Multiple objectives. Repeated, connected loops. <span>Illustrated motion.</span></p>`;
