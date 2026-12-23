@@ -45,22 +45,22 @@
   {
     "short": "Idea",
     "title": "Could our video ads earn more?",
-    "copy": "Start with the question. Builder records the idea and asks what better means. Existing agreements, the baseline and operating effort shape the outcome and the evidence needed to accept it.",
+    "copy": "Builder records the question and asks how much improvement would count as success. Review current returns, buyer agreements and operating effort, then agree the targets and the evidence needed to accept the result.",
     "type": "objective",
     "loop": "outer",
-    "label": "ONE IDEA · A GOAL TO SHAPE",
-    "headline": "Improve the return.\nKeep the promise.",
+    "label": "ONE IDEA · DEFINE THE GOAL",
+    "headline": "Improve returns.\nProtect agreements.",
     "detail": "A floor is a minimum price. Private deals are agreements with particular buyers.",
     "note": "Agree baseline, targets and acceptance before the experiment. Unknowns stay visible.",
     "roles": [
-      "helps shape the goal",
+      "helps define the goal",
       "collects the sources",
       "inspects the systems"
     ]
   },
   {
     "short": "Curate",
-    "title": "Turn scattered facts into working knowledge.",
+    "title": "Check the sources. Record the pricing rules.",
     "copy": "Auction data, price exports, agreements and an operator’s explanation establish the baseline and protected $12 commitments. Data gaps become investigation tasks; evidence and expert review determine what knowledge can guide pricing analysis.",
     "type": "curate",
     "loop": "outer",
@@ -97,8 +97,8 @@
     "type": "validate",
     "loop": "both",
     "label": "INNER LOOP → EVIDENCE → REPLAN",
-    "headline": "Repair the dependency.\nRecheck the promise.",
-    "detail": "Follow the failed mapping back to the work. Illustrate its repair, then compare proposals against the reviewed policy.",
+    "headline": "Repair the mapping.\nRetest the exception.",
+    "detail": "Inspect the missing mapping, see the illustrated repair, then compare proposals against the reviewed policy.",
     "note": "Local rule checks run here; the data/code repair is illustrated.",
     "roles": [
       "replans from the failure",
@@ -114,11 +114,11 @@
     "loop": "both",
     "label": "BOTH LOOPS · CONTROLLED DELIVERY",
     "headline": "Test the benefit.\nLimit the exposure.",
-    "detail": "Data + code/config + experiment assignment + telemetry + runbook travel through the same release decision.",
+    "detail": "Review data, code/config, experiment assignment, telemetry and the runbook before approving release.",
     "note": "Approval applies to the agreed scope. New evidence can stop expansion.",
     "roles": [
       "guides owner review",
-      "carries approved limits",
+      "supplies approved limits",
       "deploys and monitors"
     ]
   },
@@ -140,13 +140,13 @@
   },
   {
     "short": "Learn",
-    "title": "Keep the knowledge. Respect the next boundary.",
+    "title": "Reuse the knowledge. Review the next change.",
     "copy": "Sources, reviewed rules, changes, tests and decisions stay connected for the next cycle. A later $18 proposal still needs a new scope decision—even if it keeps the agreements at $12.",
     "type": "learn",
     "loop": "both",
     "label": "REVIEWED LEARNING · THE NEXT CYCLE",
     "headline": "The next change\nstarts better informed.",
-    "detail": "Builder revises the work. Layer carries the knowledge. Factory builds and checks what changes.",
+    "detail": "Builder updates the plan. Layer supplies reviewed business knowledge. Factory builds and tests the changes.",
     "note": "This fictional illustration is not a measured customer result.",
     "roles": [
       "defines the next scope",
@@ -186,7 +186,7 @@
       </div>
     </div>
     <p class="ex-suite" aria-label="How the three products contribute at this step"><span><b>Builder</b> <span data-ex-role="builder"></span></span><span><b>Layer</b> <span data-ex-role="layer"></span></span><span><b>Factory</b> <span data-ex-role="factory"></span></span></p>
-    <div class="ex-bottom"><p>One outer workflow. Many inner cycles. Knowledge, plans and artifacts evolve together.</p><a href="story/index.html#pricing-workflow">Explore the connected workflow →</a></div>
+    <div class="ex-bottom"><p>The outer loop reviews progress. Inner loops build and test changes. Review the results before updating the knowledge and plan.</p><a href="story/index.html#pricing-workflow">Explore the connected workflow →</a></div>
     <p class="ex-announcement" role="status" aria-live="polite" aria-atomic="true" data-ex-status></p>`;
   let scene = 0, proposal = 'blanket', mappingRepaired = false;
   const buttons = Array.from(mount.querySelectorAll('[data-ex-step]'));

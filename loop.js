@@ -46,10 +46,10 @@
   const stages = [
     {caption:'Connect your data, systems and people.', source:'Separate sources', rule:'Needs review', plan:'Plan the work', check:'Not run', evidence:'Not gathered', checkMark:'○'},
     {caption:'Review the knowledge with your experts.', source:'Sources linked', rule:'Expert review', plan:'Plan the work', check:'Not run', evidence:'Not gathered', checkMark:'○'},
-    {caption:'Knowledge shapes the plan and the build.', source:'Sources linked', rule:'Reviewed', plan:'Rules applied', check:'Not run', evidence:'Not gathered', checkMark:'○'},
+    {caption:'Apply reviewed rules to the plan and tests.', source:'Sources linked', rule:'Reviewed', plan:'Rules applied', check:'Not run', evidence:'Not gathered', checkMark:'○'},
     {caption:'A failed check sends work back for repair.', source:'Sources linked', rule:'Reviewed', plan:'Repair', check:'Failed', evidence:'Failure kept', checkMark:'!'},
     {caption:'Retest the repair. Review before release.', source:'Sources linked', rule:'Reviewed', plan:'Repaired', check:'Passed', evidence:'Failure + recheck', checkMark:'✓'},
-    {caption:'Results feed the next plan and work cycle.', source:'Sources linked', rule:'Reviewed', plan:'Next cycle', check:'Review retained', evidence:'Learning', checkMark:'✓'}
+    {caption:'Review the results. Decide what to do next.', source:'Sources linked', rule:'Reviewed', plan:'Next cycle', check:'Review retained', evidence:'Learning', checkMark:'✓'}
   ];
   let seed = 11;
   function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }

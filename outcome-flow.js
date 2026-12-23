@@ -17,7 +17,7 @@
     "round": 1,
     "loop": "OUTER LOOP",
     "roles": [
-      "shapes the objective",
+      "defines the objective",
       "curates meaning + sources",
       "investigates the systems"
     ]
@@ -82,7 +82,7 @@
     "loop": "BOTH LOOPS",
     "roles": [
       "guides release decisions",
-      "carries rules + evidence",
+      "supplies rules + sources",
       "retests + delivers the change"
     ]
   },
@@ -151,7 +151,7 @@
     </div>
     <div class="flow-fact-trace"><p class="flow-fact-chain"><span class="flow-eyebrow">THE SAME RELATIONSHIP</span><strong>Travel agreement</strong><span aria-hidden="true">→</span><strong>protected commitment</strong><span aria-hidden="true">→</span><strong>$12 floor</strong></p><p class="flow-fact-state"><span data-flow-fact-state></span><span aria-hidden="true"> · </span><span data-flow-fact-version></span></p><p data-flow-fact-detail></p></div>
     <div class="flow-story"><div class="flow-story-copy"><span class="flow-eyebrow" data-flow-round>ROUND 01</span><h3 data-flow-title>${scenes[0].title}</h3><p data-flow-copy>${scenes[0].text}</p></div><div class="flow-tools"><div class="flow-scene-buttons" role="group" aria-label="Explore the illustrated outcome story">${scenes.map((s,i)=>`<button type="button" data-flow-scene="${i}" aria-label="${s.label}" aria-pressed="${i===0}" title="${s.label}"><span></span></button>`).join('')}</div><div class="flow-play-tools"><button type="button" data-flow-play aria-label="Pause outcome animation">${icon(pauseIcon)}<span>Pause</span></button><button type="button" data-flow-replay aria-label="Replay outcome animation">${icon('<path d="M5 6h6a6 6 0 1 1-5 9M5 2v4h4"/>')}<span>Replay</span></button></div></div></div>
-    <p class="flow-suite"><span><b>Builder</b> <span data-flow-builder>shapes the objective</span></span><span><b>Layer</b> <span data-flow-layer>curates meaning + sources</span></span><span><b>Factory</b> <span data-flow-factory>investigates the systems</span></span></p>
+    <p class="flow-suite"><span><b>Builder</b> <span data-flow-builder>defines the objective</span></span><span><b>Layer</b> <span data-flow-layer>curates meaning + sources</span></span><span><b>Factory</b> <span data-flow-factory>investigates the systems</span></span></p>
     <p class="flow-milestone-caption">One lifecycle · both loops revisit these phases as evidence changes</p><ol class="flow-milestones" aria-label="Five working milestones">${milestones.map((m,i)=>`<li data-flow-milestone="${i}"><span>0${i+1}</span>${m}</li>`).join('')}</ol>
     <p class="flow-boundary" data-flow-boundary>Illustrated workflow. Reviews shown here are part of the story.</p>
     <p class="flow-sr-only" role="status" aria-live="polite" aria-atomic="true" data-flow-announcement></p>`;
