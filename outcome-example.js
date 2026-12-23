@@ -16,7 +16,28 @@
     const verdict = validate(proposal, knowledge);
     return { ...verdict, floors: verdict.allowed ? { open: proposal.floor, grocery: proposal.keepExceptions ? 12 : proposal.floor, travel: proposal.keepExceptions ? 12 : proposal.floor } : { ...currentFloors } };
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { validate, simulate, baseline, binding };
+  // The visual is derived from the same scene and comparison state as the text.
+  // Later chapters explicitly illustrate the corrected scoped continuation;
+  // they never treat a blocked comparison as an approved release.
+  function traceState(scene, proposal, repaired) {
+    const index = Math.max(0, Math.min(6, Number.isInteger(scene) ? scene : 0));
+    const continuation = index >= 4;
+    const checked = index === 3 && repaired;
+    const comparison = simulate({floor:15, keepExceptions:proposal === 'scoped'});
+    return {
+      phase: ['question','review','bound', repaired ? (comparison.allowed ? 'checked' : 'blocked') : 'broken','pilot','return','held'][index],
+      rule: index === 0 ? 'Source to investigate' : index === 1 ? 'Reviewed in this illustration' : 'Reviewed rule · bound to work',
+      reviewed: index >= 1,
+      branches: index >= 2,
+      repaired: index >= 4 || !!repaired,
+      comparisonAllowed: comparison.allowed,
+      comparisonPublished: false,
+      continuation,
+      checked,
+      floors: continuation ? {open:15,grocery:12,travel:12} : checked ? comparison.floors : {...baseline}
+    };
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { validate, simulate, baseline, binding, traceState };
   if (typeof document === 'undefined') return;
   const mount = document.getElementById('outcome-example-player');
   if (!mount) return;
@@ -77,7 +98,7 @@
     "loop": "both",
     "label": "INNER LOOP → EVIDENCE → REPLAN",
     "headline": "Repair the dependency.\nRecheck the promise.",
-    "detail": "After the illustrated repair, compare these two proposals against the reviewed policy.",
+    "detail": "Follow the failed mapping back to the work. Illustrate its repair, then compare proposals against the reviewed policy.",
     "note": "Local rule checks run here; the data/code repair is illustrated.",
     "roles": [
       "replans from the failure",
@@ -142,11 +163,18 @@
     <div class="ex-stage">
       <div class="ex-narrative"><span class="ex-count" data-ex-count></span><h3 data-ex-title></h3><p data-ex-copy></p><div class="ex-navigation"><button type="button" data-ex-back aria-label="Previous example step">←</button><button type="button" data-ex-next>Next step <span aria-hidden="true">→</span></button></div></div>
       <div class="ex-artifact">
-        <svg class="ex-orbit" viewBox="0 0 600 430" aria-hidden="true"><defs><radialGradient id="ex-glow"><stop stop-color="#ff6b3d" stop-opacity=".14"/><stop offset="1" stop-color="#ff6b3d" stop-opacity="0"/></radialGradient></defs><ellipse cx="320" cy="207" rx="278" ry="202" fill="url(#ex-glow)"/><g fill="none" stroke="currentColor"><ellipse cx="320" cy="207" rx="262" ry="160" transform="rotate(-18 320 207)"/><ellipse cx="320" cy="207" rx="255" ry="180" transform="rotate(24 320 207)"/><path d="M42 235 C110 430 520 432 575 237"/><path class="ex-feedback-line" d="M560 282 C480 422 170 429 55 292" pathLength="100"/></g></svg>
         <div class="ex-paper"><span class="ex-kicker" data-ex-label></span><h4 data-ex-headline></h4><p class="ex-detail" data-ex-detail></p>
-          <div class="ex-source-list" data-ex-sources><span>Price settings</span><span>Buyer agreements</span><span>Operator explanation</span></div>
-          <div class="ex-change-list" data-ex-changes hidden><span>Pricing configuration</span><span>Deal mapping + routing code</span><span>Tests + release runbook</span></div>
+          <div class="ex-trace" data-ex-trace role="group" aria-label="The agreement stays connected to the change and its evidence">
+            <div class="ex-trace-sources"><span>Price settings</span><span>Agreement</span><span>Expert context</span></div>
+            <svg class="ex-trace-links" viewBox="0 0 480 292" preserveAspectRatio="none" aria-hidden="true"><path class="ex-trace-gather" d="M60 24C60 67 240 38 240 90M240 24V90M420 24C420 67 240 38 240 90"/><path class="ex-trace-open" d="M240 121C240 151 118 131 118 173V215"/><path class="ex-trace-protected" d="M240 121C240 151 362 131 362 173V215"/><path class="ex-trace-return" d="M325 255C455 295 482 67 293 94"/><path class="ex-trace-rejoin" d="M118 215Q118 250 240 250M362 215Q362 250 240 250"/></svg>
+            <div class="ex-trace-rule"><span class="ex-rule-symbol" data-ex-rule-symbol aria-hidden="true">?</span><div><b>Travel agreement</b><strong>Protect the $12 floor</strong><span data-ex-rule-state></span></div></div>
+            <div class="ex-trace-branches" data-ex-branches aria-hidden="true"><div class="ex-trace-lane ex-trace-eligible"><span>Open sales</span><b data-ex-open-price>$15</b><small>Scoped change</small></div><div class="ex-trace-lane ex-trace-exception"><span>Protected deals</span><b>$12</b><small>Rule stays attached</small><i class="ex-mapping-break" aria-hidden="true">×</i></div></div>
+            <div class="ex-trace-gate"><span class="ex-gate-symbol" aria-hidden="true" data-ex-gate-symbol>?</span><span data-ex-gate></span></div>
+            <div class="ex-trace-return-label" data-ex-return-label hidden></div>
+          </div>
+          <p class="ex-trace-caption" data-ex-trace-caption></p>
           <div class="ex-before-repair" data-ex-before-repair hidden><span class="ex-kicker">BEFORE REPAIR · ILLUSTRATED</span><p>Travel mapped as an open sale <strong>Fail</strong></p></div>
+          <button type="button" class="ex-repair-control" data-ex-repair hidden>Illustrate the repair &amp; recheck <span aria-hidden="true">↗</span></button>
           <p class="ex-check-label" id="ex-after-repair-label" data-ex-check-label hidden>AFTER THE REPAIR · LOCAL POLICY CHECKS</p>
           <div class="ex-proposals" data-ex-proposals role="group" aria-labelledby="ex-after-repair-label" hidden><button type="button" data-ex-proposal="blanket" aria-pressed="true">Raise every floor</button><button type="button" data-ex-proposal="scoped" aria-pressed="false">Keep deal exceptions</button></div>
           <div class="ex-result" data-ex-result hidden><strong data-ex-verdict></strong><ul data-ex-checks></ul><div class="ex-floor-row" data-ex-floors></div></div>
@@ -160,10 +188,13 @@
     <p class="ex-suite" aria-label="How the three products contribute at this step"><span><b>Builder</b> <span data-ex-role="builder"></span></span><span><b>Layer</b> <span data-ex-role="layer"></span></span><span><b>Factory</b> <span data-ex-role="factory"></span></span></p>
     <div class="ex-bottom"><p>An idea becomes a plan. Knowledge and both loops carry it through delivery and evaluation.</p><a href="#idea-shaping">See the idea become a plan ↓</a></div>
     <p class="ex-announcement" role="status" aria-live="polite" aria-atomic="true" data-ex-status></p>`;
-  let scene = 0, proposal = 'blanket';
+  let scene = 0, proposal = 'blanket', mappingRepaired = false;
   const buttons = Array.from(mount.querySelectorAll('[data-ex-step]'));
   function render(announce = false) {
     const s = scenes[scene];
+    const trace = traceState(scene, proposal, mappingRepaired);
+    mount.dataset.exTrace = trace.phase;
+    mount.dataset.exComparedProposal = proposal;
     mount.dataset.exScene = s.type;
     ['builder','layer','factory'].forEach((role,i) => $('[data-ex-role="'+role+'"]').textContent = s.roles[i]);
     mount.querySelectorAll('[data-ex-loop]').forEach(label => label.classList.toggle('is-active', s.loop === 'both' || label.dataset.exLoop === s.loop));
@@ -174,21 +205,53 @@
     $('[data-ex-headline]').textContent = s.headline;
     $('[data-ex-detail]').textContent = s.detail;
     $('[data-ex-note]').textContent = s.note;
-    $('[data-ex-sources]').hidden = !['objective','curate'].includes(s.type);
-    $('[data-ex-changes]').hidden = s.type !== 'bind';
+    $('[data-ex-rule-state]').textContent = trace.rule;
+    $('[data-ex-rule-symbol]').textContent = trace.reviewed ? '✓' : '?';
+    $('[data-ex-open-price]').textContent = scene < 3 ? '$15 plan' : trace.phase === 'broken' ? '$15 plan' : `$${trace.floors.open}`;
+    const gates = {
+      question: ['?', 'Investigate before deciding', 'Three sources remain separate. The agreement is a claim to investigate.'],
+      review: ['✓', 'Human review is illustrated', 'Sources and expert context support a reviewed, source-linked rule.'],
+      bound: ['↗', 'Two paths. One protected agreement.', 'The reviewed rule splits the plan: open sales can change; protected deals keep $12.'],
+      broken: ['×', 'Missing Travel mapping · test fails', 'The protected path breaks. Repair the dependency before comparing proposals.'],
+      checked: ['✓', 'Checks pass · owner review next', 'The repaired mapping preserves the exception. Passing checks does not approve rollout.'],
+      blocked: ['×', 'Blanket change blocked · floors unchanged', 'The mapping is repaired, but this proposal would still break the reviewed agreement.'],
+      pilot: ['◌', 'Owner decision → bounded pilot', 'Illustrated continuation: the corrected scoped proposal, with a separate owner decision.'],
+      return: ['↶', 'Operating effort → another work cycle', 'Pilot evidence returns to the plan. Build a review workflow; then review outcome acceptance.'],
+      held: ['Ⅱ', '$18 held · new scope decision needed', 'The retained rule protects the next cycle. Learning does not expand the approved scope.']
+    };
+    const gate = gates[trace.phase];
+    $('[data-ex-gate-symbol]').textContent = gate[0];
+    $('[data-ex-gate]').textContent = gate[1];
+    $('[data-ex-trace-caption]').textContent = gate[2];
+    const returnLabels = {
+      broken: 'Repair the mapping ↶',
+      checked: 'Repaired · failure retained',
+      blocked: 'Repaired · failure retained',
+      return: 'Evidence changes the plan ↶',
+      held: 'Review the next scope ↶'
+    };
+    const returnLabel = $('[data-ex-return-label]');
+    returnLabel.textContent = returnLabels[trace.phase] || '';
+    returnLabel.hidden = !returnLabels[trace.phase];
+    // Keep the accessibility tree in the same state as the visual branches.
+    // CSS visibility also excludes them while preserving finite transitions.
+    $('[data-ex-branches]').setAttribute('aria-hidden', String(!trace.branches));
+    $('[data-ex-repair]').hidden = s.type !== 'validate';
+    $('[data-ex-repair]').innerHTML = mappingRepaired ? 'Replay the mapping failure <span aria-hidden="true">↶</span>' : 'Illustrate the repair &amp; recheck <span aria-hidden="true">↗</span>';
+    $('[data-ex-before-repair]').dataset.repaired = String(mappingRepaired);
     $('[data-ex-before-repair]').hidden = s.type !== 'validate';
-    $('[data-ex-check-label]').hidden = s.type !== 'validate';
-    $('[data-ex-proposals]').hidden = s.type !== 'validate';
+    $('[data-ex-check-label]').hidden = s.type !== 'validate' || !mappingRepaired;
+    $('[data-ex-proposals]').hidden = s.type !== 'validate' || !mappingRepaired;
     $('[data-ex-continuation]').hidden = s.type !== 'experiment';
     $('[data-ex-release]').hidden = s.type !== 'experiment';
     $('[data-ex-evidence]').hidden = s.type !== 'evaluate';
-    $('[data-ex-result]').hidden = !['validate','learn'].includes(s.type);
+    $('[data-ex-result]').hidden = !['validate','learn'].includes(s.type) || (s.type === 'validate' && !mappingRepaired);
     $('[data-ex-back]').disabled = scene === 0;
     $('[data-ex-next]').disabled = scene === scenes.length-1;
     buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i===scene)));
     mount.querySelectorAll('[data-ex-proposal]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exProposal===proposal)));
     let verdictText = '';
-    if (s.type === 'validate' || s.type === 'learn') {
+    if ((s.type === 'validate' && mappingRepaired) || s.type === 'learn') {
       const currentFloors = s.type === 'learn' ? {open:15,grocery:12,travel:12} : baseline;
       const result = simulate({ floor: s.type === 'learn' ? 18 : 15, keepExceptions: s.type === 'learn' || proposal === 'scoped' }, binding, currentFloors);
       verdictText = result.allowed ? 'Pass · eligible for experiment review' : s.type === 'learn' ? 'Hold · $18 needs a new scope decision' : 'Blocked · protected deal floors would change';
@@ -197,13 +260,14 @@
       $('[data-ex-checks]').innerHTML = result.checks.map(c=>`<li><span aria-hidden="true">${c.pass?'✓':'×'}</span>${c.name}<b>${c.pass?'Pass':'Fail'}</b></li>`).join('');
       $('[data-ex-floors]').innerHTML = `<span>Simulated state</span>${Object.entries(result.floors).map(([key,value])=>`<span>${key.charAt(0).toUpperCase()+key.slice(1)} <b>$${value}</b></span>`).join('')}`;
     }
-    if (announce) $('[data-ex-status]').textContent = `${s.title} ${verdictText || s.copy}`;
+    if (announce) $('[data-ex-status]').textContent = `${s.title} ${verdictText || `${gate[1]}. ${gate[2]}`}`;
   }
   mount.addEventListener('click', event => {
     const step = event.target.closest('[data-ex-step]');
     const choice = event.target.closest('[data-ex-proposal]');
     if (step) scene = Number(step.dataset.exStep);
     else if (choice) proposal = choice.dataset.exProposal;
+    else if (event.target.closest('[data-ex-repair]')) mappingRepaired = !mappingRepaired;
     else if (event.target.closest('[data-ex-next]')) scene = Math.min(scenes.length-1, scene+1);
     else if (event.target.closest('[data-ex-back]')) scene = Math.max(0,scene-1);
     else return;
