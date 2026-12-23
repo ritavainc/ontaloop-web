@@ -24,6 +24,10 @@
 .orbit-node-source{left:15%;top:37%}.orbit-node-rule{left:44%;top:17%}.orbit-node-plan{left:82%;top:34%}.orbit-node-check{left:81%;top:70%}.orbit-node-evidence{left:28%;top:70%}
 .orbit-hero[data-orbit-layout="compact"] .orbit-node-rule{top:6%}
 .orbit-hero[data-orbit-layout="compact"] .orbit-node-plan{left:90%;top:25%}
+/* Keep the input types visible in every phase; the phase-zero status sits above them. */
+.orbit-node-source>strong{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:none}
+.orbit-node-source>small{position:absolute;left:50%;bottom:calc(100% + 6px);width:100%;transform:translateX(-50%)}
+.orbit-hero[data-orbit-layout="compact"] .orbit-node-source>small{display:none}
 .orbit-node-source .orbit-node-mark{position:relative;width:36px;border:none;background:none}
 .orbit-node-source b{display:block;width:5px;height:5px;border:1px solid currentColor;border-radius:50%;position:absolute}
 .orbit-node-source b:nth-child(1){transform:translate(-10px,-5px)}.orbit-node-source b:nth-child(2){transform:translate(0,6px)}.orbit-node-source b:nth-child(3){transform:translate(10px,-5px)}
