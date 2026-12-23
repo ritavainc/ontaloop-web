@@ -2,6 +2,7 @@
 /* Chapter margins include both sticky bars; inherited root padding would add twice. */
 html.has-reading-nav { scroll-padding-top: 0; }
 .reading-nav[data-reading-nav] { display: none; }
+.has-reading-nav .product-page [data-reading-fallback] { display: none; }
 .reading-nav[data-reading-ready="true"] {
   display: block;
   position: sticky;
@@ -25,7 +26,6 @@ html.has-reading-nav { scroll-padding-top: 0; }
   margin: auto;
   padding-inline: 64px;
 }
-.reading-nav-count { flex: none; color: #aeb3b4; font-size: 12px; font-variant-numeric: tabular-nums; }
 .reading-nav-links { display: flex; align-self: stretch; align-items: stretch; gap: 22px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .reading-nav .reading-nav-link {
   display: inline-flex;
@@ -62,8 +62,10 @@ html.has-reading-nav { scroll-padding-top: 0; }
 .reading-nav :is(a, select):focus-visible { outline: 2px solid #ffad8d; outline-offset: -3px; border-radius: 3px; }
 .reading-nav-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .has-reading-nav [data-reading-label][id],
-.has-reading-nav .primary-story41 :is(.os-chapter, .pw-detail-nav, .pw-depth),
-.has-reading-nav .primary-technology41 :is(.product-section[id], .t37-depth-shell[id]) {
+.has-reading-nav .primary-story41 :is(.os-chapter, .pw-workflow, .pw-detail-nav, .pw-depth),
+.has-reading-nav .primary-technology41 :is(.product-section[id], .t37-depth-shell[id]),
+.has-reading-nav .product-page .builder-mode-anchor,
+.has-reading-nav .homepage-reader :is(.entry-depth-body [id], .ol-legacy-anchor) {
   scroll-margin-top: calc(var(--reading-nav-header-height, 85px) + var(--reading-nav-height, 56px) + 16px);
 }
 @media (max-width: 1100px) {
@@ -72,7 +74,7 @@ html.has-reading-nav { scroll-padding-top: 0; }
 }
 @media (max-width: 900px) {
   .reading-nav-inner { min-height: 48px; gap: 14px; padding-inline: 24px; }
-  .reading-nav-count, .reading-nav-links { display: none; }
+  .reading-nav-links { display: none; }
   .reading-nav-choice { display: block; flex: 1; min-width: 0; margin: 0; }
   .reading-nav-select {
     display: block;
@@ -99,4 +101,40 @@ html.has-reading-nav { scroll-padding-top: 0; }
 }
 @media print {
   .reading-nav[data-reading-ready="true"] { display: none; }
+}
+
+/* Progressive enhancement: a native mobile menu when scripting is unavailable. */
+.ol-mobile-fallback { display: none; }
+@media (max-width: 1000px) {
+  .ol-mobile-fallback {
+    display: block;
+    max-height: none;
+    overflow: visible;
+    padding: 0 24px;
+    border-color: #343739;
+    border-bottom: 1px solid #343739;
+    background: #151719;
+    color: #f2ede6;
+    font: 400 16px/1.5 var(--sans);
+  }
+  .ol-mobile-fallback, .ol-mobile-fallback * { box-sizing: border-box; }
+  .ol-mobile-fallback-menu { margin: 0; padding: 0; border: 0; }
+  .ol-mobile-fallback-menu > summary { min-height: 48px; padding: 12px 0; cursor: pointer; }
+  .ol-mobile-fallback-links { padding-bottom: 16px; }
+  .ol-mobile-fallback a { color: inherit; text-decoration: none; }
+  .ol-mobile-fallback-links > a { display: flex; align-items: center; min-height: 48px; padding: 12px 0; border-bottom: 1px solid #343739; }
+  .ol-mobile-fallback .ol-mobile-cta { margin: 4px 0 12px; padding: 12px 16px; border: 0; border-radius: 5px; background: #ff875f; color: #21140f; font-weight: 650; }
+  .ol-mobile-fallback .ol-mobile-products span, .ol-mobile-fallback .ol-mobile-group > summary span { font-size: 14px; }
+  .ol-mobile-fallback :is(a, summary):focus-visible { outline: 2px solid #ffad8d; outline-offset: 2px; }
+}
+
+/* One small arc acknowledges attention; the symbol ring and wordmark stay still. */
+.ol-header .ol-brand-orbit-dot { transform-box: view-box; transform-origin: 50% 50%; }
+.ol-header .ol-brand:is(:hover, :focus-visible) .ol-brand-orbit-dot { animation: ol-brand-dot-arc 650ms cubic-bezier(.3, 0, .2, 1) 1; }
+@keyframes ol-brand-dot-arc {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(48deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ol-header .ol-brand-orbit-dot { animation: none !important; }
 }

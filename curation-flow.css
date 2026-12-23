@@ -10,13 +10,14 @@
 .cf-art{display:block;width:100%;height:auto;overflow:visible}
 .cf-mobile{display:none}
 .cf-trail{fill:none;stroke:var(--cf-sage);stroke-width:1;opacity:.35}
-.cf-signal{fill:none;stroke:var(--cf-ember);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2.1 97.9;opacity:.5;animation:cf-travel 8s linear infinite;animation-play-state:paused}
+.cf-signal{fill:none;stroke:var(--cf-ember);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:2.1 97.9;opacity:.5;animation:cf-travel 8s linear 1 both;animation-play-state:paused}
 .cf-source-middle{animation-delay:-2.7s}.cf-source-last{animation-delay:-5.3s}
 .cf-top-input{display:none}
 .cf-use-line{opacity:.2}
 .cf-return{stroke:var(--cf-ember);opacity:.24}
 .cf-return.cf-signal{animation-duration:12s;opacity:.45}
 .curation-flow.cf-running .cf-signal{animation-play-state:running}
+.curation-flow.cf-motion-reset .cf-signal{animation-name:none}
 .cf-node .cf-halo{fill:#e6603512;opacity:0;transition:opacity .4s}
 .cf-node .cf-dot{fill:var(--cf-sage);transition:fill .4s}
 .cf-node text{font:500 16px/1.4 var(--sans,sans-serif);fill:var(--cf-ink);letter-spacing:-.15px}
@@ -69,6 +70,8 @@
 .curation-flow[data-cf-fact-kind="candidate"] .cf-fact-graph,
 .curation-flow[data-cf-fact-kind="review"] .cf-fact-graph{opacity:.78}
 .curation-flow[data-cf-fact-kind="reviewed"] .cf-fact-graph{opacity:1}
+.curation-flow:not([data-cf-phase="4"]) .cf-fact-graph{opacity:0;visibility:hidden}
+.curation-flow[data-cf-phase="4"] .cf-fact-graph{visibility:visible}
 .curation-flow[data-cf-fact-kind="reviewed"] .cf-fact-edge{stroke-dasharray:none}
 .cf-example{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
 .cf-fact-trace{min-width:0}

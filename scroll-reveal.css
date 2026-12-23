@@ -11,6 +11,16 @@
   opacity: 1;
   translate: none;
 }
+/* Revisited headings and illustrations stay readable: no blank or word-by-word
+   replay, no size change, and no motion while the reader stays in the block. */
+[data-reveal][data-reveal-state="shown"][data-reveal-return="playing"] {
+  transition: none;
+  animation: ol-return-entrance 300ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes ol-return-entrance {
+  from { opacity: .8; translate: 0 var(--ol-return-y, 4px); }
+  to { opacity: 1; translate: none; }
+}
 [data-reveal][data-reveal-instant="true"],
 html[data-ol-reveal-disabled="true"] [data-reveal][data-reveal-state],
 [data-reveal][data-reveal-state]:focus-within,
@@ -18,12 +28,14 @@ html[data-ol-reveal-disabled="true"] [data-reveal][data-reveal-state],
   opacity: 1 !important;
   translate: none !important;
   transition: none !important;
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal][data-reveal-state] {
     opacity: 1 !important;
     translate: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 @media print {
@@ -31,5 +43,6 @@ html[data-ol-reveal-disabled="true"] [data-reveal][data-reveal-state],
     opacity: 1 !important;
     translate: none !important;
     transition: none !important;
+    animation: none !important;
   }
 }

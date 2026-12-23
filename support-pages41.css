@@ -109,6 +109,26 @@ body.support41 {
 .support41-product :is(.builder-tabs button, .product-replay-track button) { min-height: 52px; font-size: 16px; }
 .support41-product :is(.builder-request>p, .builder-result ul, .builder-handoff, .builder-loop-note, .product-replay-stage>div>p, .product-replay-evidence dd) { font-size: 18px; line-height: 1.7; }
 .support41-product .builder-request blockquote { font: 400 28px/1.4 var(--sp41-serif); max-width: 30ch; }
+/* The idea-development illustration uses the same reading scale as the
+   surrounding Engine explanation. Its state selectors still own visibility. */
+.support41-engine .idea-shaping .idea-intro h2 { font-family: var(--editorial-serif); font-weight: 400; letter-spacing: -.025em; }
+.support41-engine .idea-shaping .idea-intro>p { font-size: 18px; line-height: 1.7; }
+.support41-engine .idea-shaping .idea-panel p { font-size: 18px; line-height: 1.7; }
+.support41-engine .idea-shaping .idea-fields dd { font-size: 17px; line-height: 1.65; }
+.support41-engine .idea-shaping .idea-fields dt,
+.support41-engine .idea-shaping .idea-evidence>span { font-size: 13px; line-height: 1.6; }
+.support41-engine .idea-shaping .idea-evidence blockquote { font-size: 20px; line-height: 1.5; }
+.support41-engine .idea-shaping .idea-map-sources>span { font-size: 14px; line-height: 1.5; }
+.support41-engine .idea-shaping .idea-map-question,
+.support41-engine .idea-shaping .idea-map-objective>p,
+.support41-engine .idea-shaping .idea-map-work>span { font-size: 16px; line-height: 1.6; }
+.support41-engine .idea-shaping .idea-map-work>b { font-size: 14px; line-height: 1.6; }
+.support41-engine .idea-map-return { max-height: 180px; font-size: 16px; line-height: 1.6; }
+.support41-engine .idea-shaping .idea-map-note { font-size: 14px; line-height: 1.6; }
+.support41-engine .idea-shaping .idea-continuity p { font-size: 16px; line-height: 1.7; }
+.support41-engine .idea-shaping .idea-continuity a { font: 500 16px/1.5 var(--sans); min-height: 48px; }
+.support41-engine .idea-shaping .idea-play { font-size: 15px; min-height: 48px; }
+.support41-engine .idea-shaping .idea-step { font-size: 16px; min-height: 52px; }
 .support41-product :is(.evidence-status p, .evidence-measures p, .evidence-arms p, .evidence-protocol p) { font-size: 18px; line-height: 1.7; }
 .support41-product :is(.evidence-measures h3, .evidence-arms h3, .evidence-protocol h3) { font-size: 24px; line-height: 1.3; }
 .support41-product .validation-context>p:not(.product-kicker),
@@ -338,6 +358,9 @@ body.support41 {
   .support41-product .product-record>div { grid-template-columns: 1fr; gap: 6px; }
   .support41-product :is(.product-table th, .product-table td) { padding: 16px; }
   .support41-product .builder-request blockquote { font-size: 25px; }
+  .support41-engine .idea-shaping .idea-panel p { font-size: 17px; }
+  .support41-engine .idea-shaping .idea-step { font-size: 15px; }
+  .support41-engine .idea-shaping .idea-evidence blockquote { font-size: 19px; }
   .support41-scene .scene-shell { padding: 48px 24px 64px; }
   .support41-scene .scene-nav { width: calc(100% - 48px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
   .support41-scene .scene-nav a { font-size: 13px; padding: 10px 0; gap: 6px; }

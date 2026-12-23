@@ -104,3 +104,9 @@
 .pw-detail-nav>a{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font:15px/1.5 var(--os-sans);color:var(--os-muted)}
 @media(max-width:760px){.pw-layer-rail{text-align:left;justify-content:start;gap:5px;padding-block:14px;font-size:14px}.pw-layer-rail strong{display:block;flex-basis:100%}.pw-detail-nav{grid-template-columns:1fr;gap:12px;padding-bottom:18px}.pw-detail-nav>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pw-detail-nav button{padding:11px 7px;font-size:14px}.pw-detail-nav>a{margin-top:0}.pw-read-cycle{font-size:15px}}
 @media print{.pw-read-cycle,.pw-detail-nav{display:none!important}}
+
+/* Keep workstream labels comfortably inside the wider loop paths. */
+.pw-inner p{max-width:90%;gap:6px;padding:10px 2px}
+.pw-inner p>span,.pw-inner small{font-size:14px;line-height:1.4}
+.pw-inner strong{font-size:18px;line-height:1.3;letter-spacing:-.025em}
+@media(min-width:761px) and (max-width:1050px){.pw-inner strong{font-size:16px}.pw-inner p{max-width:92%;gap:5px}}
