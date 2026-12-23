@@ -1,0 +1,27 @@
+/* A continuous copper thread links sources, work loops and an explicit goal. */
+.homepage-reader .o43-editorial-bridge.o44-outcome-art {
+ grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+ width:min(100%,1160px); gap:36px; padding:38px 40px 38px 28px;
+}
+.homepage-reader .o44-outcome-art img { max-height:330px; }
+.homepage-reader .o44-outcome-art figcaption>.o44-art-kicker {
+ margin:0 0 14px; font:600 13px/1.5 var(--sans); color:#94462c;
+}
+.homepage-reader .o44-outcome-art figcaption h3 {
+ margin:0; font:400 clamp(28px,2.5vw,36px)/1.13 var(--editorial-serif);
+ letter-spacing:-.025em; color:#272e27;
+}
+.homepage-reader .o44-outcome-art figcaption>p:not(.o44-art-kicker) {
+ margin:18px 0 0; max-width:30ch; font:400 16px/1.6 var(--sans); color:#595c51;
+}
+@media(max-width:900px){
+ .homepage-reader .o43-editorial-bridge.o44-outcome-art {gap:24px;padding:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+@media(max-width:640px){
+ .homepage-reader .o43-editorial-bridge.o44-outcome-art{grid-template-columns:1fr;gap:22px;padding:24px 12px 28px}
+ .homepage-reader .o44-outcome-art img{max-height:none}
+ .homepage-reader .o44-outcome-art figcaption{text-align:center;padding-inline:10px}
+ .homepage-reader .o44-outcome-art figcaption h3{font-size:30px}
+ .homepage-reader .o44-outcome-art figcaption>.o44-art-kicker{margin-bottom:12px}
+ .homepage-reader .o44-outcome-art figcaption>p:not(.o44-art-kicker){margin:14px auto 0;font-size:16px}
+}

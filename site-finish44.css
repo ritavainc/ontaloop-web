@@ -1,0 +1,214 @@
+/* Shared finish for the supporting pages. Home keeps its own art direction;
+   genuine code samples and reference material retain their code typography. */
+.support41-product .product-hero h1,
+.support41-product h2,
+.support41-scene .scene-head h1,
+.support41-docs :is(.hero h1, .doc-hero h1, .section-intro h2, .doc-section h2, .access-band h2, .docs-explore h2) {
+  font-family: var(--editorial-serif);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+.support41-product :is(h1, h2) em,
+.support41-docs :is(.hero h1, .doc-hero h1) span {
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+/* Open with a headline, then the explanation beside its illustration.
+   This is the same reading order as the main Story and Technology pages. */
+.support41-product .product-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  column-gap: 84px;
+  row-gap: 28px;
+  padding-block: 72px 64px;
+  align-items: start;
+}
+.support41-product .product-hero>div:first-child { display: contents; }
+.support41-product .product-hero>div>.product-kicker { grid-column: 1 / -1; grid-row: 1; margin: 0 !important; }
+.support41-product .product-hero h1 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: none;
+  margin: -8px 0 12px;
+  font-size: clamp(54px, 6.2vw, 90px);
+  line-height: 1.07;
+}
+.support41-product .product-hero>div>p:not(.product-kicker):not(.product-fine) {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0;
+  max-width: 48ch;
+  font: 400 20px/1.65 var(--sans);
+}
+.support41-product .product-hero .product-actions { grid-column: 1; grid-row: 4; margin: 0; align-self: start; }
+.support41-product .product-hero>div>.product-fine { grid-column: 1; grid-row: 5; margin-top: 0 !important; }
+.support41-product .product-hero>.product-art {
+  grid-column: 2;
+  grid-row: 3 / span 3;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.support41-product .product-hero .product-art .product-orbit { stroke: #806554; stroke-width: 1.1; }
+.support41-product .product-hero .product-art .product-signal { stroke: #ff946d; stroke-width: 1.7; }
+.support41-product .product-hero .product-art .product-signal.slow { stroke: #a9b1a1; }
+.support41-engine .product-hero .product-art :is(.product-svg-title, .product-svg-label) {
+  paint-order: stroke;
+  stroke: var(--brand-bg, #0c0d0f);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.support41-product .product-hero .product-art figcaption { margin-top: 16px; letter-spacing: .02em; text-transform: none; }
+.support41-product .product-hero .product-motion-control { margin-top: 14px; }
+.support41-product .product-hero>.evidence-status {
+  grid-column: 2;
+  grid-row: 3 / span 3;
+  align-self: start;
+  padding: 24px 0 0;
+  background: transparent;
+  border-left: 0;
+  border-top: 1px solid #667063;
+}
+.support41-product .evidence-status h2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.15; max-width: 23ch; }
+
+/* Human labels use the reading face, not a terminal face. These selectors do
+   not include code, pre, .mono, or the copyable first-outcome brief. */
+.support41-product :is(.product-kicker, .product-number, .product-aside>span, .builder-eyebrow, .builder-path, .product-replay-role, .product-replay-evidence dt, .product-replay-count),
+.support41-engine .idea-shaping :is(.idea-kicker, .idea-thread-label, .idea-evidence>span, .idea-fields dt, .idea-map-number, .idea-map-note),
+.support41-docs :is(.eyebrow, .route-caption, .path-number, .toc-label, .onboarding-step, .doc-meta, .breadcrumb),
+.support41-scene :is(.scene-index, .brandline, .phase-button, .technical-note, .provenance-footer) {
+  font-family: var(--sans);
+  letter-spacing: .015em;
+  text-transform: none;
+}
+.support41-docs :is(.eyebrow, .route-caption, .path-number, .onboarding-step) { font-size: 14px; line-height: 1.55; }
+.support41-docs :is(.channel-num, .step-num, .onboarding-route li>span, .docs-explore nav a>span) { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.support41-product .evidence-arms li>span,
+.support41-product .evidence-protocol li::before { font-family: var(--sans); }
+.support41-product .product-artifact h3,
+.support41-product .product-replay-stage h3,
+.support41-docs .path-card h3 { font-family: var(--editorial-serif); font-weight: 400; letter-spacing: -.02em; }
+.support41-product .product-record dt,
+.support41-product .product-table thead th { font-family: var(--sans); }
+
+/* Docs stay a reference library: a calm opening, smaller section heads, and
+   a separate reading column rather than a second marketing page. */
+.support41-docs :is(.hero h1, .doc-hero h1) { max-width: 23ch; font-size: clamp(50px, 5.7vw, 82px); line-height: 1.08; }
+.support41-docs .hero h1 span { color: #efc4ab; }
+.support41-docs .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 68px; }
+.support41-docs :is(.intro-note, .doc-meta, .breadcrumb) { font-size: 15px; line-height: 1.65; }
+.support41-docs .intro-note { max-width: 58ch; }
+.support41-docs .access-band { padding-block: 52px; }
+.support41-docs .access-band h2 { font-size: 40px; line-height: 1.12; }
+.support41-docs .access-band p { font-size: 18px; line-height: 1.7; max-width: 60ch; }
+.support41-docs .access-band .text-link { font: 500 16px/1.55 var(--sans); min-height: 44px; display: inline-flex; align-items: center; }
+.support41-docs .onboarding-route { border-color: #566452; }
+.support41-docs .onboarding-route strong { font-weight: 550; }
+.support41-docs .doc-content .doc-section h3 { font-family: var(--sans); font-weight: 600; letter-spacing: -.015em; }
+
+/* Supporting illustrated chapters keep the diagrams and their functional
+   labels. Only the introduction adopts the shared display hierarchy. */
+.support41-scene .scene-head h1 { max-width: 22ch; font-size: clamp(46px, 5.6vw, 80px); line-height: 1.08; }
+.support41-scene .scene-head p { max-width: 62ch; }
+.support41-scene .scene-canvas .label { font-family: var(--sans); }
+.support41-scene :is(.scene-nav a span, .scene-canvas .eyebrow, .phase-caption>span, .phase-button b) { font-family: var(--sans); }
+/* Chapter diagrams sit on pale surfaces. Their inherited brand tokens must
+   describe that surface too, including global heading and nested label rules. */
+.support41-scene .scene-canvas {
+  --brand-text: #25352b;
+  --brand-muted: #4e6253;
+  --brand-dim: #546455;
+  --brand-ember: #a0472b;
+  --brand-ember-hi: #a0472b;
+  --brand-ember-pale: #83452c;
+  --brand-good: #365d4b;
+}
+.support41-scene .scene-canvas .eyebrow,
+.support41-scene .scene-canvas .surface.light .eyebrow {
+  color: var(--brand-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+/* Remove decorative leading dots from prose and labels. Graph nodes, cycle
+   junctions, validation state indicators and the brand symbol stay intact. */
+.homepage-reader .orbit-objectives span::before,
+.homepage-reader .o41-result-object li::before,
+.primary-technology41 .t37-source-list>span::before,
+.flow-evidence-note::before,
+.support41-docs .eyebrow::before,
+.support41-scene .provenance-footer span:first-child::before { content: none; display: none; }
+.homepage-reader .orbit-caption>.orbit-caption-mark,
+.homepage-reader .r36-availability>span[aria-hidden="true"],
+.homepage-reader .code-title>.code-dot,
+.journey-status-dot { display: none; }
+
+@media (max-width: 1100px) {
+  .support41-product .product-hero { column-gap: 44px; }
+  .support41-docs .hero-grid { gap: 40px; }
+}
+@media (max-width: 760px) {
+  .support41-product .product-hero { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding-block: 42px 44px; }
+  .support41-product .product-hero h1 { font-size: clamp(42px, 10.5vw, 62px); margin: -3px 0 2px; }
+  .support41-product .product-hero>div>p:not(.product-kicker):not(.product-fine) { font-size: 18px; }
+  .support41-product .product-hero>.product-art { align-self: center; max-width: 460px; margin-top: 6px; }
+  .support41-product .product-hero>.evidence-status { margin-top: 8px; }
+  .support41-product .product-section { padding-block: 52px; }
+  .support41-product .product-intro { margin-bottom: 30px; gap: 20px; }
+  .support41-product .product-cta { padding-block: 52px; }
+  .support41-product .product-disclosure { margin-top: 28px; }
+  .support41-product .product-aside { margin-top: 28px; padding-block: 22px; }
+  .support41-product .evidence-status h2 { font-size: 32px; }
+  .support41-docs :is(.hero, .doc-hero) { padding-block: 42px 40px; }
+  .support41-docs :is(.hero h1, .doc-hero h1) { font-size: clamp(40px, 10.5vw, 60px); max-width: none; }
+  .support41-docs .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .support41-docs .onboarding-route { padding-top: 24px; }
+  .support41-docs .section { padding-block: 52px; }
+  .support41-docs .section-intro { margin-bottom: 30px; }
+  .support41-docs .path-grid { gap: 16px; }
+  .support41-docs .access-band { padding-block: 40px; gap: 24px; }
+  .support41-docs .access-band h2 { font-size: 34px; }
+  .support41-docs .access-band p { font-size: 17px; }
+  .support41-docs .docs-explore { padding-block: 52px; }
+  .support41-docs .doc-section+.doc-section { margin-top: 38px; padding-top: 36px; }
+  .support41-docs .doc-content { padding-block: 26px; }
+  .support41-scene .scene-shell { padding-top: 40px; padding-bottom: 52px; }
+  .support41-scene .scene-head { margin-bottom: 28px; }
+  .support41-scene .scene-head h1 { font-size: clamp(40px, 10vw, 58px); margin-block: 20px; }
+  .support41-scene .public-value { margin-top: 28px; }
+}
+@media (max-width: 600px) {
+  .primary-story41 .os-chapter.os-shell { padding-block: 54px 48px; }
+  .primary-story41 .os-chapter-head { margin-bottom: 38px; }
+  .primary-story41 .os-carry { margin-top: 30px; padding-top: 22px; }
+  .primary-story41 .os-deeper,
+  .primary-story41 .os-next { padding-block: 52px; }
+  .primary-technology41 .t37-band>.product-section { padding-block: 54px; }
+}
+@media (max-width: 359px) {
+  .support41-product .product-hero h1,
+  .support41-docs :is(.hero h1, .doc-hero h1) { font-size: 39px; }
+  .support41-scene .scene-head h1 { font-size: 38px; }
+}
+@media (max-width: 360px) {
+  /* The full next-section name remains in the link's accessible label. */
+  .reading-nav .reading-nav-next-prefix { display: none; }
+  .reading-nav .reading-nav-next { flex: 0 1 auto; max-width: 38%; }
+  .reading-nav .reading-nav-next-label { max-width: none; }
+  .reading-nav .reading-nav-next-arrow { flex-shrink: 0; }
+  .reading-nav .reading-nav-choice { flex: 1 1 0; min-width: 0; }
+}
