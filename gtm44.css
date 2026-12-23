@@ -1,0 +1,53 @@
+/* Homepage buyer context and the first project: quiet, readable, no new panels. */
+.homepage-reader.design41 .g44-audience {
+  max-width: 42ch;
+  margin: 0 0 15px;
+  color: #efb394;
+  font: 500 14px/1.55 var(--sans);
+  letter-spacing: .005em;
+}
+.homepage-reader.design41 #proof .g44-first-project {
+  width: min(100%, 780px);
+  margin: 38px auto 36px;
+  text-align: left;
+  font-family: var(--sans);
+}
+.homepage-reader.design41 #proof .g44-first-project > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 22px;
+  padding: 20px 0;
+  border-top: 1px solid #76584a;
+}
+.homepage-reader.design41 #proof .g44-first-project > div:last-child { border-bottom: 1px solid #76584a; }
+.homepage-reader.design41 #proof .g44-first-project dt {
+  margin: 0;
+  padding-top: 3px;
+  color: #ffc4a6;
+  font: 600 15px/1.6 var(--sans);
+}
+.homepage-reader.design41 #proof .g44-first-project dd {
+  max-width: 49ch;
+  margin: 0;
+  color: #f0e6dd;
+  font: 400 18px/1.65 var(--sans);
+}
+@media (max-width: 640px) {
+  .homepage-reader.design41 .g44-audience { font-size: 14px; margin-bottom: 12px; }
+  .homepage-reader.design41 #proof .g44-first-project { margin-block: 30px; }
+  .homepage-reader.design41 #proof .g44-first-project > div { grid-template-columns: 1fr; gap: 5px; padding-block: 18px; }
+  .homepage-reader.design41 #proof .g44-first-project dt { padding-top: 0; }
+  .homepage-reader.design41 #proof .g44-first-project dd { font-size: 17px; line-height: 1.65; }
+}
+
+/* Make the vertical example transferable without adding another capability grid. */
+.homepage-reader.design41 .g44-transfer { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px 80px; margin-top:56px; padding-top:38px; border-top:1px solid #b9b8ab; color:#283026; }
+.homepage-reader.design41 .g44-transfer-label { color:#90492e; font:500 13px/1.5 var(--sans); margin:0 0 15px; }
+.homepage-reader.design41 .g44-transfer h3 { color:#283026; font:400 38px/1.12 var(--editorial-serif); letter-spacing:-.025em; margin:0 0 20px; }
+.homepage-reader.design41 .g44-transfer p:not(.g44-transfer-label) { font:16px/1.65 var(--sans); max-width:43ch; color:#535e4f; }
+.homepage-reader.design41 .g44-transfer dl { margin:0; }
+.homepage-reader.design41 .g44-transfer dl>div { padding:17px 0; border-bottom:1px solid #b9b8ab; }
+.homepage-reader.design41 .g44-transfer dl>div:first-child { padding-top:0; }
+.homepage-reader.design41 .g44-transfer dt { font:600 16px/1.5 var(--sans); margin:0 0 7px; }
+.homepage-reader.design41 .g44-transfer dd { font:16px/1.65 var(--sans); color:#535e4f; margin:0; }
+@media(max-width:640px) { .homepage-reader.design41 .g44-transfer { grid-template-columns:1fr; gap:28px; margin-top:38px; padding-top:30px; } .homepage-reader.design41 .g44-transfer h3 { font-size:32px; } }
