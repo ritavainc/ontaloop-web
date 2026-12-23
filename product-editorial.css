@@ -1,0 +1,327 @@
+/* Product pages share the homepage's editorial hierarchy.
+   Load after editorial.css. Interactive state colours remain component-owned. */
+body.product-page {
+  --editorial-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.product-page .product-shell { max-width: 1280px; padding-inline: 56px; }
+.product-page .product-hero { padding-top: 68px; padding-bottom: 64px; gap: 54px; align-items: start; }
+.product-page .product-hero>div { min-width: 0; }
+.product-page h1 {
+  font: 560 clamp(48px, 4.7vw, 68px)/1.06 var(--sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.product-page h2 {
+  font: 500 clamp(36px, 4vw, 54px)/1.1 var(--sans);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.product-page h1 em, .product-page h2 em,
+.product-page.validation-page .product-cta h2 em {
+  font-family: var(--editorial-serif);
+  font-size: 1.08em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -.035em;
+  color: inherit;
+}
+.product-page .product-hero h1 em { color: #ff946d; }
+.product-page .product-kicker,
+.product-page .product-number {
+  font: 500 14px/1.5 var(--sans);
+  letter-spacing: .025em;
+}
+.product-page .product-kicker { margin-bottom: 24px !important; }
+.product-page .product-hero>div>p:not(.product-kicker),
+.product-page .product-intro>p,
+.product-page .product-section>p:not(.product-kicker):not(.product-fine),
+.product-page .product-split>div>p:not(.product-kicker):not(.product-fine),
+.product-page .product-cta p:not(.product-kicker) {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+.product-page .product-hero>div>p:not(.product-kicker) { max-width: 540px; }
+.product-page .product-intro { gap: 60px; margin-bottom: 46px; align-items: start; }
+.product-page .product-intro>p { padding-top: 4px; }
+.product-page .product-section { padding-block: 96px; }
+.product-page .product-item h3 { font-size: 24px; line-height: 1.25; font-weight: 550; margin-bottom: 15px; }
+.product-page .product-item p,
+.product-page .product-list li,
+.product-page .product-semantic p,
+.product-page .product-disclosure p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.product-page .product-item small { display: block; margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--brand-muted); }
+.product-page .product-three, .product-page .product-four { gap: 36px; }
+.product-page .product-three>*, .product-page .product-four>* { min-width: 0; }
+.product-page .product-aside { display: grid; grid-template-columns: minmax(160px,.55fr) minmax(0,1.45fr); gap: 36px; }
+.product-page .product-aside>span { font: 500 13px/1.6 var(--sans); letter-spacing: .025em; }
+.product-page .product-aside p { font-size: 16px; line-height: 1.7; max-width: 66ch; }
+.product-page .product-aside a { text-underline-offset: 4px; }
+.product-page .product-cycle h3 { font-size: 19px; line-height: 1.3; }
+.product-page .product-cycle p { font-size: 15px; line-height: 1.65; max-width: 25ch; }
+.product-page .product-semantic { align-items: start; }
+.product-page .product-semantic h3 { font: 400 32px/1.15 var(--editorial-serif); letter-spacing: -.025em; }
+.product-page .product-semantic p+p { margin-top: 18px; }
+.product-page .product-semantic small { font-size: 14px; line-height: 1.6; }
+.product-page .product-fine,
+.product-page.validation-page .product-hero>div>.product-fine { font-size: 14px !important; line-height: 1.65; }
+.product-page .product-callout { font-size: 17px; line-height: 1.65; }
+.product-page .product-record>div { grid-template-columns: 115px minmax(0,1fr); font-size: 15px; line-height: 1.6; }
+.product-page .product-record dd { overflow-wrap: anywhere; }
+.product-page .product-artifact { padding: 32px; border-radius: 5px; }
+.product-page .product-artifact h3 { font-size: 29px; line-height: 1.2; }
+.product-page .product-table { font-size: 15px; line-height: 1.6; }
+.product-page .product-table thead th { font: 500 13px/1.6 var(--sans); letter-spacing: .025em; }
+.product-page .product-disclosure summary { font-size: 18px; line-height: 1.5; min-height: 44px; display: list-item; }
+
+/* One clear action hierarchy: filled action, outlined control, quiet text link. */
+.product-page .product-actions { gap: 18px 28px; }
+.product-page .product-button {
+  background: #ff6b3d;
+  color: #211109 !important;
+  border: 1px solid #ff6b3d;
+  border-radius: 5px;
+  padding: 14px 22px;
+  min-height: 52px;
+  font: 600 16px/1.4 var(--sans);
+  gap: 22px;
+  text-decoration: none;
+  transition: background-color .18s, border-color .18s;
+}
+.product-page .product-button:hover { background: #ff875e; border-color: #ff875e; }
+.product-page .product-link,
+.product-page .product-item .product-link,
+.product-page .builder-result .product-link {
+  min-height: 44px;
+  font: 500 16px/1.5 var(--sans);
+  border-bottom-color: transparent;
+  text-decoration: none;
+}
+.product-page .product-link:hover { text-decoration: underline; text-underline-offset: 6px; }
+.product-page .product-motion-control,
+.product-page .product-replay-controls button:not(.product-button) {
+  font: 500 14px/1.45 var(--sans) !important;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #59616a;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--brand-text);
+}
+.product-page .product-motion-control:hover,
+.product-page .product-replay-controls button:not(.product-button):hover { border-color: var(--brand-ember-hi); }
+.product-page :where(a,button,summary):focus-visible { outline: 2px solid var(--brand-ember-hi); outline-offset: 4px; }
+.product-page .product-art figcaption { font: 13px/1.6 var(--sans); letter-spacing: .025em; }
+.product-page .product-subnav { gap: 10px 26px; padding-block: 12px; }
+.product-page .product-subnav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.5; }
+
+/* These full-width bands contain explanations, not interactive state panels. */
+.product-page .product-band:has(> #build),
+.product-page .product-band:has(> #sources),
+.product-page .product-band:has(> #shows),
+.product-page .product-band:has(> #comparison) {
+  --brand-text: #242621;
+  --brand-muted: #53574e;
+  --brand-dim: #62675d;
+  --brand-line: #c3c7ba;
+  --brand-ember: #a53d1f;
+  --brand-ember-hi: #a53d1f;
+  --brand-ember-pale: #873e25;
+  --ink: #242621;
+  --text: #242621;
+  --muted: #53574e;
+  --line: #c3c7ba;
+  background: #e2e4dc;
+  color: var(--brand-text);
+  color-scheme: light;
+  border-color: #c3c7ba;
+  position: relative;
+  isolation: isolate;
+}
+.product-page .product-band:has(> #sources),
+.product-page .product-band:has(> #comparison) { background: #eeeae1; }
+.product-page .product-band:has(> #build)::before,
+.product-page .product-band:has(> #comparison)::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(440px,45%);
+  height: 360px;
+  background: url('loop-field.svg') right top/contain no-repeat;
+  opacity: .18;
+  z-index: -1;
+  pointer-events: none;
+}
+.product-page.validation-page .product-band { background: #191d20; }
+.product-page .product-shell:has(> .product-cta) {
+  max-width: none;
+  padding: 0;
+  background: #2e201a;
+  position: relative;
+  isolation: isolate;
+}
+.product-page .product-shell:has(> .product-cta)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('loop-field.svg') right center/620px no-repeat;
+  opacity: .2;
+  z-index: -1;
+  pointer-events: none;
+}
+.product-page .product-cta { width: min(calc(100% - 112px),1168px); margin-inline: auto; padding-block: 82px; border: 0; }
+.product-page .product-cta h2 { font-size: clamp(38px,4vw,54px); }
+.product-page .product-cta p:not(.product-kicker) { color: #d3c4bb; }
+.product-page .product-cta h2 em { color: #f2c4ab; }
+
+/* Builder, replay and knowledge captions remain functional, but readable. */
+.product-page .builder-scope,
+.product-page .builder-eyebrow,
+.product-page .builder-path,
+.product-page .product-replay-role,
+.product-page .product-replay-evidence dt,
+.product-page .product-replay-count { font-size: 14px; line-height: 1.6; letter-spacing: .015em; }
+.product-page .builder-tabs button { font-size: 15px; min-height: 46px; }
+.product-page .builder-request>p,
+.product-page .builder-result ul { font-size: 17px; line-height: 1.65; }
+.product-page .builder-request blockquote { font-size: 20px; line-height: 1.5; }
+.product-page .builder-handoff,
+.product-page .builder-loop-note { font-size: 16px; line-height: 1.7; }
+.product-page .product-replay-track button { font-size: 15px; line-height: 1.45; min-height: 46px; }
+.product-page .product-replay-stage>div>p,
+.product-page .product-replay-evidence dd { font-size: 17px; line-height: 1.65; }
+.product-page .product-replay-message { font-size: 14px !important; line-height: 1.6; }
+.product-page .cf-source p { font-size: 14px; line-height: 1.6; }
+.product-page .cf-copy p,
+.product-page .cf-example p,
+.product-page .knowledge-loop .kl-copy p { font-size: 17px; line-height: 1.65; }
+.product-page .cf-boundary,
+.product-page .cf-example [data-cf-fact-evidence],
+.product-page .cf-example .cf-fact-state,
+.product-page .knowledge-loop .kl-eyebrow { font-size: 14px; line-height: 1.6; }
+.product-page .cf-steps button,
+.product-page .knowledge-loop .kl-steps button { width: 44px; height: 44px; font-size: 14px; }
+.product-page .cf-play-controls button,
+.product-page .knowledge-loop .kl-play { min-height: 44px; font-size: 14px; }
+.product-page .knowledge-loop .kl-controls { flex-wrap: wrap; }
+
+/* Validation keeps the existing success / failure / unknown colour semantics. */
+.product-page .validation-label { font: 13px/1.6 var(--sans); letter-spacing: .025em; }
+.product-page .validation-variants button { font-size: 17px; line-height: 1.45; min-height: 52px; }
+.product-page .validation-variants button>span,
+.product-page .validation-variants button small { font-size: 14px; line-height: 1.5; }
+.product-page .validation-context>p:not(.product-kicker),
+.product-page .validation-result p { font-size: 17px; line-height: 1.65; }
+.product-page .validation-source strong,
+.product-page .validation-check strong { font-size: 16px; line-height: 1.45; }
+.product-page .validation-source p,
+.product-page .validation-rule>div,
+.product-page .validation-check>div>span { font-size: 15px; line-height: 1.65; }
+.product-page .validation-context-button { font-size: 15px !important; min-height: 48px; }
+.product-page .validation-context-note,
+.product-page .validation-boundary,
+.product-page .validation-story-note { font: 14px/1.65 var(--sans) !important; }
+.product-page .validation-findings-title .product-kicker,
+.product-page .validation-findings-title>span,
+.product-page .validation-check-state { font-size: 13px; line-height: 1.6; }
+.product-page .validation-check-state { max-width: 120px; white-space: normal; }
+.product-page .validation-rule dd { min-width: 0; overflow-wrap: anywhere; }
+
+.product-page .evidence-status h2 { font-size: clamp(28px,3vw,38px); }
+.product-page .evidence-status p,
+.product-page .evidence-measures p,
+.product-page .evidence-arms p,
+.product-page .evidence-protocol p { font-size: 17px; line-height: 1.7; max-width: 66ch; }
+.product-page .evidence-measures h3,
+.product-page .evidence-arms h3,
+.product-page .evidence-protocol h3 { font-size: 23px; line-height: 1.3; }
+.product-page .evidence-current .product-number { font-size: 14px; }
+.product-page .evidence-arms li>span,
+.product-page .evidence-protocol li::before { font: 500 14px/1.6 var(--sans); }
+
+@media (max-width: 1050px) {
+  .product-page .product-shell { padding-inline: 36px; }
+  .product-page .product-hero { gap: 36px; }
+  .product-page .product-intro { gap: 36px; }
+  .product-page .product-aside { grid-template-columns: 1fr; gap: 12px; }
+  .product-page .product-aside p { margin-top: 0; }
+  .product-page .product-cta { width: calc(100% - 72px); }
+  .product-page .validation-workspace { grid-template-columns: 1fr 1.2fr; gap: 30px; }
+}
+@media (min-width: 961px) {
+  .product-page .cf-sources { height: auto; grid-template-rows: repeat(3,minmax(108px,auto)); }
+}
+@media (max-width: 760px) {
+  body.product-page { font-size: 17px; }
+  .product-page .product-shell { padding-inline: 24px; }
+  .product-page .product-hero { grid-template-columns: 1fr; padding-top: 38px; padding-bottom: 44px; gap: 34px; }
+  .product-page .product-hero h1 { font-size: clamp(42px,7.5vw,58px); line-height: 1.07; }
+  .product-page h2 { font-size: 36px; line-height: 1.12; }
+  .product-page .product-kicker { font-size: 13px; margin-bottom: 21px !important; }
+  .product-page .product-hero>div>p:not(.product-kicker),
+  .product-page .product-intro>p,
+  .product-page .product-section>p:not(.product-kicker):not(.product-fine),
+  .product-page .product-split>div>p:not(.product-kicker):not(.product-fine),
+  .product-page .product-cta p:not(.product-kicker) { font-size: 17px; }
+  .product-page .product-section { padding-block: 62px; }
+  .product-page .product-intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; }
+  .product-page .product-intro>p { padding-top: 0; }
+  .product-page .product-item h3 { font-size: 23px; }
+  .product-page .product-three, .product-page .product-four { gap: 30px; }
+  .product-page .product-subnav { gap: 6px 24px; padding-block: 10px; }
+  .product-page .product-subnav a { font-size: 15px; }
+  .product-page .product-cycle p { font-size: 17px; max-width: 100%; }
+  .product-page .product-artifact { padding: 24px; }
+  .product-page .product-record>div { grid-template-columns: 90px minmax(0,1fr); gap: 16px; }
+  .product-page .product-semantic h3 { font-size: 29px; }
+  .product-page .product-disclosure summary { font-size: 17px; }
+  .product-page .product-cta { width: calc(100% - 48px); padding-block: 62px; }
+  .product-page .product-cta h2 { font-size: 38px; }
+  .product-page .builder-request blockquote { font-size: 19px; }
+  .product-page .product-replay-stage { gap: 30px; }
+  .product-page .product-replay-track { gap: 8px; }
+  .product-page .product-replay-track button { font-size: 14px; padding: 10px 12px; }
+  .product-page .product-replay-controls { gap: 12px 18px; }
+  .product-page .product-replay-count { margin-left: 0; }
+  .product-page .knowledge-loop .kl-controls { gap: 12px; }
+  .product-page .knowledge-loop .kl-play { margin-left: auto; }
+  .product-page .validation-workspace { grid-template-columns: 1fr; }
+  .product-page .validation-variants { grid-template-columns: 1fr; gap: 0; }
+  .product-page .validation-variants button { padding: 16px 12px; border-bottom: 1px solid var(--brand-line); border-left: 2px solid transparent; }
+  .product-page .validation-variants button[aria-pressed="true"] { border-left-color: var(--brand-ember); border-bottom-color: var(--brand-line); }
+  .product-page .validation-variants button>span { display: inline-block; margin: 0 9px 0 0; }
+  .product-page .validation-variants button small { max-width: none; margin-top: 6px; }
+  .product-page .validation-check { gap: 18px; }
+  .product-page .validation-rule>div { grid-template-columns: 92px minmax(0,1fr); gap: 14px; }
+  .product-page .validation-check-state { max-width: 90px; }
+  .product-page .validation-label { flex-wrap: wrap; gap: 8px 20px; }
+  .product-page .validation-label span:last-child { text-align: left; max-width: none; }
+  .product-page .evidence-measures, .product-page .evidence-protocol, .product-page .evidence-current { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .product-page .product-four { grid-template-columns: 1fr; }
+  .product-page .product-record>div { grid-template-columns: 1fr; gap: 4px; }
+  .product-page .product-record dt { font-size: 14px; }
+  .product-page .validation-check { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .product-page .validation-check-state { text-align: left; max-width: none; }
+  .product-page .cf-source h3 { font-size: 14px; line-height: 1.4; }
+  .product-page .cf-source p { font-size: 13px; line-height: 1.55; }
+}
+@media (max-width: 359px) {
+  .product-page .product-shell { padding-inline: 20px; }
+  .product-page .product-hero h1 { font-size: 39px; }
+  .product-page h2, .product-page .product-cta h2 { font-size: 32px; }
+  .product-page .product-cta { width: calc(100% - 40px); }
+  .product-page .product-actions { gap: 12px 22px; }
+  .product-page .product-artifact { padding: 20px; }
+  .product-page .validation-rule>div { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-page .product-button { transition: none; }
+}
