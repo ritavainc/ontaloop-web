@@ -39,7 +39,7 @@
     if (!hasCommitment) {
       state = 'unknown'; title = 'More knowledge is needed.';
       body = 'The pricing values are visible. Their effect on commitments cannot be accepted from the current context.';
-      note = 'Add the commitment context to turn missing business knowledge into explicit acceptance checks.';
+      note = 'Add the commitment terms so the checks can compare each proposed floor with the agreed price.';
     } else if (selected === 'blanket') {
       state = 'fail'; title = 'The proposal conflicts with the commitments.';
       body = 'The illustrated protected-deal cases fail. Revise the proposal or obtain an explicit, valid change to the intended terms; do not silently override them.';

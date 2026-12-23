@@ -3,16 +3,16 @@
   'use strict';
   const stories = {
     outer: [
-      ['A goal gives the work a direction.', 'Agree the business objective, constraints and acceptance criteria. Keep them visible as the approach evolves.'],
-      ['Knowledge changes the plan.', 'Connect source records, code and expert explanations. Review what applies before shaping the next piece of work.'],
-      ['The inner loop makes it real.', 'Research, build, test and operate the software, data, models or workflows the objective needs.'],
-      ['Evidence reconnects delivery to the goal.', 'Evaluate behavior and business results against the agreed criteria. Track correctness, effort, time and cost together.'],
-      ['Reviewed learning shapes the next cycle.', 'Keep the objective in view. Curate accepted learning, revise the plan and carry its evidence into the next build.']
+      ['Define the goal and checks.', 'Agree the business objective, constraints and acceptance criteria. Record changes as the approach develops.'],
+      ['Knowledge changes the plan.', 'Connect source records, code and expert explanations. Review what applies before planning the next task.'],
+      ['Build and test the required changes.', 'Research, build, test and operate the software, data, models or workflows the objective needs.'],
+      ['Compare results with the goal.', 'Evaluate behavior and business results against the agreed criteria. Track correctness, effort, time and cost together.'],
+      ['Review lessons before the next task.', 'Review proposed lessons, update accepted knowledge and revise the plan. Link the supporting evidence to the next build.']
     ],
     ontology: [
-      ['Make the business knowable.', 'Teach Ontaloop brings expert explanations into curation alongside code, documents and data. Source material still needs review.'],
+      ['Record how the business works.', 'Teach Ontaloop brings expert explanations into curation alongside code, documents and data. Source material still needs review.'],
       ['Give facts a shared meaning.', 'TBox defines concepts, relationships and constraints. ABox holds sourced assertions. Inference produces a candidate to check, not automatic truth.'],
-      ['Retrieve what this work needs.', 'Select applicable, curated knowledge for the goal and situation. Surface source, version and uncertainty with the context.'],
+      ['Retrieve what this work needs.', 'Select applicable, curated knowledge for the goal and situation. Include the source, version and uncertainty with the context.'],
       ['Bind approved knowledge to execution.', 'Bind the applicable knowledge version, constraints and approvals to the workflow. Check adherence as the work runs.'],
       ['Return evidence to curation.', 'Link actions and results to the evidence ledger. Review lessons before accepting them into knowledge. This does not automatically approve actions or retrain models.']
     ]
@@ -25,13 +25,13 @@
     const thread='M98 318 C245 295 348 339 501 318 S753 295 904 318';
     const mobile='M200 46 C32 46 28 173 200 224 C372 275 366 400 200 400 C36 400 32 275 200 224 C368 173 367 46 200 46';
     return svg(`${trail(loop)}<path class="kl-echo" d="M96 166 C98 15 337 11 501 164 C666 314 905 310 906 161 C903 12 661 18 500 164 C330 311 91 314 96 166"/>
-      <g class="kl-objective"><text x="500" y="17" text-anchor="middle" class="kl-kicker">ONE BUSINESS OBJECTIVE</text><text x="500" y="42" text-anchor="middle">The destination stays in view.</text></g>
+      <g class="kl-objective"><text x="500" y="17" text-anchor="middle" class="kl-kicker">BUSINESS OBJECTIVES</text><text x="500" y="42" text-anchor="middle">Track the goals and measures.</text></g>
       <g class="kl-node" data-kl-node="1"><text class="kl-big" x="256" y="150" text-anchor="middle">Know the business.</text><text class="kl-small" x="256" y="178" text-anchor="middle">Curated knowledge → evolving plan</text></g>
       <g class="kl-node" data-kl-node="2"><ellipse class="kl-inner" cx="746" cy="160" rx="112" ry="65" transform="rotate(-8 746 160)"/><text class="kl-big" x="746" y="151" text-anchor="middle">Make it work.</text><text class="kl-small" x="746" y="179" text-anchor="middle">Research · build · test · operate</text></g>
       ${dot(116,80,1,'Understand')}${dot(884,80,2,'Build')}${dot(500,164,0,'Adapt the plan')}${dot(836,259,3,'Evaluate')}${dot(165,259,4,'Curate learning')}
       ${trail(thread,'kl-evidence')}<text x="500" y="345" text-anchor="middle" class="kl-small">EVIDENCE LEDGER · Sources, decisions, execution and results</text>`)
       + svg(`${trail(mobile)}<path class="kl-echo" d="M200 38 C23 40 20 177 200 224 C378 275 375 405 200 409 C23 402 22 273 200 224 C380 176 375 39 200 38"/>
-      <text class="kl-kicker" x="200" y="19" text-anchor="middle">ONE BUSINESS OBJECTIVE</text>
+      <text class="kl-kicker" x="200" y="19" text-anchor="middle">BUSINESS OBJECTIVES</text>
       <g class="kl-node" data-kl-node="1"><text class="kl-big" x="200" y="104" text-anchor="middle">Know the business.</text><text class="kl-small" x="200" y="130" text-anchor="middle">Knowledge → plan</text></g>
       <g class="kl-node" data-kl-node="0"><circle class="kl-halo" cx="200" cy="224" r="16"/><circle class="kl-dot" cx="200" cy="224" r="4"/><text class="kl-small" x="200" y="204" text-anchor="middle">The plan adapts</text></g>
       <g class="kl-node" data-kl-node="2"><ellipse class="kl-inner" cx="200" cy="317" rx="112" ry="58" transform="rotate(-7 200 317)"/><text class="kl-big" x="200" y="310" text-anchor="middle">Make it work.</text><text class="kl-small" x="200" y="337" text-anchor="middle">Research · build · test · operate</text></g>
@@ -65,7 +65,7 @@
     let phase=0, playing=!media.matches, visible=!('IntersectionObserver' in window), suspended=false, timer=0, destroyed=false;
     mount.classList.add('knowledge-loop',`kl-mode-${mode}`);
     mount.setAttribute('data-kl-ready','');
-    mount.innerHTML=`<div class="kl-landscape" role="img" aria-label="${mode==='outer'?'A fixed business goal guides two connected loops: business knowledge and planning, and engineering execution. Evaluation and reviewed learning change the next cycle. An evidence ledger links the work.':'An ontology connects concepts, relations and constraints with sourced facts. Curated knowledge is retrieved, bound to execution and checked against evidence. Reviewed learning returns to curation.'}">${mode==='outer'?outerArt():ontologyArt()}</div>
+    mount.innerHTML=`<div class="kl-landscape" role="img" aria-label="${mode==='outer'?'Business objectives guide two connected loops: business knowledge and planning, and engineering execution. Evaluation and reviewed learning change the next cycle. An evidence ledger links the work.':'An ontology connects concepts, relations and constraints with sourced facts. Curated knowledge is retrieved, bound to execution and checked against evidence. Reviewed learning returns to curation.'}">${mode==='outer'?outerArt():ontologyArt()}</div>
       <div class="kl-story"><div class="kl-copy"><span class="kl-eyebrow" data-kl-counter></span><h3 data-kl-title></h3><p data-kl-description></p></div><div class="kl-controls"><div class="kl-steps" role="group" aria-label="Explore ${mode==='outer'?'the outcome loops':'the knowledge lifecycle'}">${phases.map((p,i)=>`<button type="button" data-kl-step="${i}" aria-label="${p[0]}" aria-pressed="${i===0}"><span>${i+1}</span></button>`).join('')}</div><button class="kl-play" type="button" data-kl-play><span class="kl-play-mark" aria-hidden="true"></span><span data-kl-play-label></span></button></div></div><p class="kl-sr-only" data-kl-status role="status" aria-live="polite"></p>`;
     const $=s=>mount.querySelector(s), steps=Array.from(mount.querySelectorAll('[data-kl-step]'));
     const running=()=>playing && visible && !document.hidden && !suspended && !destroyed;
@@ -79,7 +79,7 @@
     }
     function render(announce=false) {
       mount.setAttribute('data-kl-phase',String(phase));
-      $('[data-kl-counter]').textContent=`${mode==='outer'?'CONNECTED LOOPS':'LIVING KNOWLEDGE'} · 0${phase+1} / 05`;
+      $('[data-kl-counter]').textContent=`${mode==='outer'?'CONNECTED LOOPS':'KNOWLEDGE REVIEW'} · 0${phase+1} / 05`;
       $('[data-kl-title]').textContent=phases[phase][0];
       $('[data-kl-description]').textContent=phases[phase][1];
       steps.forEach((node,i)=>node.setAttribute('aria-pressed',String(i===phase)));

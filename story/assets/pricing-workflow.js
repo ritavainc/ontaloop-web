@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const cycles = Object.freeze({
-    investigate: {active:['data'], branches:[], signal:'M165 66C60 90 55 290 500 330', status:'Investigate: conflicting records send the work through data preparation and knowledge review. The baseline and agreed objectives shape which pricing approach is worth comparing.'},
+    investigate: {active:['data'], branches:[], signal:'M165 66C60 90 55 290 500 330', status:'Investigate: conflicting records send the work through data preparation and knowledge review. Use the baseline and agreed objectives to choose which pricing approaches to compare.'},
     recommend: {active:['data','recommend'], branches:['model'], signal:'M165 66C260 15 400 15 500 66C605 130 610 250 500 330', status:'Recommend: compare candidate rules with the baseline. If the evidence justifies a model, add feature preparation, training, evaluation and inference work to the plan. A proposed price still needs a bounded test.'},
     build: {active:['data','deliver'], branches:['repair','experiment'], signal:'M835 66C735 120 400 15 165 66C30 100 50 300 500 330', status:'Build and repair: a failed buyer-mapping check sends the work back through data and exception code. Factory also builds the experiment controls and observability the pilot will need.'},
     pilot: {active:['deliver'], branches:['experiment'], signal:'M500 66C605 130 735 120 835 66C995 150 989 334 500 330', status:'Experiment: build and validate stable assignment, exposure logging and outcome analytics before testing within approved exposure. Invalid measurement returns the work for repair before anyone interprets the result.'},

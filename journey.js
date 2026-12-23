@@ -32,7 +32,7 @@
       ]
     ],
     "note": "A floor is a minimum price. Sources and expert explanations need review.",
-    "next": "Shape a first approach from the reviewed business context.",
+    "next": "Plan the first approach using the reviewed facts and rules.",
     "knowledge": 0
   },
   {
@@ -320,7 +320,7 @@
     "stage": 1,
     "round": 3,
     "work": 1,
-    "title": "Let operating evidence reshape the plan.",
+    "title": "Update the plan using operating results.",
     "tag": "OUTER LOOP · LEARN + REPLAN",
     "status": "Plan 03",
     "heading": "Bring the evidence to the decision.",
@@ -452,10 +452,10 @@
     <div class="journey-objective"><div><span class="journey-micro-label">ONE OBJECTIVE. SUCCESSIVE ROUNDS OF WORK.</span><p data-journey-objective>${objective}</p></div><span class="journey-round" data-journey-round>ROUND 01</span></div>
     <div class="journey-playback"><div class="journey-playback-buttons"><button type="button" class="journey-player-back" data-journey-back aria-label="Previous story beat" aria-disabled="true">${backIcon}</button><button type="button" class="journey-player-play" data-journey-play>${icon(playIcon)}<span>Play story</span></button><button type="button" class="journey-player-next" data-journey-next aria-label="Next story beat">${arrow}</button></div><div class="journey-story-progress"><div class="journey-progress-track" role="progressbar" aria-label="Illustrated story position" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" data-journey-progress><span data-journey-progress-fill></span></div><span data-journey-position>01 / 15</span></div><button type="button" class="journey-player-replay" data-journey-replay aria-label="Reset the illustrated story to the beginning">${icon('<path d="M5 8h9a6 6 0 1 1-6 6M5 3v5h5"/>')}<span>Replay</span></button></div>
     <div class="journey-review-strip"><p data-journey-gate-status>Play the story, step through it or explore a milestone.</p><button type="button" class="journey-review-continue" data-journey-continue hidden>Continue illustrated review ${arrow}</button></div>
-    <p class="journey-suite"><span><b>Builder</b> <span data-journey-builder>shapes the objective</span></span><span><b>Layer</b> <span data-journey-layer>curates the context</span></span><span><b>Factory</b> <span data-journey-factory>turns the plan into work</span></span></p>
+    <p class="journey-suite"><span><b>Builder</b> <span data-journey-builder>defines the objective</span></span><span><b>Layer</b> <span data-journey-layer>curates the context</span></span><span><b>Factory</b> <span data-journey-factory>turns the plan into work</span></span></p>
     <div class="journey-feedback"><div class="journey-feedback-heading"><span>OUTER LOOP GUIDES · INNER LOOP BUILDS + TESTS</span><span data-journey-feedback-label>Start with the goal and its context</span></div><div class="journey-work-graph" role="img" aria-label="Knowledge informs a plan, then build, test and learn. Test findings and outcome reviews can return the work to planning."><svg viewBox="0 0 1000 114" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="journey-feedback-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="currentColor" stroke-width="1.3"/></marker></defs><path class="journey-main-path" d="M100 20H900"/><path class="journey-return-path journey-return-test" d="M700 48V67H300V48" marker-end="url(#journey-feedback-arrow)"/><path class="journey-return-path journey-return-outcome" d="M900 48V99H300V48" marker-end="url(#journey-feedback-arrow)"/></svg>${work.map((name,i)=>`<div class="journey-work-node" style="left:${10+i*20}%" data-journey-work="${i}"><i></i><span>${name}</span></div>`).join('')}<i class="journey-work-marker" data-journey-work-marker></i><span class="journey-return-label journey-return-label-test">TEST → KNOWLEDGE + PLAN</span><span class="journey-return-label journey-return-label-outcome">OUTCOME → KNOWLEDGE + PLAN</span></div></div>
     <div class="journey-panels"><div id="journey-story-panel" class="journey-panel" role="tabpanel" aria-labelledby="journey-tab-0" tabindex="0"><div class="journey-artifact" data-journey-artifact></div><aside class="journey-story"><p class="journey-eyebrow" data-journey-scene-label></p><h3 data-journey-title></h3><p class="journey-story-copy" data-journey-story-copy></p><div class="journey-next-decision"><span class="journey-micro-label">What happens next</span><p data-journey-next-copy></p></div><span class="journey-scenario-acceptance" data-journey-acceptance hidden>Goal met in this scenario · not a customer result</span></aside></div></div>
-    <div class="journey-knowledge"><div class="journey-knowledge-heading"><strong>Layer</strong><span>Context that carries forward</span></div><div class="journey-knowledge-chips" data-journey-knowledge></div></div>
+    <div class="journey-knowledge"><div class="journey-knowledge-heading"><strong>Layer</strong><span>Reviewed knowledge for the next task</span></div><div class="journey-knowledge-chips" data-journey-knowledge></div></div>
     <p class="journey-sr-only" role="status" aria-live="polite" aria-atomic="true" data-journey-announcement></p>`;
   const $ = selector => mount.querySelector(selector);
   const tabs = Array.from(mount.querySelectorAll('[data-journey-stage]'));
