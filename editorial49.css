@@ -94,7 +94,8 @@
   .e49-chapter-art { width: min(100%, 480px); margin-inline: auto; }
   .e49-art-window img { max-height: 260px; }
   .e49-chapter-art figcaption { padding: 22px; }
-  .support41-scene .e49-scene-conclusion { padding: 28px 24px; }
+  .support41-scene .e49-scene-conclusion { padding: 28px 24px 76px; }
+  .support41-scene .e49-scene-conclusion > .e49-trace { inset: auto 16px 12px auto; height: 48px; width: 45%; }
   .support41-product .product-disclosure[open] { padding-inline: 18px; }
 }
 @media (prefers-reduced-motion: reduce), print {
