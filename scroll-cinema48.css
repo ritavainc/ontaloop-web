@@ -1,0 +1,142 @@
+/* Scroll changes the framing and the drawn evidence path, never reading order,
+   business state, keyboard focus or the user's scroll position. */
+[data-scroll-scene] { --scene-progress: 1; }
+.s48-journey .o41-scene[id] { scroll-margin-top: calc(var(--reading-nav-header-height, 85px) + var(--reading-nav-height, 60px) + 24px); }
+.s48-stage { display: none; }
+.homepage-reader.design41 .o41-result-object li { display: block; }
+.homepage-reader.design41 .o41-why { padding-bottom: 0; }
+.homepage-reader.design41 .s48-open-frame.o44-outcome-art {
+  position: relative; isolation: isolate; width: 100%; max-width: none;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: clamp(24px, 5vw, 80px); margin: 80px 0 0;
+  padding: 60px max(64px, calc((100vw - 1280px) / 2));
+  min-height: 480px; background: transparent; overflow: clip;
+}
+.s48-open-frame::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--ol-paper, #f3f0e7);
+}
+.homepage-reader.design41 .s48-open-frame.o44-outcome-art img {
+  width: 100%; height: auto; max-height: none; animation: none;
+}
+.homepage-reader.design41 .s48-open-frame.o44-outcome-art h3 {
+  font-size: clamp(34px, 3.7vw, 54px); line-height: 1.05;
+}
+.s48-focus-art { position: relative; isolation: isolate; }
+
+/* Stable boxes prevent layout shift; only decorative surfaces and images move.
+   Progress is reversible and updates only in response to scroll/resize. */
+@media (prefers-reduced-motion: no-preference) {
+  .s48-open-frame[data-scroll-ready]:not([data-scroll-reduced])::before {
+    clip-path: inset(0 calc(10% * (1 - var(--scene-progress))));
+  }
+  .homepage-reader.design41 .s48-open-frame[data-scroll-ready]:not([data-scroll-reduced]) img {
+    transform: scale(calc(.86 + .14 * var(--scene-progress)));
+    transform-origin: center; animation: none;
+  }
+  .s48-focus-art[data-scroll-ready]:not([data-scroll-reduced]) > img {
+    animation: none !important;
+    transform: scale(calc(.88 + .12 * var(--scene-progress)));
+    clip-path: inset(0 calc(6% * (1 - var(--scene-progress))));
+  }
+  /* Keep the interview's words still while its paper opens around them. */
+  .t37-interview.s48-focus-art[data-scroll-ready]:not([data-scroll-reduced]) {
+    background: transparent; box-shadow: none;
+  }
+  .t37-interview.s48-focus-art[data-scroll-ready]:not([data-scroll-reduced])::before {
+    content: ''; position: absolute; z-index: -1; inset: -4px;
+    background: var(--ol-ivory, #fffaf0);
+    clip-path: inset(0 calc(7% * (1 - var(--scene-progress))));
+  }
+  .o41-scene-art[data-scroll-ready]:not([data-scroll-reduced]) .o41-art-lines > path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(.82 * (1 - var(--scene-progress)));
+  }
+}
+
+/* Desktop: one continuous drawing stays alongside three complete passages.
+   Short windows, mobile, no JS and reduced motion use the normal article flow. */
+@media (min-width: 1001px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .homepage-reader.design41 .s48-journey[data-scroll-ready]:not([data-scroll-reduced]) {
+    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 6vw, 100px); position: relative; align-items: start;
+  }
+  .s48-journey[data-scroll-ready]:not([data-scroll-reduced]) .s48-stage {
+    display: block; position: sticky; align-self: start;
+    top: calc(var(--reading-nav-header-height, 85px) + var(--reading-nav-height, 60px) + 22px);
+    height: min(590px, calc(100svh - 190px)); min-height: 510px;
+    color: var(--ol-light-ink); background: var(--ol-ivory);
+    border: 1px solid #b7bea9; border-radius: 48% 48% 12px 12px / 25% 25% 12px 12px;
+    isolation: isolate; overflow: clip;
+  }
+  .homepage-reader.design41 .s48-journey[data-scroll-ready]:not([data-scroll-reduced]) .o41-scene {
+    display: flex; align-items: center; position: relative;
+    min-height: max(590px, 72svh); padding: 64px 0;
+    border-color: #b6bfac; scroll-margin-top: 180px;
+  }
+  .s48-journey[data-scroll-ready]:not([data-scroll-reduced]) .s48-story-copies .o41-scene-art {
+    position: absolute; width: 1px !important; height: 1px !important;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .homepage-reader.design41 .s48-journey .o41-scene-copy { max-width: 440px; }
+  .homepage-reader.design41 .s48-journey .o41-scene-copy h3 { font-size: clamp(34px, 3.1vw, 46px); }
+  .s48-stage-heading {
+    position: absolute; top: 42px; left: 16%; right: 16%;
+    display: flex; justify-content: space-between; gap: 8px;
+    color: var(--ol-copper); font: 500 14px/1.4 var(--sans);
+  }
+  .s48-stage-mark { font-size: 24px; line-height: 1; }
+  .s48-stage-heading > span { background: var(--ol-ivory); padding-inline: 5px; position: relative; z-index: 1; }
+  .s48-orbit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .s48-orbit-base { stroke: #b5bea8; stroke-width: 1; }
+  .s48-orbit-ink { stroke: var(--ol-copper); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scene-progress)); }
+  .s48-orbit-point {
+    fill: var(--ol-copper); transform-origin: 300px 236px;
+    transform: rotate(calc(360deg * var(--scene-progress)));
+  }
+  .s48-stage-panels { position: absolute; inset: 98px 6% 92px; }
+  .s48-panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(22px) scale(.96); transition: opacity 280ms ease, transform 400ms ease, visibility 400ms; }
+  .s48-panel .o41-scene-art { width: 100% !important; max-width: none; height: 100% !important; }
+  .s48-panel .o41-art-lines { width: 100%; height: 100% !important; }
+  .s48-panel { --phase-progress: var(--scene-step-progress, 1); }
+  .s48-panel .o41-art-lines > path { stroke: #b7bea9; stroke-width: 1.2; }
+  .s48-panel .o41-art-lines > .s48-stage-ink { stroke: var(--ol-copper); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--phase-progress)); }
+  .s48-panel .o41-source-sheet { left: 3%; top: 8px; padding: 18px 20px; width: 195px; }
+  .s48-panel .o41-rule-object { right: 2%; bottom: 12px; padding: 20px; width: 270px; }
+  .s48-panel .o41-rule-object strong { font-size: 28px; }
+  .s48-panel .o41-source-sheet strong { font-size: 32px; }
+  .homepage-reader.design41 .s48-panel .o41-repair-art .o41-work-labels { top: 14px; left: 4%; right: 4%; font-size: 13px; }
+  .homepage-reader.design41 .s48-panel .o41-repair-art .o41-test-object { top: 100px; left: 7%; right: 7%; }
+  .s48-panel .o41-test-object strong { font-size: 26px; }
+  .homepage-reader.design41 .s48-panel .o41-result-art .o41-result-object { top: 25px; left: 10%; right: 10%; }
+  .s48-panel .o41-result-object strong { font-size: 27px; }
+  .s48-panel .o41-result-object li { font-size: 15px; }
+  .s48-panel .o41-owner-choice, .s48-panel .o41-loop-caption { font-size: 13px; }
+  .s48-journey[data-scroll-active-index="0"] .s48-panel-0,
+  .s48-journey[data-scroll-active-index="1"] .s48-panel-1,
+  .s48-journey[data-scroll-active-index="2"] .s48-panel-2 {
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .s48-stage-rail { position: absolute; left: 9%; right: 9%; bottom: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .s48-stage-rail span { padding-top: 12px; border-top: 2px solid #bac3b2; font: 500 12px/1.5 var(--sans); color: #5b6855; text-align: center; }
+  .s48-journey[data-scroll-active-index="0"] .s48-stage-rail span:nth-child(1),
+  .s48-journey[data-scroll-active-index="1"] .s48-stage-rail span:nth-child(2),
+  .s48-journey[data-scroll-active-index="2"] .s48-stage-rail span:nth-child(3) { color: var(--ol-copper); border-color: var(--ol-copper); }
+  .homepage-reader.design41 .s48-journey .s48-stage-foot { position: absolute; bottom: 19px; left: 8%; right: 8%; margin: 0; text-align: center; font: 400 13px/1.5 var(--sans); color: #54614e; }
+}
+@media (max-width: 800px) {
+  .homepage-reader.design41 .s48-open-frame.o44-outcome-art {
+    grid-template-columns: 1fr; min-height: 0; gap: 20px;
+    padding: 36px 32px 40px; margin-top: 48px;
+  }
+  .homepage-reader.design41 .s48-open-frame.o44-outcome-art figcaption { text-align: center; padding: 0; }
+  .homepage-reader.design41 .s48-open-frame.o44-outcome-art h3 { font-size: 38px; }
+  .homepage-reader.design41 .s48-open-frame.o44-outcome-art figcaption > p:last-child { margin-inline: auto; }
+  .s48-open-frame[data-scroll-ready]:not([data-scroll-reduced])::before { clip-path: inset(0 calc(22px * (1 - var(--scene-progress)))); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .s48-stage { display: none !important; }
+  .s48-open-frame::before, .s48-focus-art::before { clip-path: none !important; }
+  .s48-open-frame img, .s48-focus-art > img { transform: none !important; clip-path: none !important; animation: none !important; }
+  .o41-scene-art .o41-art-lines > path { stroke-dashoffset: 0 !important; }
+}
