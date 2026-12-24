@@ -23,17 +23,17 @@
   };
   const scenes = {
     knowledge: {
-      proposed: 'Before review: a proposed default change and a sourced exception still need an owner’s scope decision.',
-      reviewed: 'Illustrated owner decision: Travel’s agreement becomes a reviewed $12 rule, linked to the source and the scope where it applies.'
+      proposed: 'Before review: there’s an idea to raise the price and a promise to protect Travel. Someone has to decide how they fit together.',
+      reviewed: 'After review: the person responsible agrees. Travel’s $12 price is now a rule, saved with its proof and where it applies.'
     },
     scope: {
-      blanket: 'Initial proposal: a blanket $15 change reaches Travel too. The protected agreement conflicts with this plan; it must not execute.',
-      scoped: 'Knowledge applied: the plan separates eligible inventory from Travel’s protected $12 agreement.'
+      blanket: 'The first idea: raise every price to $15. That would break the promise to Travel, so it must not go ahead.',
+      scoped: 'With the promise: only the approved ads test $15. Travel stays at $12.'
     },
     repair: {
-      failed: 'Failed check: the missing mapping breaks the protected path. Work returns for investigation; release stays blocked.',
-      repair: 'Illustrated repair: the mapping reconnects the protected rule to the deal. The original failure stays in the ledger; retesting is still required.',
-      retested: 'Illustrated retest: the repaired path preserves $12 and the evidence is attached. Passing this check still requires an owner’s release decision.'
+      failed: 'The mistake: without the link, Travel’s floor would jump to $15. The release is blocked while the team finds out why.',
+      repair: 'The fix: the deal is linked to Travel again. The mistake stays on record, and the fix still has to pass the test.',
+      retested: 'The retest: Travel’s floor stays at $12, as promised. A person still decides whether to release the change.'
     }
   };
   root.querySelectorAll('[data-story-scene]').forEach(scene => {
