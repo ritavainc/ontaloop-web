@@ -14,7 +14,16 @@
     });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click',close));
     document.addEventListener('keydown',e => { if(e.key==='Escape'&&!nav.hidden){close();menu.focus();} });
-    matchMedia('(min-width:1001px)').addEventListener('change',e => { if(e.matches)close(); });
+    document.addEventListener('focusin', event => {
+      if (!nav.hidden && !nav.contains(event.target) && !menu.contains(event.target)) close();
+    });
+    matchMedia('(min-width:1001px)').addEventListener('change', event => {
+      if (!event.matches) return;
+      const active = document.activeElement;
+      const mobileFocused = nav.contains(active) || menu.contains(active);
+      close();
+      if (mobileFocused) header.querySelector('.ol-brand')?.focus({preventScroll: true});
+    });
   }
   const platform = header.querySelector('.ol-platform');
   platform.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { platform.open=false; }));

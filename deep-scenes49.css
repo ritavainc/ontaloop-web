@@ -1,0 +1,173 @@
+/* The deeper story uses the same editorial surfaces and original illustrations
+   as the introduction. Scroll draws decorative relationships; it never advances
+   a review decision, changes a tab, hides evidence or moves the reader. */
+.d49-chapter-art { margin: 0; min-width: 0; background: var(--ol-paper, #f3f0e7); color: var(--ol-light-ink, #263126); overflow: clip; }
+.d49-chapter-art > img { display: block; width: 100%; height: auto; object-fit: contain; }
+.d49-chapter-art > figcaption { padding: 10px 24px 22px; font: 500 14px/1.5 var(--sans); color: var(--ol-copper, #9b4427); text-align: center; }
+.primary-story41 .os-chapter-head.d49-art-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 70px; max-width: none; align-items: start; }
+.primary-story41 .d49-art-head > :not(figure) { grid-column: 1; }
+.primary-story41 .d49-art-head > p:not(.os-kicker,.p43-story-role) { max-width: 54ch; margin: 26px 0 0; font: 20px/1.65 var(--sans); color: var(--os-muted); }
+.primary-story41 .d49-art-head > figure { grid-column: 2; grid-row: 1 / span 5; align-self: center; border-radius: 42% 42% 0 0 / 30% 30% 0 0; border-bottom: 2px solid var(--ol-copper); }
+.primary-story41 #learn .d49-art-head > figure { border-radius: 0; background: var(--ol-ivory); }
+.d49-chapter-next { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--os-line); padding-top: 24px; margin-top: 42px; min-height: 68px; font: 500 16px/1.5 var(--sans); color: var(--os-ember); text-decoration: none; }
+.d49-chapter-next span { font: 400 30px/1 var(--sans); }
+.d49-chapter-next:hover { text-decoration: underline; text-underline-offset: 5px; }
+.d49-chapter-next:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+/* Open cycle records are a readable work paper, with a clear change of surface.
+   The six records and their controls remain the source of truth. */
+.primary-story41 .pw-depth > summary { padding-block: 25px; font-size: 20px; }
+.primary-story41 .d49-record-paper { position: relative; isolation: isolate; padding: 30px 38px 36px; margin-bottom: 24px; background: var(--ol-ivory); border-top: 3px solid var(--ol-copper); box-shadow: 0 14px 35px #2631260a; }
+.primary-story41 .d49-record-paper::before { content: ''; position: absolute; right: 0; top: 70px; width: 220px; height: 200px; z-index: -1; opacity: .075; background: url('assets/loop-field43.svg') center/contain no-repeat; pointer-events: none; }
+.primary-story41 .pw-detail-nav { border-bottom: 1px solid var(--ol-light-rule, #a5b09b); margin-bottom: 28px; }
+.primary-story41 .pw-detail-nav button { background: var(--ol-paper); border-color: var(--ol-light-rule, #a5b09b); }
+.primary-story41 .pw-cycle-record h4 { font: 400 clamp(28px, 3.2vw, 42px)/1.13 var(--editorial-serif); max-width: 28ch; margin: 10px 0 28px; }
+.primary-story41 .pw-cycle-record dl > div { grid-template-columns: minmax(130px, .32fr) minmax(0, 1fr); gap: 24px; padding-block: 22px; border-color: var(--ol-light-rule, #a5b09b); }
+.primary-story41 .pw-cycle-record dt { font-size: 15px; line-height: 1.5; color: var(--ol-copper); }
+.primary-story41 .pw-cycle-record dd { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+.primary-story41 .os-repair-notes[open] { padding: 0 28px 28px; background: #202b27; border-color: #7c8b7f; }
+.primary-story41 .os-repair-notes[open] > summary { padding-block: 24px; }
+.primary-story41 .os-repair-notes .os-repair-steps { gap: 28px; }
+
+/* Technology: keep the explanatory drawing beside the opening question rather
+   than adding another full screen above the mechanism. */
+.primary-technology41 .t37-band .product-intro.d49-tech-art-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); column-gap: 68px; max-width: none; align-items: start; }
+.primary-technology41 .d49-tech-art-head > div,
+.primary-technology41 .d49-tech-art-head > p { grid-column: 1; }
+.primary-technology41 .d49-tech-art-head > .d49-chapter-art { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.primary-technology41 .d49-tech-art-head > p { max-width: 54ch; }
+.primary-technology41 .d49-chapter-art > figcaption { padding-inline: 16px; }
+.primary-technology41 .d49-binding-draw { position: relative; isolation: isolate; }
+.primary-technology41 .d49-binding-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; fill: none; pointer-events: none; }
+.d49-binding-lines path { vector-effect: non-scaling-stroke; stroke-width: 1.4; stroke-linecap: round; }
+.d49-binding-lines .d49-line-base { stroke: var(--ol-light-rule, #a5b09b); }
+.d49-binding-lines .d49-line-ink { stroke: var(--ol-copper); stroke-width: 2; }
+.primary-technology41 .d49-binding-draw .t37-bound-rule::after { content: none; }
+.primary-technology41 .d49-binding-draw .t37-binding-uses { background: var(--ol-sage); }
+
+/* The knowledge-model disclosure is a three-chapter editorial document with
+   its own navigation, surfaces and diagrams, not unstyled appendix copy. */
+.primary-technology41 .t37-depth-shell { padding-block: 40px 70px; }
+.primary-technology41 .t37-model-detail > summary { padding-block: 28px; font: 400 clamp(26px, 3vw, 36px)/1.2 var(--editorial-serif); }
+.primary-technology41 .t37-model-detail[open] { border-bottom: 0; }
+.primary-technology41 .t37-depth-intro { padding: 0 0 30px; }
+.d49-depth-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 8px 18px; border-bottom: 1px solid var(--brand-line); }
+.d49-depth-nav a { display: inline-flex; align-items: center; min-height: 44px; font: 500 15px/1.5 var(--sans); color: var(--brand-ember-hi); text-decoration: none; }
+.d49-depth-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.primary-technology41 .t37-model-detail > .d49-model-chapter { --brand-text: var(--ol-light-ink); --brand-muted: var(--ol-light-muted, #4b5847); --brand-line: var(--ol-light-rule, #a5b09b); --brand-ember-hi: var(--ol-copper); --brand-ember: var(--ol-copper); --text: var(--ol-light-ink); --muted: var(--ol-light-muted, #4b5847); --ink: var(--ol-light-ink); --line: var(--ol-light-rule, #a5b09b); --orange: var(--ol-copper); position: relative; isolation: isolate; width: 100%; max-width: none; padding: 48px 42px; margin: 0 0 26px; background: var(--ol-paper); color: var(--ol-light-ink); color-scheme: light; border: 0; }
+.primary-technology41 .d49-model-chapter::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 100%; height: 3px; background: var(--ol-copper); transform-origin: left; }
+.primary-technology41 .t37-model-detail > #pipeline { background: var(--ol-sage); }
+.primary-technology41 .t37-model-detail > #matrix { background: var(--ol-copper-wash); }
+.primary-technology41 .d49-model-chapter .product-intro { display: block; margin-bottom: 32px; max-width: 850px; }
+.primary-technology41 .d49-model-chapter .product-intro > p { margin-top: 24px; max-width: 63ch; }
+.primary-technology41 .d49-model-chapter :is(h2,h3,h4,strong) { color: var(--ol-light-ink); }
+.primary-technology41 .d49-model-chapter h2 { font: 400 clamp(34px, 4vw, 52px)/1.1 var(--editorial-serif); letter-spacing: -.025em; }
+.primary-technology41 .d49-model-chapter h2 em { color: var(--ol-copper); }
+.primary-technology41 .d49-model-chapter :is(p,li,dd) { color: var(--ol-light-muted, #4b5847); }
+.primary-technology41 .d49-model-chapter .product-kicker,
+.primary-technology41 .d49-model-chapter .product-number { color: var(--ol-copper); }
+.primary-technology41 .d49-model-chapter .product-semantic { margin-top: 32px; gap: 28px; }
+.primary-technology41 .d49-model-chapter .product-semantic article { background: var(--ol-ivory); padding: 26px; border: 1px solid var(--ol-light-rule, #a5b09b); }
+.primary-technology41 .d49-model-chapter .product-semantic small { display: block; color: var(--ol-copper); }
+.primary-technology41 .d49-model-chapter .product-aside { margin-top: 32px; padding: 24px; background: var(--ol-ivory); border-color: var(--ol-light-rule, #a5b09b); }
+.primary-technology41 .d49-model-chapter .product-aside > span { color: var(--ol-copper); }
+.primary-technology41 .d49-model-chapter .product-table-wrap { margin-top: 32px; background: var(--ol-ivory); border-color: var(--ol-light-rule, #a5b09b); }
+.primary-technology41 .d49-model-chapter .product-table :is(th,td) { color: var(--ol-light-ink); border-color: var(--ol-light-rule, #a5b09b); }
+.primary-technology41 .d49-model-chapter .product-table thead { background: var(--ol-sage-panel); }
+.primary-technology41 .d49-curation-process { position: relative; counter-reset: curation; margin-top: 38px; gap: 0; }
+.primary-technology41 .d49-curation-process > div { position: relative; counter-increment: curation; border-top: 2px solid var(--ol-copper); padding: 28px 22px 8px 0; }
+.primary-technology41 .d49-curation-process > div::before { content: '0' counter(curation); display: block; color: var(--ol-copper); font: 400 25px/1 var(--editorial-serif); margin-bottom: 18px; }
+.primary-technology41 .d49-curation-process > div::after { display: none; }
+.primary-technology41 .d49-curation-process h3 { font: 400 25px/1.2 var(--editorial-serif); }
+
+/* Home's opened system chapters receive the same framing and tighter rhythm. */
+#technical-depth .d49-depth-scene { position: relative; isolation: isolate; }
+#technical-depth .entry-depth-body.d49-depth-scene { padding-top: 28px; border-top: 3px solid var(--d44-line); }
+#technical-depth .d49-depth-scene::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 100%; height: 3px; background: var(--d44-accent, var(--ol-copper)); transform-origin: left; pointer-events: none; }
+#technical-depth .entry-depth-body > .d44-chapter-nav { padding-bottom: 22px; margin-bottom: 36px; }
+#technical-depth .entry-depth-body .d44-chapter-lead { padding-bottom: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--d44-line); }
+#technical-depth .entry-depth-body .d44-chapter-lead::after { right: 0; width: 30%; opacity: .08; }
+#technical-depth .entry-depth-body .idea-shaping { margin-top: 34px; padding-top: 32px; border-top: 1px solid var(--d44-line); }
+#technical-depth .entry-depth-body .d44-subsection-lead h3 { font-size: clamp(29px, 3.2vw, 42px); line-height: 1.15; }
+#technical-depth .d44-curation-art { border-bottom: 2px solid var(--ol-copper); padding-bottom: 16px; }
+#technical-depth .trust-artifact.d49-depth-scene { border: 0; border-top: 3px solid var(--d44-line); box-shadow: 0 12px 32px #5b3f2310; }
+
+/* Static fallback is complete before the controller attaches. */
+.d49-draw .os-flow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Only the accent stroke draws. A faint complete path always stays visible. */
+  .d49-draw[data-scroll-ready]:not([data-scroll-reduced]) .os-flow,
+  svg.d49-draw[data-scroll-ready]:not([data-scroll-reduced]) .os-flow,
+  .d49-binding-draw[data-scroll-ready]:not([data-scroll-reduced]) .d49-line-ink { animation: none !important; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scene-progress)); }
+  .d49-model-chapter[data-scroll-ready]:not([data-scroll-reduced])::before,
+  #technical-depth .d49-depth-scene[data-scroll-ready]:not([data-scroll-reduced])::before { transform: scaleX(calc(.14 + .86 * var(--scene-progress))); }
+  .primary-story41 .d49-chapter-next span { transition: transform 180ms ease; }
+  .primary-story41 .d49-chapter-next:is(:hover,:focus-visible) span { transform: translateX(4px); }
+}
+@media (max-width: 1000px) {
+  .primary-story41 .os-chapter-head.d49-art-head,
+  .primary-technology41 .t37-band .product-intro.d49-tech-art-head { column-gap: 30px; }
+}
+@media (max-width: 760px) {
+  .primary-story41 .os-chapter-head.d49-art-head,
+  .primary-technology41 .t37-band .product-intro.d49-tech-art-head { display: block; }
+  .primary-story41 .d49-art-head > p:not(.os-kicker,.p43-story-role) { font-size: 18px; line-height: 1.65; margin-top: 23px; }
+  .primary-story41 .d49-art-head > figure,
+  .primary-technology41 .d49-tech-art-head > .d49-chapter-art { width: min(100%, 380px); margin: 30px auto 0; }
+  .d49-chapter-art > img { max-height: 245px; object-fit: contain; }
+  .d49-chapter-art > figcaption { font-size: 14px; padding: 8px 18px 18px; }
+  .primary-story41 .d49-record-paper { padding: 20px 20px 26px; margin-inline: 0; }
+  .primary-story41 .pw-depth > summary { font-size: 18px; }
+  .primary-story41 .pw-cycle-record dl > div { grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
+  .primary-story41 .pw-cycle-record dd { font-size: 16px; }
+  .primary-story41 .pw-cycle-record h4 { font-size: 30px; }
+  .primary-story41 .os-repair-notes[open] { padding-inline: 20px; }
+  .d49-chapter-next { margin-top: 30px; padding-top: 18px; font-size: 15px; }
+  .primary-technology41 .d49-binding-lines { display: none; }
+  .primary-technology41 .d49-binding-draw .t37-bound-rule::after { content: '↓'; }
+  .primary-technology41 .t37-depth-shell { padding-block: 24px 44px; }
+  .primary-technology41 .t37-model-detail > .d49-model-chapter { padding: 32px 22px; margin-bottom: 20px; }
+  .primary-technology41 .d49-model-chapter .product-semantic article { padding: 22px 18px; }
+  .primary-technology41 .d49-model-chapter .product-intro > p { font-size: 17px; }
+  .primary-technology41 .d49-curation-process { display: block; }
+  .primary-technology41 .d49-curation-process > div { padding: 0 0 26px 26px; margin: 0; border: 0; border-left: 1px solid var(--ol-copper); }
+  .primary-technology41 .d49-curation-process > div::before { position: relative; margin: 0 0 10px; padding-top: 4px; font-size: 22px; }
+  .primary-technology41 .d49-curation-process > div:last-child { padding-bottom: 0; }
+  #technical-depth .entry-depth-body.d49-depth-scene { padding-top: 22px; }
+  #technical-depth .entry-depth-body > .d44-chapter-nav { gap: 4px 18px; margin-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .d49-draw .os-flow, .d49-binding-draw .d49-line-ink { animation: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+  .d49-model-chapter::before, #technical-depth .d49-depth-scene::before { transform: none !important; }
+  .d49-chapter-next span { transition: none !important; transform: none !important; }
+}
+@media print {
+  .d49-chapter-art, .d49-chapter-next, .d49-depth-nav { display: none !important; }
+  .primary-story41 .os-chapter-head.d49-art-head,
+  .primary-technology41 .t37-band .product-intro.d49-tech-art-head { display: block; }
+  .primary-story41 .d49-record-paper,
+  .primary-technology41 .t37-model-detail > .d49-model-chapter { background: white; box-shadow: none; padding: 20px 0; }
+}
+/* A paper halo keeps moving connector strokes behind mobile diagram labels. */
+.primary-technology41 #formation .cf-art :is(.cf-node text,.cf-fact-graph text,.cf-return-label) { paint-order: stroke fill; stroke: var(--ol-paper, #f3f0e7); stroke-width: 6px; stroke-linejoin: round; }
+/* The Story pause button stops the new decorative scroll response as well. */
+.outcome-story[data-story-motion="paused"] .d49-draw .os-flow { animation: none !important; stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+.outcome-story[data-story-motion="paused"] .d49-chapter-art > img { animation: none !important; transform: none !important; clip-path: none !important; }
+
+/* The mobile drawing reserves a stable place for its later sourced claim.
+   Before that phase, show the review boundary instead of an unexplained hole. */
+.primary-technology41 #formation .cf-review-placeholder ellipse { fill: var(--ol-ivory); stroke: var(--ol-light-rule, #a5b09b); stroke-width: 1.1; }
+.primary-technology41 #formation .cf-review-placeholder text { fill: var(--ol-light-ink); font: 500 17px var(--sans); }
+.primary-technology41 #formation .cf-review-placeholder .cf-small { fill: var(--ol-light-muted, #4b5847); font-size: 16px; }
+.curation-flow[data-cf-phase="4"] .cf-review-placeholder { display: none; }
+/* Source/return paths remain behind words in the expanded ontology drawing.
+   Scope the halo to these light surfaces; other dark illustrations keep theirs. */
+.primary-technology41 .d49-model-chapter { --d49-diagram-paper: var(--ol-paper, #f3f0e7); }
+.primary-technology41 .d49-model-chapter#pipeline { --d49-diagram-paper: var(--ol-sage, #d9e1d2); }
+.primary-technology41 .d49-model-chapter#matrix { --d49-diagram-paper: var(--ol-copper-wash, #f1ddcc); }
+.primary-technology41 .d49-model-chapter .knowledge-loop .kl-art text {
+  paint-order: stroke fill; stroke: var(--d49-diagram-paper); stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round;
+}
+#technical-depth .entry-depth-body:not(.d44-stack) .knowledge-loop .kl-art text {
+  paint-order: stroke fill; stroke: var(--section-surface, #f3f0e7); stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round;
+}

@@ -1,0 +1,87 @@
+/* Product chapters and the six deeper illustrated views share Home's craft,
+   while retaining their own content, controls and distinct compositions. */
+.e49-chapter { position: relative; isolation: isolate; }
+.e49-chapter::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: currentColor; opacity: .12; pointer-events: none;
+}
+.e49-chapter[data-scroll-ready]::after {
+  background: var(--brand-ember-hi, #ff946d); opacity: .72;
+  transform: scaleX(var(--scene-progress)); transform-origin: left;
+}
+.e49-art-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(36px, 6vw, 86px); margin-bottom: 54px; }
+.support41-product .e49-art-pair > .product-intro { display: block; margin: 0; }
+.support41-product .e49-art-pair > .product-intro > p { margin-top: 26px; max-width: 49ch; }
+.e49-chapter-art { margin: 0; color: var(--ol-light-ink, #263126); min-width: 0; }
+.e49-art-window { position: relative; isolation: isolate; overflow: clip; background: var(--ol-paper, #f3f0e7); border-radius: 48% 48% 0 0 / 20% 20% 0 0; }
+.e49-art-window img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; mix-blend-mode: multiply; }
+.e49-chapter-art figcaption { padding: 24px 28px; background: var(--ol-paper, #f3f0e7); border-top: 1px solid #b6b9a9; }
+.e49-chapter-art figcaption strong { display: block; font: 400 clamp(25px, 2.25vw, 32px)/1.15 var(--editorial-serif); letter-spacing: -.015em; max-width: 24ch; }
+.e49-chapter-art figcaption span { display: block; margin-top: 12px; color: var(--ol-light-muted, #4b5847); font: 15px/1.6 var(--sans); max-width: 48ch; }
+.e49-trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; fill: none; overflow: visible; }
+.e49-trace path { vector-effect: non-scaling-stroke; }
+.e49-trace-base { stroke: #9c9b8470; stroke-width: 1; }
+.e49-trace-ink { stroke: var(--ol-copper, #9b4427); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.e49-art-window .e49-trace { inset: auto 0 0; height: 26%; z-index: 1; opacity: .65; }
+.e49-record { position: relative; isolation: isolate; overflow: clip; }
+.e49-record > .e49-trace { inset: auto -12% -5%; width: 112%; height: 130px; opacity: .24; }
+.support41-product .e49-record { border-left: 3px solid var(--brand-ember-hi, #ff946d); }
+.support41-product .product-disclosure[open] { padding: 0 28px 22px; background: #1b2420; border: 1px solid #4a574b; }
+.support41-product .product-disclosure[open] p { max-width: 62ch; }
+.sp41-band .product-disclosure[open] { color: var(--ol-light-ink); background: var(--ol-ivory); border-color: #a4b09a; }
+.support41-scene .scene-head h1 { font-family: var(--editorial-serif); font-weight: 400; letter-spacing: -.025em; }
+.support41-scene .e49-scene { position: relative; isolation: isolate; overflow: clip; border-radius: 28px 28px 4px 4px; border-top: 3px solid var(--ol-copper); }
+.support41-scene .e49-scene > .e49-trace { inset: auto 0 0; height: 38%; z-index: -1; opacity: .32; }
+.support41-scene .e49-scene .surface { box-shadow: 0 12px 24px #26312608; }
+.support41-scene .e49-scene-conclusion { position: relative; isolation: isolate; padding: 44px; background: var(--ol-paper); color: var(--ol-light-ink); overflow: clip; border-top: 3px solid var(--ol-copper); }
+.support41-scene .e49-scene-conclusion .eyebrow { color: var(--ol-copper); }
+.support41-scene .e49-scene-conclusion p { color: var(--ol-light-muted); max-width: 65ch; }
+.support41-scene .e49-scene-conclusion a { color: var(--ol-copper); }
+.support41-scene .e49-scene-conclusion > .e49-trace { left: auto; width: 45%; opacity: .18; }
+.support41-scene .technical-note[open] { padding: 0 24px 22px; background: #1b2420; border-inline: 1px solid #4a574b; }
+.support41-scene .technical-note p { max-width: 70ch; }
+/* Planning reads like a business plan, with source labels and connected goals. */
+.support41-engine .idea-shaping :is(.idea-kicker,.idea-thread-label,.idea-map-anchor small,.idea-map-number,.idea-step > span,.idea-evidence > span,.idea-fields dt) { font-family: var(--sans); font-size: 13px; line-height: 1.5; letter-spacing: .015em; }
+.support41-engine .idea-shaping .idea-map-sources > span { border: 0; border-bottom: 1px solid var(--idea-line); padding: 9px 4px; font-size: 15px; }
+.support41-engine .idea-shaping .idea-map-anchor { border: 0; border-left: 3px solid var(--idea-ember); padding: 20px 24px; }
+.support41-engine .idea-shaping .idea-map-anchor strong { font: 400 29px/1.2 var(--editorial-serif); }
+.support41-engine .idea-shaping .idea-map-objective h4 { font: 400 26px/1.2 var(--editorial-serif); }
+.support41-engine .idea-shaping .idea-original { font: 400 clamp(27px, 3vw, 40px)/1.25 var(--editorial-serif); }
+.support41-engine .idea-shaping .idea-map-work > b { font-family: var(--sans); font-weight: 500; }
+/* A failed check, a repair and its retest are visible together. Scroll never
+   changes an approval state or implies a live test execution. */
+.homepage-reader.design41 .e49-retest { margin-top: 15px; padding-top: 13px; border-top: 1px solid #adb9a1; }
+.homepage-reader.design41 .e49-retest > span { display: block; color: #3d5b35; font: 500 13px/1.5 var(--sans); }
+.homepage-reader.design41 .e49-retest > b { display: block; margin-top: 4px; font: 400 23px/1.2 var(--editorial-serif); color: #263126; }
+.homepage-reader.design41 .e49-retest > small { display: block; margin-top: 5px; font: 13px/1.45 var(--sans); }
+.homepage-reader.design41 .o41-repair-art { min-height: 410px; }
+.homepage-reader.design41 .o41-repair-art .o41-test-object { top: 92px; }
+@media (min-width: 1001px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .s48-stage-heading { top: 47px; left: 15%; right: 15%; }
+  .s48-stage-panels { inset: 108px 11% 110px; }
+  .homepage-reader.design41 .s48-panel .o41-repair-art { min-height: 0; }
+  .homepage-reader.design41 .s48-panel .o41-repair-art .o41-test-object { top: 65px; padding: 16px 18px; }
+  .homepage-reader.design41 .s48-panel .o41-test-object strong { font-size: 23px; }
+  .homepage-reader.design41 .s48-panel .o41-repair-art .o41-work-labels { top: 0; left: 0; right: 0; font-size: 11px; }
+  .homepage-reader.design41 .s48-panel .o41-loop-caption { bottom: 0; background: var(--ol-ivory); padding: 4px 10px; }
+  .s48-panel .o41-rule-object { width: 250px; right: 0; bottom: 15px; }
+  .s48-panel .o41-source-sheet { top: 0; left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-ready]:not([data-scroll-reduced]) > .e49-trace .e49-trace-ink,
+  .e49-chapter-art[data-scroll-ready]:not([data-scroll-reduced]) .e49-trace-ink { stroke-dashoffset: calc(1 - var(--scene-progress)); }
+  .e49-chapter-art[data-scroll-ready]:not([data-scroll-reduced]) img { transform: scale(calc(.90 + .10 * var(--scene-progress))); }
+  .e49-hero-drawing[data-scroll-ready]:not([data-scroll-reduced]) > svg { transform: scale(calc(.94 + .06 * var(--scene-progress))); transform-origin: center; }
+}
+@media (max-width: 800px) {
+  .e49-art-pair { grid-template-columns: 1fr; gap: 30px; margin-bottom: 36px; }
+  .e49-chapter-art { width: min(100%, 480px); margin-inline: auto; }
+  .e49-art-window img { max-height: 260px; }
+  .e49-chapter-art figcaption { padding: 22px; }
+  .support41-scene .e49-scene-conclusion { padding: 28px 24px; }
+  .support41-product .product-disclosure[open] { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .e49-trace-ink { stroke-dashoffset: 0 !important; }
+  .e49-chapter-art img, .e49-hero-drawing > svg, .e49-chapter::after { transform: none !important; }
+}

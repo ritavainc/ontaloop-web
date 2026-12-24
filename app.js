@@ -6,7 +6,16 @@
   menu.addEventListener('click', () => { const isOpen = menu.getAttribute('aria-expanded') === 'true'; mobileNav.hidden = isOpen; menu.setAttribute('aria-expanded', String(!isOpen)); menu.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation'); });
   mobileNav.querySelectorAll('a,button').forEach(el => el.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menu.focus(); } });
-  window.matchMedia('(min-width:1001px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+  document.addEventListener('focusin', event => {
+    if (!mobileNav.hidden && !mobileNav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
+  window.matchMedia('(min-width:1001px)').addEventListener('change', event => {
+    if (!event.matches) return;
+    const active = document.activeElement;
+    const mobileFocused = mobileNav.contains(active) || menu.contains(active);
+    closeMenu();
+    if (mobileFocused) document.querySelector('.brand')?.focus({preventScroll: true});
+  });
 
   const dialogs = [...document.querySelectorAll('dialog')];
   let previousFocus;
