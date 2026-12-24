@@ -10,7 +10,7 @@
     {selector: '.o41-repair-art', lines: [['path', 0, 120, 750], ['path', 1, 1060, 850]], cues: [['.o41-test-object', 780]]},
     {selector: '.o41-result-art', lines: [['path', 0, 150, 850]], cues: []},
     {selector: '.o41-knowledge-map', lines: [['path', 0, 150, 800], ['ellipse', 0, 940, 850], ['path', 1, 1810, 650]], cues: []}
-  ].map(spec => ({...spec, node: page.querySelector(spec.selector), visible: false, started: false, wait: null, end: null, ink: [], cuesApplied: []})).filter(scene => scene.node);
+  ].map(spec => ({...spec, node: page.querySelector(spec.selector), visible: false, started: false, wait: null, end: null, ink: [], cuesApplied: []})).filter(scene => scene.node && !scene.node.hasAttribute('data-scroll-scene'));
   if (!scenes.length) return;
 
   let observer = null;
