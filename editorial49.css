@@ -33,13 +33,16 @@
 .support41-scene .e49-scene { position: relative; isolation: isolate; overflow: clip; border-radius: 28px 28px 4px 4px; border-top: 3px solid var(--ol-copper); }
 .support41-scene .e49-scene > .e49-trace { inset: auto 0 0; height: 38%; z-index: -1; opacity: .32; }
 .support41-scene .e49-scene .surface { box-shadow: 0 12px 24px #26312608; }
-.support41-scene .e49-scene-conclusion { position: relative; isolation: isolate; padding: 44px; background: var(--ol-paper); color: var(--ol-light-ink); overflow: clip; border-top: 3px solid var(--ol-copper); }
+.support41-scene .e49-scene-conclusion { --brand-text: var(--ol-light-ink); --brand-muted: var(--ol-light-muted); --brand-ember-pale: var(--ol-copper); position: relative; isolation: isolate; padding: 44px; background: var(--ol-paper); color: var(--ol-light-ink); overflow: clip; border-top: 3px solid var(--ol-copper); }
 .support41-scene .e49-scene-conclusion .eyebrow { color: var(--ol-copper); }
 .support41-scene .e49-scene-conclusion p { color: var(--ol-light-muted); max-width: 65ch; }
 .support41-scene .e49-scene-conclusion a { color: var(--ol-copper); }
 .support41-scene .e49-scene-conclusion > .e49-trace { left: auto; width: 45%; opacity: .18; }
-.support41-scene .technical-note[open] { padding: 0 24px 22px; background: #1b2420; border-inline: 1px solid #4a574b; }
+.support41-scene .technical-note[open] { --brand-text: var(--ol-light-ink); --brand-muted: var(--ol-light-muted); --ink: var(--ol-light-ink); --muted: var(--ol-light-muted); --brand-ember-pale: var(--ol-copper); padding: 0 24px 22px; background: var(--ol-paper); color: var(--ol-light-ink); border-inline: 1px solid var(--ol-light-rule); border-top: 3px solid var(--ol-copper); }
+.support41-scene .technical-note[open] :is(summary,p) { color: var(--ol-light-ink); }
+.support41-scene .technical-note[open] a { color: var(--ol-copper); }
 .support41-scene .technical-note p { max-width: 70ch; }
+.support41-engine #swarm > .product-link { margin: 12px 24px 0 0; }
 /* Planning reads like a business plan, with source labels and connected goals. */
 .support41-engine .idea-shaping :is(.idea-kicker,.idea-thread-label,.idea-map-anchor small,.idea-map-number,.idea-step > span,.idea-evidence > span,.idea-fields dt) { font-family: var(--sans); font-size: 13px; line-height: 1.5; letter-spacing: .015em; }
 .support41-engine .idea-shaping .idea-map-sources > span { border: 0; border-bottom: 1px solid var(--idea-line); padding: 9px 4px; font-size: 15px; }
@@ -56,6 +59,18 @@
 .homepage-reader.design41 .e49-retest > small { display: block; margin-top: 5px; font: 13px/1.45 var(--sans); }
 .homepage-reader.design41 .o41-repair-art { min-height: 410px; }
 .homepage-reader.design41 .o41-repair-art .o41-test-object { top: 92px; }
+/* The linear/mobile drawing measures its own card through normal flow. The
+   loop surrounds the entire repair/retest even when text wraps or is enlarged. */
+.homepage-reader.design41 .s48-story-copies .o41-repair-art { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 18px; padding-top: 20px; }
+.homepage-reader.design41 .s48-story-copies .o41-repair-art .o41-work-labels { position: static; gap: 6px; font-size: 14px; }
+.homepage-reader.design41 .s48-story-copies .o41-repair-art .o41-work-labels > span { flex: 1; text-align: center; }
+.e49-inner-cycle { position: relative; padding: 30px 24px; }
+.e49-inner-loop { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.e49-inner-loop path { vector-effect: non-scaling-stroke; stroke-width: 1.4; }
+.e49-inner-loop-base { stroke: #a7b19c; }
+.e49-inner-loop-ink, .e49-inner-loop-arrow { stroke: var(--ol-copper); }
+.homepage-reader.design41 .s48-story-copies .o41-repair-art .o41-test-object { position: relative; inset: auto; margin: 0; padding: 22px; }
+.homepage-reader.design41 .s48-story-copies .o41-repair-art .o41-loop-caption { position: static; padding: 0 12px 8px; }
 @media (min-width: 1001px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
   .s48-stage-heading { top: 47px; left: 15%; right: 15%; }
   .s48-stage-panels { inset: 108px 11% 110px; }
@@ -68,10 +83,11 @@
   .s48-panel .o41-source-sheet { top: 0; left: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .o41-repair-art[data-scroll-ready]:not([data-scroll-reduced]) .e49-inner-loop-ink { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scene-progress)); }
   [data-scroll-ready]:not([data-scroll-reduced]) > .e49-trace .e49-trace-ink,
   .e49-chapter-art[data-scroll-ready]:not([data-scroll-reduced]) .e49-trace-ink { stroke-dashoffset: calc(1 - var(--scene-progress)); }
   .e49-chapter-art[data-scroll-ready]:not([data-scroll-reduced]) img { transform: scale(calc(.90 + .10 * var(--scene-progress))); }
-  .e49-hero-drawing[data-scroll-ready]:not([data-scroll-reduced]) > svg { transform: scale(calc(.94 + .06 * var(--scene-progress))); transform-origin: center; }
+  .e49-hero-drawing[data-scroll-ready]:not([data-scroll-reduced]):not(.product-paused) > svg { transform: scale(calc(.94 + .06 * var(--scene-progress))); transform-origin: center; }
 }
 @media (max-width: 800px) {
   .e49-art-pair { grid-template-columns: 1fr; gap: 30px; margin-bottom: 36px; }

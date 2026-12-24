@@ -20,6 +20,10 @@
 .support41-docs.d49-docs .doc-meta { gap: 12px 20px; line-height: 1.6; margin-top: 28px; }
 .support41-docs.d49-docs .doc-meta > span { color: #c0c6c0; }
 
+/* The full contents list belongs beside desktop guides. On mobile the shared
+   native chapter selector stays reachable without hiding the guide's caveats. */
+.d49-docs .d49-reading-nav[data-reading-ready="true"] { display: none; }
+
 /* The overview route is a separate, well-lit chapter rather than a second
    dense column competing with the opening message. */
 .d49-docs .d49-route-band { padding: 52px 0 60px; background: var(--d49-paper); color: var(--d49-ink); }
@@ -133,6 +137,13 @@
   .support41-docs.d49-docs .access-band { padding: 36px; }
 }
 @media (max-width: 900px) {
+  .d49-docs .d49-reading-nav[data-reading-ready="true"] { display: block; }
+  .has-reading-nav .d49-docs .toc :is(.toc-label, [data-reading-fallback]) { display: none; }
+  .has-reading-nav .d49-docs .toc { padding: 0; border: 0; margin-bottom: 28px; }
+  .has-reading-nav .d49-docs .toc-note { margin: 0; }
+  .has-reading-nav .d49-docs :is(.doc-section[data-reading-label], .onboarding-planning[id]) {
+    scroll-margin-top: calc(var(--reading-nav-header-height, 85px) + var(--reading-nav-height, 50px) + 16px);
+  }
   .support41-docs.d49-docs .doc-layout { display: block; }
   .support41-docs.d49-docs .toc { margin-bottom: 32px; }
   .d49-docs .d49-document-cover { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 24px; }
@@ -179,6 +190,7 @@
   .d49-docs .d49-path-ink { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
 }
 @media print {
+  .d49-docs .d49-reading-nav[data-reading-ready="true"] { display: none; }
   .d49-docs .d49-cover-art, .d49-docs .d49-flow-drawing { display: none; }
   .support41-docs.d49-docs .doc-section { background: white; color: #111; padding: 18px 0; }
   .support41-docs.d49-docs .doc-section + .doc-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid #bbb; }
