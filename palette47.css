@@ -1,0 +1,138 @@
+/* Shared light-section palette. The black/orange brand and semantic status
+   colors remain with their components. Copper identifies focus and direction. */
+:root {
+  --ol-sage: #d9e1d2;
+  --ol-sage-panel: #c9d4c0;
+  --ol-paper: #f3f0e7;
+  --ol-ivory: #fffaf0;
+  --ol-light-ink: #263126;
+  --ol-light-muted: #4b5847;
+  --ol-light-rule: #94a28b;
+  --ol-control-rule: #68765f;
+  --ol-copper: #9b4427;
+  --ol-copper-wash: #f1ddcc;
+  --ol-paper-shadow: 0 8px 22px #26312610, 0 2px 4px #26312608;
+}
+
+/* Surface roles repeat across Home, Technology, Story, products and Docs. */
+body.support41 { --sp41-paper: var(--ol-paper); --sp41-sage: var(--ol-sage); }
+.primary-story41, .primary-technology41 { --p41-paper: var(--ol-ivory); }
+.homepage-reader.design41 .r36-products,
+.primary-technology41 .t37-sage { background: var(--ol-sage); }
+.primary-technology41 .t37-paper { background: var(--ol-paper); }
+.primary-story41 .os-chapter#plan { --section-surface: var(--ol-sage); }
+.primary-story41 .os-chapter:is(#explore, #learn) { --section-surface: var(--ol-paper); }
+.homepage-reader.design41 .r36-product-list > .r38-product-row > a:hover { background: var(--ol-sage-panel); }
+.homepage-reader.design41 #platform .p43-symbol { --p43-surface: var(--ol-sage); --p43-accent: var(--ol-copper); }
+.support41-docs .onboarding-three .p43-symbol { --p43-surface: var(--ol-sage); --p43-accent: var(--ol-copper); }
+.primary-story41 #plan .p43-symbol { --p43-surface: var(--ol-sage); --p43-accent: var(--ol-copper); }
+
+/* Architecture: neutral sources, an ivory system, and a warm outcome record. */
+#technical-depth .architecture {
+  --d44-ink: var(--ol-light-ink); --d44-muted: var(--ol-light-muted);
+  --d44-line: var(--ol-light-rule); --d44-accent: var(--ol-copper);
+  background: var(--ol-sage);
+}
+#technical-depth .architecture-tabs { background: var(--ol-sage-panel); border-color: var(--ol-control-rule); }
+#technical-depth .architecture-tabs button { color: var(--ol-light-ink); }
+#technical-depth .architecture-tabs button[aria-selected="true"] {
+  background: var(--ol-copper); color: var(--ol-ivory);
+  box-shadow: inset 0 -3px 0 #632a17;
+}
+#technical-depth .architecture-core {
+  background: var(--ol-ivory); border-color: var(--ol-light-rule);
+  box-shadow: var(--ol-paper-shadow);
+}
+.homepage-reader #technical-depth .architecture .p43-symbol.p45-inline-symbol {
+  --p43-surface: var(--ol-ivory); --p43-accent: var(--ol-copper); --p43-ink: var(--ol-light-ink);
+}
+#technical-depth .architecture-core-title { color: var(--ol-light-ink); }
+#technical-depth .architecture-core > p,
+#technical-depth .model-foundation > span { color: var(--ol-light-muted); }
+#technical-depth .architecture-chip { color: var(--ol-light-muted); }
+#technical-depth .architecture-core-line { background: var(--ol-light-rule); }
+#technical-depth .architecture-input > span:not(.mono),
+#technical-depth .architecture-output > span:not(.mono) { color: var(--ol-light-ink); border-color: var(--ol-light-rule); }
+#technical-depth .architecture-input > span:not(.mono) { background: var(--ol-sage-panel); }
+#technical-depth .architecture-output > span:not(.mono) {
+  background: var(--ol-ivory); box-shadow: inset 3px 0 0 var(--ol-copper);
+}
+#technical-depth .architecture-input > .mono,
+#technical-depth .architecture-output > .mono { color: var(--ol-light-muted); }
+#technical-depth .architecture-arrow { color: var(--ol-copper); font-weight: 600; }
+#technical-depth .objective-ribbon {
+  background: var(--ol-copper-wash); color: var(--ol-copper);
+  border-top: 1px solid var(--ol-copper);
+}
+#technical-depth .model-foundation { border-color: var(--ol-light-rule); }
+#technical-depth .technical-capabilities > div > span { color: var(--ol-copper); }
+#technical-depth .objective-code .code-title { color: #c1c9bf; }
+
+/* The knowledge and approval chapters use the same paper/foreground contrast. */
+#technical-depth .d44-journey { --section-surface: var(--ol-paper); }
+#technical-depth #curation { background: var(--ol-sage); }
+#technical-depth .idea-map-anchor,
+#technical-depth .trust-artifact { background: var(--ol-ivory); box-shadow: var(--ol-paper-shadow); }
+#technical-depth .idea-map-anchor { border-color: var(--ol-copper); }
+
+/* Technology shows the reviewed rule becoming a constraint on the work. */
+.primary-technology41 .t37-bound-rule {
+  background: var(--ol-ivory); border-color: var(--ol-light-rule); box-shadow: var(--ol-paper-shadow);
+}
+.primary-technology41 .t37-bound-rule::after { color: var(--ol-copper); }
+.primary-technology41 #formation .curation-flow { --cf-ember: var(--ol-copper); }
+.primary-technology41 #formation .cf-steps button[aria-pressed="true"] span {
+  background: var(--ol-copper); color: var(--ol-ivory);
+}
+
+/* Keep the main pricing story's connected loops distinct from their canvas. */
+.primary-story41 #plan { --os-ember: var(--ol-copper); }
+.primary-story41 .pw-outer { background: var(--ol-ivory); border-color: var(--ol-light-rule); box-shadow: var(--ol-paper-shadow); }
+.primary-story41 .pw-inner,
+.primary-story41 .pw-work[data-pw-active="true"] .pw-inner { background: transparent; }
+.primary-story41 .pw-inner path:first-child { fill: var(--ol-sage-panel); }
+.primary-story41 .pw-work[data-pw-active="true"] .pw-inner path:first-child { fill: var(--ol-copper-wash); }
+.primary-story41 .pw-artifacts { background: var(--ol-paper); }
+.primary-story41 .pw-work-note { background: var(--ol-ivory); }
+.primary-story41 .pw-outcome { border-color: var(--ol-copper); }
+.primary-story41 .pw-evidence-return { border-color: var(--ol-copper); }
+
+/* Shared product/document surfaces stay quiet; records become foreground. */
+.support41-product .sp41-band {
+  --brand-ember: var(--ol-copper); --brand-ember-hi: var(--ol-copper);
+  --brand-muted: var(--ol-light-muted); --brand-line: var(--ol-light-rule);
+}
+.support41-product .sp41-band .product-artifact {
+  background: var(--ol-ivory); border-color: var(--ol-light-rule); box-shadow: var(--ol-paper-shadow);
+}
+.support41-product .sp41-band .product-table th,
+.support41-docs .doc-content th { background: var(--ol-sage-panel); }
+.support41-docs .doc-content { border-color: var(--ol-light-rule); }
+.support41-docs .doc-content :is(.channel, .entry) { background: var(--ol-ivory); border-color: var(--ol-light-rule); }
+.support41-docs .doc-content .btn-ember { background: var(--ol-copper); border-color: var(--ol-copper); color: var(--ol-ivory); }
+.support41-docs .doc-content .btn-ember:hover { background: #80371f; border-color: #80371f; }
+
+/* Six illustrated Story chapters share a sage stage and ivory objects.
+   Blue/purple roles and green/red validation states deliberately stay distinct. */
+.support41-scene .scene-canvas {
+  --paper: var(--ol-ivory); --orange: var(--ol-copper);
+  --brand-ember: var(--ol-copper); --brand-ember-hi: var(--ol-copper);
+  background: var(--ol-sage); border-color: var(--ol-light-rule);
+}
+.support41-scene .scene-canvas .surface,
+.support41-scene .scene-canvas .surface.light {
+  background: var(--ol-ivory); border-color: var(--ol-light-rule); box-shadow: var(--ol-paper-shadow);
+}
+.support41-scene .scene-canvas :is(.surface.is-focus, .is-focus .surface, .surface.light.is-focus) {
+  border-color: var(--ol-copper); box-shadow: var(--ol-paper-shadow), 0 0 0 2px #9b442725;
+}
+.support41-scene .scene-canvas .builder-step.is-focus .n {
+  color: var(--ol-ivory); background: var(--ol-copper); border-color: var(--ol-copper);
+}
+.support41-scene .scene-canvas .next-goal { background: var(--ol-copper-wash); border-color: var(--ol-copper); }
+
+@media print {
+  #technical-depth .architecture-core, #technical-depth .trust-artifact,
+  .primary-story41 .pw-outer, .support41-product .product-artifact,
+  .support41-scene .scene-canvas .surface { box-shadow: none; }
+}

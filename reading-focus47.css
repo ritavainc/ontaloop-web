@@ -1,0 +1,33 @@
+/* A small framing cue for the existing illustrations. Their box, caption and
+   reading position stay fixed. Existing reveal logic owns timing and safety. */
+@keyframes ol-art-settle {
+  from { transform: scale(.975); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.o44-outcome-art, .o43-story-art, .d44-curation-art, .t37-hero-art, .os-cover-art)[data-reveal-state="shown"]:not([data-reveal-instant="true"]) > :is(img, .t37-source-visual, .os-cover-map) {
+    transform-origin: center;
+    animation: ol-art-settle 480ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  /* An Ontaloop-specific response to the existing compact header state.
+     The full wordmark and header dimensions remain stable. */
+  .ol-header[data-scrolled="true"] .ol-brand-orbit-dot {
+    animation: ol-brand-dot-arc 650ms cubic-bezier(.3,0,.2,1) 1;
+  }
+  .reading-nav .reading-nav-next-arrow,
+  #technical-depth .d44-next a > span { transition: transform 180ms ease-out; }
+  .reading-nav .reading-nav-next:is(:hover, :focus-visible) .reading-nav-next-arrow { transform: translateY(3px); }
+  #technical-depth .d44-next a:is(:hover, :focus-visible) > span { transform: translateX(3px); }
+}
+/* Fragment navigation, keyboard focus, fail-open mode and printing always
+   show the complete illustration immediately. No controls or text are masked. */
+:is(.o44-outcome-art, .o43-story-art, .d44-curation-art, .t37-hero-art, .os-cover-art):is([data-reveal-instant="true"], :target, :focus-within) > :is(img, .t37-source-visual, .os-cover-map),
+html[data-ol-reveal-disabled="true"] :is(.o44-outcome-art, .o43-story-art, .d44-curation-art, .t37-hero-art, .os-cover-art) > :is(img, .t37-source-visual, .os-cover-map) {
+  animation: none !important; transform: none !important;
+}
+@media (prefers-reduced-motion: reduce), print {
+  :is(.o44-outcome-art, .o43-story-art, .d44-curation-art, .t37-hero-art, .os-cover-art) > :is(img, .t37-source-visual, .os-cover-map),
+  .ol-header .ol-brand-orbit-dot,
+  .reading-nav .reading-nav-next-arrow,
+  #technical-depth .d44-next a > span { animation: none !important; transition: none !important; transform: none !important; }
+}
