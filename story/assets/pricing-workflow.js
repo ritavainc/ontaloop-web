@@ -2,12 +2,12 @@
 (() => {
   'use strict';
   const cycles = Object.freeze({
-    investigate: {active:['data'], branches:[], signal:'M165 66C60 90 55 290 500 330', status:'Investigate: conflicting records send the work through data preparation and knowledge review. Use the baseline and agreed objectives to choose which pricing approaches to compare.'},
-    recommend: {active:['data','recommend'], branches:['model'], signal:'M165 66C260 15 400 15 500 66C605 130 610 250 500 330', status:'Recommend: compare candidate rules with the baseline. If the evidence justifies a model, add feature preparation, training, evaluation and inference work to the plan. A proposed price still needs a bounded test.'},
-    build: {active:['data','deliver'], branches:['repair','experiment'], signal:'M835 66C735 120 400 15 165 66C30 100 50 300 500 330', status:'Build and repair: a failed buyer-mapping check sends the work back through data and exception code. Factory also builds the experiment controls and observability the pilot will need.'},
-    pilot: {active:['deliver'], branches:['experiment'], signal:'M500 66C605 130 735 120 835 66C995 150 989 334 500 330', status:'Experiment: build and validate stable assignment, exposure logging and outcome analytics before testing within approved exposure. Invalid measurement returns the work for repair before anyone interprets the result.'},
-    operate: {active:['data','deliver'], branches:['operations'], signal:'M165 66C260 15 400 15 500 66S735 120 835 66C995 150 989 334 500 330', status:'Operate: build and test the missing infrastructure, telemetry and recovery paths. A latency, cost or reliability problem can halt expansion, reopen implementation or return the strategy to a simpler approach.'},
-    replan: {active:['data','recommend','deliver'], branches:['replan'], signal:'M835 114C995 150 989 334 500 330S5 150 165 114C260 15 400 15 500 66S735 120 835 66', status:'Replan: operating effort or business results may still miss the goal. Review new knowledge, revise the strategy and scope more data, model, code or workflow work. Repeat the necessary inner loops before the owner evaluates acceptance.'}
+    investigate: {active:['data'], branches:[], signal:'M165 66C60 90 55 290 500 330', status:'Stop 1: the records don’t agree, so the team fixes them first. Now there are numbers everyone can trust.'},
+    recommend: {active:['data','recommend'], branches:['model'], signal:'M165 66C260 15 400 15 500 66C605 130 610 250 500 330', status:'Stop 2: the team compares a few prices and picks one worth testing. Machine learning joins only if it beats a simple rule.'},
+    build: {active:['data','deliver'], branches:['repair','experiment'], signal:'M835 66C735 120 400 15 165 66C30 100 50 300 500 330', status:'Stop 3: Factory builds the change. A test finds a Travel deal that would lose its $12 price, so the team goes back and fixes it.'},
+    pilot: {active:['deliver'], branches:['experiment'], signal:'M500 66C605 130 735 120 835 66C995 150 989 334 500 330', status:'Stop 4: a small group of ads tries the new price. The team checks that the comparison is fair before trusting the result.'},
+    operate: {active:['data','deliver'], branches:['operations'], signal:'M165 66C260 15 400 15 500 66S735 120 835 66C995 150 989 334 500 330', status:'Stop 5: the change has to work every day. If it gets slow, costly or unreliable, the team can pause or go back.'},
+    replan: {active:['data','recommend','deliver'], branches:['replan'], signal:'M835 114C995 150 989 334 500 330S5 150 165 114C260 15 400 15 500 66S735 120 835 66', status:'Stop 6: one goal still isn’t met, so the team uses what it learned to plan the next change.'}
   });
   function stateFor(name) {
     const key = Object.prototype.hasOwnProperty.call(cycles, name) ? name : 'investigate';
@@ -42,7 +42,7 @@
     selectedIndex = order.indexOf(state.key);
     if (previous) previous.disabled = selectedIndex === 0;
     if (next) next.disabled = selectedIndex === order.length - 1;
-    if (detailLabel) detailLabel.textContent = `${String(selectedIndex + 1).padStart(2,'0')} / 06 · ${['Investigate','Recommend','Build & repair','Experiment','Operate','Replan'][selectedIndex]}`;
+    if (detailLabel) detailLabel.textContent = `${String(selectedIndex + 1).padStart(2,'0')} / 06 · ${['Check the data','Compare prices','Build & fix','Run a pilot','Keep it running','Plan again'][selectedIndex]}`;
     root.setAttribute('data-pw-state', state.key);
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute('data-pw-cycle') === state.key)));
     work.forEach(item => item.setAttribute('data-pw-active', String(state.active.includes(item.getAttribute('data-pw-work')))));
