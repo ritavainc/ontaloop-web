@@ -1,5 +1,10 @@
 /* Compact screens use the same story, with room for reading and touch. */
 .ol-header .ol-mobile { overscroll-behavior: contain; scrollbar-gutter: stable; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+/* The open menu overlays the page. It must not increase the sticky header's
+   document height or move the reader when it opens and closes. */
+@media (max-width: 1000px) {
+  .ol-header > .ol-mobile { position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 18px 28px #0003; }
+}
 .ol-header .ol-mobile>a, .ol-header .ol-mobile>button { min-height: 52px; border-color: var(--brand-line-soft); }
 .ol-header .ol-mobile .ol-mobile-cta { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 8px 0 14px; padding: 12px 16px; border: 0; border-radius: 6px; background: var(--brand-ember); color: #1b100b; font-size: 14px; font-weight: 650; }
 .ol-mobile-group { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--brand-line-soft); }
