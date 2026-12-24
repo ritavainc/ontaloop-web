@@ -1,0 +1,187 @@
+/* Documentation shares the site's editorial language. The guide content,
+   native section index, tables and disclosures keep their reading order. */
+.support41-docs.d49-docs {
+  --d49-paper: var(--ol-paper, #f3f0e7);
+  --d49-ivory: var(--ol-ivory, #fffaf0);
+  --d49-sage: var(--ol-sage, #d9e1d2);
+  --d49-clay: #ecdccf;
+  --d49-ink: var(--ol-light-ink, #263126);
+  --d49-muted: var(--ol-light-muted, #4b5847);
+  --d49-copper: var(--ol-copper, #9b4427);
+  --d49-line: #aeb9a5;
+}
+.d49-docs .d49-document-cover { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 76px); }
+.d49-docs .d49-document-copy { min-width: 0; }
+.support41-docs.d49-docs :is(.hero h1, .doc-hero h1) { font-family: var(--editorial-serif); font-weight: 400; line-height: 1.06; letter-spacing: -.035em; max-width: 18ch; }
+.support41-docs.d49-docs .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); }
+.d49-docs .d49-cover-art { margin: 0; padding: clamp(16px, 2.5vw, 36px); min-width: 0; overflow: clip; background: var(--d49-paper); border-radius: 48% 48% 4px 4px / 25% 25% 4px 4px; }
+.d49-docs .d49-cover-art img { display: block; width: 100%; height: auto; object-fit: contain; }
+.support41-docs.d49-docs .doc-hero .breadcrumb { margin-bottom: 34px; }
+.support41-docs.d49-docs .doc-meta { gap: 12px 20px; line-height: 1.6; margin-top: 28px; }
+.support41-docs.d49-docs .doc-meta > span { color: #c0c6c0; }
+
+/* The overview route is a separate, well-lit chapter rather than a second
+   dense column competing with the opening message. */
+.d49-docs .d49-route-band { padding: 52px 0 60px; background: var(--d49-paper); color: var(--d49-ink); }
+.support41-docs.d49-docs .d49-route { padding: 0; border: 0; }
+.d49-docs .d49-route .route-caption { margin: 0; color: var(--d49-copper); font: 500 14px/1.5 var(--sans); }
+.d49-docs .d49-route ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+.d49-docs .d49-route li { grid-template-columns: 1fr; gap: 14px; padding-top: 20px; border-top: 1px solid var(--d49-line); }
+.d49-docs .d49-route li::after { content: none; }
+.d49-docs .d49-route li > span { display: block; width: auto; height: auto; border: 0; border-radius: 0; color: var(--d49-copper); font: 500 16px/1.4 var(--sans); }
+.support41-docs.d49-docs .d49-route strong { font: 400 28px/1.15 var(--editorial-serif); color: var(--d49-ink); }
+.support41-docs.d49-docs .d49-route small { font: 17px/1.65 var(--sans); color: var(--d49-muted); margin-top: 12px; }
+.support41-docs.d49-docs .d49-route .onboarding-route-return { margin: 28px 0 0; padding-top: 22px; border-color: var(--d49-line); color: var(--d49-muted); font: 17px/1.65 var(--sans); }
+.d49-docs .d49-flow-drawing { display: block; width: 100%; height: 86px; margin: 18px 0 22px; overflow: visible; pointer-events: none; }
+.d49-docs .d49-path-base { stroke: #aeb8a5; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.d49-docs .d49-path-ink { stroke: var(--d49-copper); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.support41-docs.d49-docs .path-card { padding-right: 20px; }
+.support41-docs.d49-docs .path-card h3 { font-family: var(--editorial-serif); font-weight: 400; }
+.support41-docs.d49-docs .onboarding-suite { padding-top: 80px; }
+.support41-docs.d49-docs .onboarding-three article { border-color: #98a68e; }
+.support41-docs.d49-docs .onboarding-note { line-height: 1.7; }
+.support41-docs.d49-docs .access-band { padding: 50px; margin-top: 64px; background: var(--d49-clay); color: var(--d49-ink); border: 0; gap: 42px; }
+.support41-docs.d49-docs .access-band h2 { font: 400 clamp(32px, 3.4vw, 46px)/1.1 var(--editorial-serif); letter-spacing: -.025em; }
+.support41-docs.d49-docs .access-band p { color: var(--d49-muted); font-size: 18px; line-height: 1.7; }
+.support41-docs.d49-docs .access-band .eyebrow,
+.support41-docs.d49-docs .access-band .text-link { color: var(--d49-copper); }
+
+/* Each long guide gets distinct chapter surfaces. The narrow index remains
+   independent; no content is pinned or clipped while the reader works. */
+.support41-docs.d49-docs .doc-layout { grid-template-columns: 188px minmax(0, 1fr); gap: 40px; }
+.support41-docs.d49-docs .doc-content { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.support41-docs.d49-docs .doc-section {
+  --d49-surface: var(--d49-paper);
+  padding: clamp(30px, 3.5vw, 48px); border: 0;
+  background: var(--d49-surface); color: var(--d49-ink);
+  scroll-margin-top: 105px;
+}
+.support41-docs.d49-docs .doc-section + .doc-section { margin-top: 36px; padding-top: clamp(30px, 3.5vw, 48px); border-top: 0; }
+.d49-docs .doc-section[data-d49-surface="ivory"] { --d49-surface: var(--d49-ivory); }
+.d49-docs .doc-section[data-d49-surface="sage"] { --d49-surface: var(--d49-sage); }
+.d49-docs .doc-section[data-d49-surface="clay"] { --d49-surface: var(--d49-clay); }
+.support41-docs.d49-docs .doc-section h2 { font: 400 clamp(32px, 3.3vw, 44px)/1.12 var(--editorial-serif); letter-spacing: -.025em; color: var(--d49-ink); max-width: 23ch; }
+.support41-docs.d49-docs .doc-section h3 { color: var(--d49-ink); font: 600 23px/1.3 var(--sans); }
+.support41-docs.d49-docs .doc-section :is(p, li, dd) { color: var(--d49-muted); font-size: 18px; line-height: 1.75; }
+.support41-docs.d49-docs .doc-section strong { color: var(--d49-ink); }
+.support41-docs.d49-docs .doc-section .onboarding-step { color: var(--d49-copper); font: 500 14px/1.5 var(--sans); margin-bottom: 22px; }
+.support41-docs.d49-docs .doc-section .onboarding-note { font-size: 16px; }
+.support41-docs.d49-docs .doc-section .callout { padding: 22px 24px; border: 0; border-left: 3px solid var(--d49-copper); background: #fffaf080; }
+.support41-docs.d49-docs .doc-section .callout p { margin: 0; }
+.support41-docs.d49-docs .doc-content :is(.channel, .entry) { border-radius: 0; border: 0; border-top: 1px solid var(--d49-line); padding: 26px 0; background: transparent; }
+.support41-docs.d49-docs .doc-content .channel-num { color: var(--d49-copper); border: 0; border-radius: 0; background: transparent; font: 500 17px/1.5 var(--sans); }
+.support41-docs.d49-docs .doc-content .channel .your-part { font-size: 17px; }
+.support41-docs.d49-docs .doc-content :is(.table-scroll, .outcome-brief) { border-radius: 0; }
+.support41-docs.d49-docs .doc-content .outcome-brief { border-color: #596d5e; font-size: 15px; }
+.support41-docs.d49-docs .doc-content th { background: #c9d4c0; }
+.support41-docs.d49-docs .doc-content :is(th, td) { padding: 17px; }
+.support41-docs.d49-docs .doc-content .onboarding-two { gap: 32px; }
+.support41-docs.d49-docs .doc-content .onboarding-two article { border-color: var(--d49-line); }
+
+/* Existing planning content becomes a connected illustration. The paths are
+   decorative; the headings and paragraphs remain the actual instructions. */
+.support41-docs.d49-docs .d49-maturity { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 0 0 28px; margin: 30px 0; border-color: var(--d49-line); }
+.d49-docs .d49-maturity .d49-flow-drawing { grid-column: 1 / -1; margin: 8px 0 0; height: 76px; }
+.support41-docs.d49-docs .d49-maturity article + article { border: 0; padding-top: 0; }
+.support41-docs.d49-docs .d49-maturity h3 { font: 400 26px/1.2 var(--editorial-serif); margin: 10px 0 14px; }
+.support41-docs.d49-docs .d49-maturity article > span { color: var(--d49-copper); font: 500 13px/1.5 var(--sans); }
+.support41-docs.d49-docs .d49-maturity p { font-size: 17px; }
+.support41-docs.d49-docs .onboarding-planning { background: var(--d49-ivory); border: 1px solid var(--d49-line); border-radius: 0; padding-inline: 24px; }
+.support41-docs.d49-docs .onboarding-planning summary { font: 500 18px/1.5 var(--sans); }
+.support41-docs.d49-docs .onboarding-planning[open] { padding-bottom: 18px; }
+.d49-docs .d49-ogsm { border-left: 2px solid var(--d49-copper); padding-left: 20px; }
+.d49-docs .d49-ogsm > div { border-top-color: var(--d49-line); }
+.support41-docs.d49-docs .d49-sequence { position: relative; margin: 28px 0; padding-left: 32px; border-left: 1px solid var(--d49-line); }
+.support41-docs.d49-docs .d49-sequence > li { padding-left: 7px; margin: 22px 0; }
+.d49-docs .d49-sequence > li::marker { font: 500 16px var(--sans); color: var(--d49-copper); }
+.d49-docs .d49-sequence::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--d49-copper); transform-origin: top; pointer-events: none; }
+.d49-docs .d49-setup-path { position: relative; }
+.d49-docs .d49-setup-path::before { content: ''; position: absolute; top: 18px; bottom: 48px; left: 17px; width: 1px; background: var(--d49-line); pointer-events: none; }
+.d49-docs .d49-setup-path::after { content: ''; position: absolute; top: 18px; bottom: 48px; left: 17px; width: 2px; background: var(--d49-copper); transform-origin: top; pointer-events: none; }
+.d49-docs .d49-setup-path .step { position: relative; border: 0; }
+.support41-docs.d49-docs .d49-setup-path .step-num { position: absolute; z-index: 1; color: var(--d49-copper); border-color: var(--d49-line); background: var(--d49-surface); font: 500 16px/1 var(--sans); }
+
+/* Installation boundaries are explicit: Builder belongs in its host, the
+   MCP link reaches permitted Layer tools, and Factory is separately deployed. */
+.d49-docs .d49-system-map { margin: 28px 0 36px; padding: 26px; background: var(--d49-ivory); border: 1px solid var(--d49-line); }
+.d49-docs .d49-system-map > figcaption { font: 500 15px/1.6 var(--sans); color: var(--d49-copper); padding-bottom: 22px; border-bottom: 1px solid #c4cbbb; }
+.d49-docs .d49-system-grid { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: center; gap: 12px; padding: 28px 0; }
+.d49-docs .d49-map-label { display: block; font: 500 13px/1.5 var(--sans); color: var(--d49-muted); margin-bottom: 14px; }
+.support41-docs.d49-docs .d49-system-map h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 27px/1.1 var(--editorial-serif); }
+.support41-docs.d49-docs .d49-system-map p { font-size: 16px; line-height: 1.6; margin: 0; }
+.d49-docs .d49-system-map .p43-symbol { --p43-ink: var(--d49-ink); --p43-accent: var(--d49-copper); --p43-surface: var(--d49-ivory); width: 32px; height: 32px; flex: 0 0 32px; }
+.d49-docs .d49-system-link { text-align: center; color: var(--d49-copper); font: 500 14px/1.5 var(--sans); }
+.d49-docs .d49-system-link svg { display: block; width: 100%; height: 50px; }
+.d49-docs .d49-factory-boundary { border-top: 1px solid #c4cbbb; padding-top: 22px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .d49-docs .d49-cover-art[data-scroll-ready]:not([data-scroll-reduced]) img { transform: scale(calc(.92 + .08 * var(--scene-progress))); transform-origin: center; }
+  .d49-docs [data-scroll-ready]:not([data-scroll-reduced]) .d49-path-ink { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scene-progress)); }
+  .d49-docs .d49-sequence[data-scroll-ready]:not([data-scroll-reduced])::before { transform: scaleY(var(--scene-progress)); }
+  .d49-docs .d49-setup-path[data-scroll-ready]:not([data-scroll-reduced])::after { transform: scaleY(var(--scene-progress)); }
+}
+@media (max-width: 1100px) {
+  .support41-docs.d49-docs .doc-layout { grid-template-columns: 165px minmax(0, 1fr); gap: 28px; }
+  .support41-docs.d49-docs .doc-section { padding: 30px; }
+  .support41-docs.d49-docs .doc-section + .doc-section { padding-top: 30px; }
+  .support41-docs.d49-docs .d49-maturity { grid-template-columns: 1fr; gap: 22px; }
+  .support41-docs.d49-docs .d49-maturity article + article { border-top: 1px solid var(--d49-line); padding-top: 20px; }
+  .d49-docs .d49-system-grid { grid-template-columns: 1fr; gap: 0; }
+  .d49-docs .d49-system-link { display: flex; align-items: center; gap: 12px; padding-block: 14px; }
+  .d49-docs .d49-system-link svg { width: 62px; height: 46px; transform: rotate(90deg); }
+  .d49-docs .d49-route ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .support41-docs.d49-docs .access-band { padding: 36px; }
+}
+@media (max-width: 900px) {
+  .support41-docs.d49-docs .doc-layout { display: block; }
+  .support41-docs.d49-docs .toc { margin-bottom: 32px; }
+  .d49-docs .d49-document-cover { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 24px; }
+  .support41-docs.d49-docs .doc-hero h1 { font-size: 50px; }
+}
+@media (max-width: 760px) {
+  .support41-docs.d49-docs .wrap { width: calc(100% - 40px); }
+  .d49-docs .d49-document-cover,
+  .support41-docs.d49-docs .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  .support41-docs.d49-docs :is(.hero, .doc-hero) { padding-block: 44px 40px; }
+  .support41-docs.d49-docs :is(.hero h1, .doc-hero h1) { font-size: clamp(39px, 10.5vw, 53px); max-width: 18ch; }
+  .support41-docs.d49-docs :is(.hero .lede, .doc-hero .lede) { font-size: 18px; line-height: 1.65; }
+  .d49-docs .d49-cover-art { padding: 12px 20px; width: min(100%, 430px); justify-self: center; }
+  .d49-docs .d49-cover-art img { max-height: 230px; }
+  .d49-docs .d49-route-band { padding-block: 34px 42px; }
+  .d49-docs .d49-route ol { grid-template-columns: 1fr; gap: 24px; }
+  .d49-docs .d49-route li { grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
+  .support41-docs.d49-docs .d49-route strong { font-size: 26px; }
+  .d49-docs .d49-flow-drawing { height: 60px; margin: 12px 0 16px; }
+  .support41-docs.d49-docs .section { padding-block: 60px; }
+  .support41-docs.d49-docs .access-band { display: block; padding: 28px 24px; margin-top: 40px; }
+  .support41-docs.d49-docs .access-band > div + div { margin-top: 26px; }
+  .support41-docs.d49-docs .access-band p { font-size: 17px; }
+  .support41-docs.d49-docs .doc-layout { padding-block: 30px 60px; }
+  .support41-docs.d49-docs .doc-section { padding: 28px 20px; }
+  .support41-docs.d49-docs .doc-section + .doc-section { padding-top: 28px; margin-top: 24px; }
+  .support41-docs.d49-docs .doc-section h2 { font-size: 33px; line-height: 1.14; }
+  .support41-docs.d49-docs .doc-section h3 { font-size: 22px; }
+  .support41-docs.d49-docs .doc-section :is(p, li, dd) { font-size: 17px; line-height: 1.75; }
+  .support41-docs.d49-docs .doc-section .onboarding-step { font-size: 13px; }
+  .support41-docs.d49-docs .doc-section .callout { padding: 20px; }
+  .support41-docs.d49-docs .onboarding-planning { padding-inline: 18px; }
+  .support41-docs.d49-docs .doc-content .outcome-brief { padding: 20px 15px; font-size: 14px; }
+  .support41-docs.d49-docs .doc-content :is(th, td) { padding: 14px; font-size: 16px; }
+  .support41-docs.d49-docs .d49-maturity h3 { font-size: 26px; }
+  .d49-docs .d49-system-map { padding: 22px 18px; }
+  .support41-docs.d49-docs .d49-system-map h3 { font-size: 28px; }
+  .support41-docs.d49-docs .d49-system-map p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .d49-docs .d49-cover-art img,
+  .d49-docs .d49-sequence::before,
+  .d49-docs .d49-setup-path::after { transform: none !important; }
+  .d49-docs .d49-path-ink { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
+@media print {
+  .d49-docs .d49-cover-art, .d49-docs .d49-flow-drawing { display: none; }
+  .support41-docs.d49-docs .doc-section { background: white; color: #111; padding: 18px 0; }
+  .support41-docs.d49-docs .doc-section + .doc-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid #bbb; }
+  .d49-docs .d49-document-cover { display: block; }
+  .d49-docs .d49-route-band, .d49-docs .d49-system-map { background: white; }
+}

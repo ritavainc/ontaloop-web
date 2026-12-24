@@ -78,6 +78,7 @@
       ${trail('M188 107 C166 157 66 146 77 209 C88 270 268 151 317 209 C355 258 239 269 199 310')}
       ${node(77,209,2,'Resolve meaning','Context · scope')}
       ${node(317,209,3,'Check & review','Evidence · uncertainty')}
+      <g class="cf-review-placeholder"><ellipse cx="199" cy="314" rx="79" ry="30"/><text x="199" y="310" text-anchor="middle">Claims for review</text><text class="cf-small" x="199" y="330" text-anchor="middle">Not yet accepted</text></g>
       ${graph(199,310)}
       <g class="cf-node" data-cf-node="4"><text x="199" y="366" text-anchor="middle">Curated knowledge</text><text class="cf-small" x="199" y="386" text-anchor="middle">Sourced · scoped · versioned</text></g>
       ${trail('M227 326 C322 344 363 372 322 418','cf-use-line')}
